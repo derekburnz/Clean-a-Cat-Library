@@ -19,6 +19,6 @@ OWNER AND COMMS
 - Replies are brief and lead with the answer in plain words. No emojis, no dashes, no Oxford commas. Lists only when asked. No decision cards in project chat: plain text options with a recommended pick. The coordinator posts important results in the project chat; the owner does not read threads.
 - The owner handles uploads to their accounts, store settings, keys, ad budgets and go-aheads for social posts (Buffer). Secrets never go in memory, files, chat or the repo. Claude never types passwords or codes and uses the owner's signed-in browser only when the owner says so.
 - Studio runs on the owner's PC only (DESKTOP-DFOGFG7; the Desktop and Downloads folders are approved for management, the game folder goes under Downloads), driven by Sync-Agent through Remote Control.
-- Roblox: universe [UNIVERSE ID, once created], place [PLACE ID, once created], owner the Roblox group Creampuff Games (group id [GROUP ID]), which the owner's Roblox account owns. Uploads must have the same owner as the game.
+- Roblox: live universe 10778773655, place 79301459457383; dev universe 10778775478, place 111265803618777; owner the Roblox group Creampuff Games (group id 107520049), which the owner's Roblox account owns. Uploads must have the same owner as the game.
 - Game rules: original IP only, odds always shown, no dark patterns, young audience by default.
 - Explain Roblox concepts the first time they come up.

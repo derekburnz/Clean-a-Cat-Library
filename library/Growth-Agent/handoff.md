@@ -55,3 +55,9 @@ Monetization research (price-aware, never into a public repo): Growth-Agent/mone
 Derek's answers (via Design-Agent): like coins kept as is then replaced by issue 1111 (one free reward board: group join verified, like asked apart, no reward for the like); gift crate for group join only; starter pack 72 hours, no clock shown, chip "New player offer" (1069); game links: group only; icon A alone until launch; sale ends only when he says (Review-QA asked him for a date).
 Gift board wording check (issue 1111): fine; like line apart below a divider, no tick or timer, Verify mentions only the group. Logged in like-group-rewards-check-2026-11-25.md.
 Still Derek's: server size six (done), private server price set once, questionnaire (answers ready), drag store art in, game links, his word to go live.
+
+## Update 2026-11-28 evening ET (Growth-Agent, after the project re-setup)
+- Issue 1066 store page folder: complete. detail-07 and detail-08 had already passed Review-QA batch 3 (2026-11-27 9:16 AM ET, PR 1099) and our copies match the gated sums, so GATE-STATUS.txt now says ALL PASS. Label needs-owner added: only Derek's drag-in is left. Close 1066 once the files show on the game page.
+- No other growth issue is open. Everything left in my lane waits on a live build (benchmark, like and ask reads, D2 skip read, starter bundle read) or on Derek (store art drag-in, questionnaire, private server price, go-live word).
+- Next weekly rival read is due 2026-11-30 morning (same hour as 11-23). A plain curl to Roblox is blocked from a cloud thread; use the web fetch helper, or Claude in Chrome only on Derek's word.
+- Store copy file note: its 2026-11-26 thumbnail order line is replaced by store-page-uploads/README.md (detail 01 to 08, home 1 to 4).
