@@ -25,3 +25,5 @@ Handed to the RC session 2026-11-29 14:55 UTC (all items above).
 18. PR 1188 bubbleTitle check queued 16:48 UTC. Results to Review-QA and Design-Agent.
 19. PR 1187 (issue 1185) first-customer walk-out check queued 16:49 UTC. Results to Review-QA.
 20. PR 1189 preload fix check queued 16:58 UTC. Results to Review-QA and Design-Agent.
+21. PR 1191 window walk check queued 17:21 UTC. Results to Review-QA.
+22. PR 1192 mirrored wash stands check queued 17:24 UTC (after 1191). Results to Review-QA and Motion-FX.
