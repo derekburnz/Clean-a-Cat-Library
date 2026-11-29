@@ -20,3 +20,8 @@ Handed to the RC session 2026-11-29 14:55 UTC (all items above).
    1178 and 1177 lines sent to RC 15:56 UTC.
 13. 1174 counterDirt now runnable; 1153 recheck after PR 1179 (level 1 within 0.5 s, levels 2-4 unchanged, re-pickup, console). Sent 16:00 UTC. Results to Review-QA.
 14. Helper wash rerun after PR 1180 (65c9baf) on main, nearest part per tool. 1178 runnable now. Sent 16:00 UTC.
+15. Helper wash rerun after PR 1181 (67b60a7) on main: lines 1-5, nearest part per tool, room rays, step and lean per helper. Sent 16:23 UTC. Results to Motion-FX and Review-QA.
+16. PR 1184 firstPreload runs started 16:45 UTC (e265ba4). 17. Helper wash rerun after PR 1186 (118e0f4), helperWash on locally. Sent 16:46 UTC.
+18. PR 1188 bubbleTitle check queued 16:48 UTC. Results to Review-QA and Design-Agent.
+19. PR 1187 (issue 1185) first-customer walk-out check queued 16:49 UTC. Results to Review-QA.
+20. PR 1189 preload fix check queued 16:58 UTC. Results to Review-QA and Design-Agent.
