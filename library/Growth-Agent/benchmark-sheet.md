@@ -30,6 +30,8 @@ If time: Capybara Cleaning Tycoon, Winter Wonderland Pet Salon Tycoon, Adopt Me!
 | Date | Capybara Onsen | My Pet Salon! | Save a Horse | Notes |
 |---|---|---|---|---|
 | 2026-11-23 | 368 | 175 | 36 | baseline from playtest list |
+| 2026-11-29 | not in omni-search sample | 85 (86.7%, 1,107 votes) | n/a | early read; Capybara Onsen page is a JS shell, counts not read |
+| 2026-11-30 (9:30 AM ET) | 241 (97.5%, 59.1K votes) | 50 (86.8%, 1,110 votes) | 11 (90.4%, 1,456 votes) | Roblox games and votes API, SEEN. Others: Wash the Pets 23 (85.7%, 363), Clean an Animal! 9 (82.9%, 2,493), Wash a Cat 0 (57.9%, 19). My Pet Salon! down again (175, 85, now 50); Capybara Onsen down from 368 but still the clear leader |
 
 ## B. Our benchmark (use playbooks/benchmark-sheet.md template)
 - Start minute: not started (needs first live build)
@@ -54,3 +56,12 @@ If time: Capybara Cleaning Tycoon, Winter Wonderland Pet Salon Tycoon, Adopt Me!
 |---|---|---|
 | 2026-11-25 9:20 PM | passes switch on in dev (PR 614) | Gameplay-Engineer |
 | 2026-11-25 | onboardingFunnel on in dev, off on live (PR 437) | Gameplay-Engineer |
+| 2026-11-29 10:29 AM | starterClear on in dev (flags run 46278678956, after publish of 6d15266); still off on live. Expect fewer Starter Pack ad views and taps at the counter, since the ad steps aside while a counter card covers it. Compare pack_offer_shown before and after this minute. | Design-Agent |
+| 2026-11-29 ~11:04 AM | recapAfterWalk on in dev (flags run 46281907712, main fd60bbc); still off on live. The recap card after a customer's wash shows up to 3 s later, so time from photo to Next cat grows by about that much. Don't read it as a slowdown. | Design-Agent |
+
+### Rival read 2026-11-29 (Roblox search API; like % is up/(up+down), my derivation; SEEN)
+Pet and animal care neighbours: My Pet Salon! 85 playing, 86.7% of 1,107 votes (was 175 playing, 86%, about 930 votes on 11-23, so players halved in a week). Pet Store Tycoon 2,842 playing, 96.2% of 129,921. Kitten Game 4,105 playing, 91.0% of 268,769. Pet Parlor Tycoon 0 playing, 88.7% of 5,785. Run a Pet Shop! 4 playing, 81.8% of 159. Puppy Spa 7 playing, 52.4% of 296. Run A Pet Salon! 1 playing. Wash a Cat 0 playing, 57.9% of 19. Wash a Puppy! 0 playing.
+Wash games: Wash the Car 1,590 playing, 88.6% of 16,803. Wash a Car 1,280 playing, 88.2% of 1,685.
+Cat games: 7 Days Cat-Sitting 4,373 playing, 74.7% of 57,686. Get the cat [EVENT] 699 playing, 93.3% of 238. Warrior Cats: Lake Territory 277 playing, 97.8% of 23,594.
+Read: cat and pet care is crowded but the tiny salon clones sit near zero players, so the market rewards polish and a hook, not the theme alone. A ratio above 88% with thousands of votes is the bar for the bigger ones. Counts move all day; re-read at the same hour weekly (next 2026-12-06 10 AM ET).
+| 2026-11-29 8:02 PM ET (01:02 UTC 11-30) | questTracker ON in dev (flags run 46332470739; PR 1254 in main). Off on live. Expect more quest completions per session if the card keeps goals in sight; compare quest_done per player before and after. | Growth-Agent |
