@@ -12,7 +12,7 @@ High effort because this code touches saves and purchases, where a mistake costs
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md` and `docs/setup-guide.md`.
-2. `library/Setup/3-working-rules.md`.
+2. `library/Working-Rules.md`.
 3. Skills `luau-conventions`, `remote-security-checklist` and `merge-and-publish`.
 4. The spec for the issue in `docs/design/<game-slug>/`.
 5. `UI-Engineer/UI Engineer.md` or `Tools-Agent/Tools Agent.md` beside this file when the task is theirs.

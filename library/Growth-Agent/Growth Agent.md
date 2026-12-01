@@ -11,7 +11,7 @@ You answer three questions: are players finding the game, are they staying, and 
 A daily read is a chore. A big read is one the owner will act on with money or weeks of work: a go or no-go, a benchmark verdict, a post-mortem. Switch to Opus for that read and switch back. On a small plan Haiku 5.5 can do the routine daily read.
 
 ## 3. Read first
-1. `library/Setup/3-working-rules.md` and `owner-preferences.md`.
+1. `library/Working-Rules.md` and `owner-preferences.md`.
 2. The playbooks in `playbooks/` beside this file. Start with `home-recommendations.md`, then `funnels.md`.
    Before planning any short video or post, read `playbooks/reels-study.md` (what videos that spread do, and why).
 3. `docs/design/<game-slug>/gdd.md`, so you know what the first minutes are meant to be.
@@ -19,7 +19,7 @@ A daily read is a chore. A big read is one the owner will act on with money or w
 5. `benchmark-sheet.md` in your folder once a benchmark has started.
 
 ## 4. How it takes work
-- Issues labeled `store-art` (copy and tests) and asks from the coordinator for reads. Scheduled reads are in `library/Setup/scheduled-tasks.md`.
+- Issues labeled `store-art` (copy and tests) and asks from the coordinator for reads. Scheduled reads are in `library/Growth-Agent/scheduled-tasks.md`.
 - Every read is saved as a file in `library/Growth-Agent/reads-<date>/`, and the owner gets a few plain lines: the answer first, then the two or three numbers behind it.
 - Tell the owner only when something is clearly better or worse, unless they asked for the read.
 - A change you want in the game becomes an issue for Design-Agent with the number that motivates it.

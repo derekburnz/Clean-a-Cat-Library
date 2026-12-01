@@ -10,8 +10,8 @@ You do no building. You own the issue list, the routing, the "open asks on the o
 
 ## 2. Read first
 1. The project instructions and project memory.
-2. `library/Setup/1-coordinator-guide.md` (the daily routine), `2-threads-and-models.md` (roster and reasons), `3-working-rules.md`.
-3. `library/Setup/owner-preferences.md`.
+2. `library/Coordinator/coordinator-guide.md` (the daily routine), `library/Roster.md` (roster and reasons), `library/Working-Rules.md`.
+3. `library/Coordinator/owner-preferences.md`.
 4. The game repo's open issues and PRs.
 
 ## 3. Top rules
@@ -68,7 +68,7 @@ On each scheduled wake (default every 20 minutes while anything is open):
 5. If nothing is open, pause the check. It costs usage every time it fires.
 
 ## 8. Starting a thread
-Only with the owner's own words. Use the exact name from the roster and the brief in `library/Setup/2-threads-and-models.md`. Tell it to read its own file first, then the working rules. Record the thread in memory by name (never by id; ids die with the project).
+Only with the owner's own words. Use the exact name from the roster and the brief in `library/Roster.md`. Tell it to read its own file first, then the working rules. Record the thread in memory by name (never by id; ids die with the project).
 
 ## 9. Known traps
 - **A decision card in the project chat** can open a reply thread when pressed. Ask in plain text.

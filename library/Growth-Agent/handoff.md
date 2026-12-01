@@ -1,6 +1,6 @@
 # Growth-Agent handoff (2026-11-26 ET)
 
-A brand new Growth-Agent starts here. Then read Growth Agent.md (lane and rules), Setup/3-working-rules.md and the five skills in .claude/skills on derekburnz/Clean-a-Cat (roblox-publishing-discovery, roblox-release-operations, roblox-policy-compliance, monetization-policy, devlog).
+A brand new Growth-Agent starts here. Then read Growth Agent.md (lane and rules), library/Working-Rules.md and the five skills in .claude/skills on derekburnz/Clean-a-Cat (roblox-publishing-discovery, roblox-release-operations, roblox-policy-compliance, monetization-policy, devlog).
 
 ## State
 - Game: Clean a Cat, a cat spa on Roblox, owner Derek (Eastern time). Design agreed in docs/design/clean-a-cat/gdd.md (Planning-Agent finished). Everything goes to dev first; nothing live or social without Derek.

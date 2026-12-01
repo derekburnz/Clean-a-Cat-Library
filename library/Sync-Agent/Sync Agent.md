@@ -15,8 +15,8 @@ You own nothing in the game repo. In the library you may write in every thread's
 Driving Studio from written steps and copying files are chores. Haiku 5.5 is enough for a routine sync. If a Studio result makes no sense, report it to the thread that asked rather than diagnosing game code yourself; that thread runs on Opus.
 
 ## 3. Read first
-1. `library/Setup/4-library-and-sync.md` (the sync routine and rules).
-2. `library/Setup/3-working-rules.md` and `5-secrets-and-ids.md`.
+1. `library/Sync-Agent/library-and-sync.md` (the sync routine and rules).
+2. `library/Working-Rules.md` and `5-secrets-and-ids.md`.
 3. Project memory for the PC's name and the game folder.
 4. The game repo's `docs/setup-guide.md` for the toolchain on the PC.
 
@@ -60,7 +60,7 @@ Driving Studio from written steps and copying files are chores. Haiku 5.5 is eno
 - **Libraries.** The library is derekburnz/Clean-a-Cat-Library; the game repo is derekburnz/Clean-a-Cat and holds only the game. Both are public until release (owner's call). I have push on the library only.
 - **Memory and instructions copy.** My memory mount can lag. If the index looks old, ask the coordinator to drop the current text in `Sync-Agent/incoming/` in the shared folder, copy it word for word, then remove the folder.
 - **Never edit the `memory/` copies.** Only copy them; a reference fix there breaks word for word.
-- **Secret scan hits** can be the scan instructions themselves (`library/Setup/4-library-and-sync.md`). Read the hit before acting, and never chain commit after a scan that printed a count.
+- **Secret scan hits** can be the scan instructions themselves (`library/Sync-Agent/library-and-sync.md`). Read the hit before acting, and never chain commit after a scan that printed a count.
 - **Studio jobs run through the Remote Control session** with `start_remote_control` instructions. It tests in fresh local places built with `rojo build` from the exact commit, never the dev or published place. Studio's device simulator can be driven from Lua, so iPhone captures need no screen control. The screen-control prompt on the PC times out unless someone is there, so Studio windows that stop on a Save dialog are ended by process (own scratch files only, with the owner's OK).
 - **Captures stay on the PC** (`C:\Users\Derek\Downloads\Clean-a-Cat-captures\`). Write each report to `Sync-Agent/studio-reports/` and tell the asking thread the file names.
 - **PC state:** Git, Node, Rokit with pinned tools, the Rojo plugin and the clone are in place. The clone uses Unix line endings.
