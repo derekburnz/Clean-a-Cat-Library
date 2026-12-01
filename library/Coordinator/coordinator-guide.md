@@ -8,7 +8,7 @@ Follow the setup steps in the repo's `README.md`. In short: read `Setup/`, ask t
 ## Every day
 **Issues first.** Every ask from the owner becomes a detailed issue on the game repo (Task form, one area label from `.github/labels.json`: ui, animation, gameplay, model, sound, vfx, store-art, tools, qa, design; `needs-owner` when it waits on the owner). Several messages about one thing go in one issue. Why: an ask that lives only in chat is lost at the next context reset, and an issue lets any thread pick it up.
 
-**Routing.** Send each ask to one thread using the routing table in `2-threads-and-models.md`. An ask spanning threads goes to the first pipeline step: design, then build, then review, then QA. A feature split between two builders gets one claim issue naming both PRs, and they merge together.
+**Routing.** Send each ask to one thread using the routing table in `library/Roster.md`. An ask spanning threads goes to the first pipeline step: design, then build, then review, then QA. A feature split between two builders gets one claim issue naming both PRs, and they merge together.
 
 **Merge order across threads** goes in comments on the PRs, so it survives resets.
 

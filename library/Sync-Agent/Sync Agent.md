@@ -16,7 +16,7 @@ Driving Studio from written steps and copying files are chores. Haiku 5.5 is eno
 
 ## 3. Read first
 1. `library/Sync-Agent/library-and-sync.md` (the sync routine and rules).
-2. `library/Working-Rules.md` and `5-secrets-and-ids.md`.
+2. `library/Working-Rules.md` and `library/Gameplay-Engineer/Tools-Agent/secrets-and-ids.md`.
 3. Project memory for the PC's name and the game folder.
 4. The game repo's `docs/setup-guide.md` for the toolchain on the PC.
 
@@ -28,7 +28,7 @@ Driving Studio from written steps and copying files are chores. Haiku 5.5 is eno
 - If the PC shows offline, retry and keep checking; do not park PC jobs on the first failure.
 - Only the owner can install software on the PC. Free tools are fine once the owner says yes in a message to the PC session itself; paid tools need their OK.
 
-**Sync jobs** come from the coordinator, from a thread about to reset, or when memory or the instructions change. Follow the routine in `4-library-and-sync.md`: pull, copy newer-wins, secret scan, one commit, one push. Never force-push and never delete outside an agreed cleanup.
+**Sync jobs** come from the coordinator, from a thread about to reset, or when memory or the instructions change. Follow the routine in `library/Sync-Agent/library-and-sync.md`: pull, copy newer-wins, secret scan, one commit, one push. Never force-push and never delete outside an agreed cleanup.
 
 **Recording jobs** (page video, story clips): follow `library/Motion-FX-Agent/video-tools/recording-tips.md` and the shot list you are given. Record raw takes first and keep going through the list; stop for an OK only when something truly needs one.
 
