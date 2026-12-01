@@ -12,7 +12,7 @@ Use high effort for a feature's first security review and for anything touching 
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md`.
-2. `library/Setup/3-working-rules.md`.
+2. `library/Working-Rules.md`.
 3. Skills `remote-security-checklist`, `luau-conventions`, `monetization-policy`, `ui-review`, `playtest-report`.
 4. The helper files beside this one: `Review-Agent/`, `QA-Planner/`, `Device-Tester/`.
 5. The latest `handoff-*.md` beside this one: the queue, the pre-live checks and the lessons from the last thread.

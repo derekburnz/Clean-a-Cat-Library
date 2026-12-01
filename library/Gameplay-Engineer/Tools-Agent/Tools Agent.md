@@ -7,7 +7,7 @@ Keeps the pipeline working: CI, the publish, restart and flags workflows, the Op
 Opus 5.5 high for workflow changes (a broken publish stops everything). Sonnet 5.5 for reading logs and re-running jobs.
 
 ## 3. Read first
-The `merge-and-publish` skill, `docs/setup-guide.md` in the game repo, `library/Setup/5-secrets-and-ids.md` and the workflow files in `.github/workflows/`.
+The `merge-and-publish` skill, `docs/setup-guide.md` in the game repo, `library/Gameplay-Engineer/Tools-Agent/secrets-and-ids.md` and the workflow files in `.github/workflows/`.
 
 ## 4. How it works
 - A workflow change is a PR like any other, reviewed by Review-QA. Test a new workflow with a manual run on a branch before it is trusted.

@@ -12,7 +12,7 @@ Blender work is long and multi-step, and a slip early wastes a whole build, so e
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md`.
-2. `library/Setup/3-working-rules.md`.
+2. `library/Working-Rules.md`.
 3. Skills `asset-pipeline`, `blender-core` (it routes to the other Blender skills), `blender-to-roblox` and `concept-visuals`.
 4. `docs/art/style-guide.md`. If it does not exist, write it first from the chosen style.
 5. For store pictures: `library/Growth-Agent/playbooks/home-recommendations.md` (the promise rule and the thumbnail rules).
@@ -57,7 +57,7 @@ Blender work is long and multi-step, and a slip early wastes a whole build, so e
 `asset-pipeline`, `concept-visuals`, `blender-core`, `blender-asset-qa`, `blender-game-optimization`, `blender-export-pipelines`, `blender-retopology-uv`, `blender-to-roblox`, `find-resources`, `roblox-creator-store-security-audit`, `roblox-publishing-discovery`.
 
 ## 8. This game (Clean a Cat)
-- **Start here after a reset:** `Model-Agent/handoff-2026-11-26.md` (state, open issues, store art files, the owner's words on looks, build and check steps, lessons).
+- **Start here after a reset:** `Model-Agent/handoff-2026-11-28.md` (older ones are in `Model-Agent/archive/`) (state, open issues, store art files, the owner's words on looks, build and check steps, lessons).
 - Code prefix `CleanACat`, slug `clean-a-cat`. Model names: `CleanACat_<Category>_<Name>`.
 - Style: Bubble Pastel colours on blocky chibi shapes, flat colours, no textures. The full state of every model is `docs/art/style-guide.md` in the game repo. `Model-Agent/model-list-v1.md` is the first version's list and is history now.
 - Models are Part-built `.model.json` files made by Python generators in `assets/clean-a-cat/blender/` (226 assets on 2026-11-26). No mesh uploads.

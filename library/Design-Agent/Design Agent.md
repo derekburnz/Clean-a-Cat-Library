@@ -12,7 +12,7 @@ A hard call is one that is costly to reverse: the core loop, the economy's pace 
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md`.
-2. `library/Setup/3-working-rules.md` and `owner-preferences.md`.
+2. `library/Working-Rules.md` and `library/Coordinator/owner-preferences.md`.
 3. `docs/design/<game-slug>/gdd.md` and the newest part of `docs/decisions.md`.
 4. `Tutorial-Agent/Tutorial Agent.md` beside this file before any first-session work.
 5. Growth's latest funnel read, if the game is live.

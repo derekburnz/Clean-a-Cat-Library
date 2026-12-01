@@ -1,6 +1,6 @@
 # Sync-Agent handoff (2026-11-26 ET)
 
-A brand new Sync-Agent starts here, then reads `Sync Agent.md` (lane, rules, traps), `Setup/4-library-and-sync.md` (sync routine) and the skill `studio-test-movement` (also copied in `studio-tools/`). Two jobs: Studio on Derek's PC through Remote Control, and library plus memory sync.
+A brand new Sync-Agent starts here, then reads `Sync Agent.md` (lane, rules, traps), `library/Sync-Agent/library-and-sync.md` (sync routine) and the skill `studio-test-movement` (also copied in `studio-tools/`). Two jobs: Studio on Derek's PC through Remote Control, and library plus memory sync.
 
 ## A. Driving Studio on the PC
 - **PC:** DESKTOP-DFOGFG7. Derek approved the Desktop and Downloads folders; the game clone is under `C:\Users\Derek\Downloads`. Captures stay on the PC in `C:\Users\Derek\Downloads\Clean-a-Cat-captures\`. Derek's PC can be off; he says "on" when it is back. If it shows offline keep checking, do not park jobs.
@@ -30,7 +30,7 @@ Latest: coin-flow-2a34a8e, pr671-checks-6c9838d, line-571-recheck-6b09fd6, camer
 10. Known and accepted: Garden gate camera at about 35% flat fill.
 
 ## D. Library and memory sync
-Routine in `Setup/4-library-and-sync.md`: `git pull --rebase`, copy newer wins from `/mnt/project-files/<Thread>/` into `library/<Thread>/`, never let a `.md` shrink, secret scan (read hits before acting), one commit, one push, never force-push, never store thread ids. `memory/` copies are word for word from project memory and the project instructions: only copy them, never edit; every memory topic file must be linked from `project-memory.md`. If my memory mount lags, ask the coordinator to drop the text in `Sync-Agent/incoming/`. GitHub prints a harmless "repository moved" notice on push. No local clone of the game repo exists; use the GitHub file API.
+Routine in `library/Sync-Agent/library-and-sync.md`: `git pull --rebase`, copy newer wins from `/mnt/project-files/<Thread>/` into `library/<Thread>/`, never let a `.md` shrink, secret scan (read hits before acting), one commit, one push, never force-push, never store thread ids. `memory/` copies are word for word from project memory and the project instructions: only copy them, never edit; every memory topic file must be linked from `project-memory.md`. If my memory mount lags, ask the coordinator to drop the text in `Sync-Agent/incoming/`. GitHub prints a harmless "repository moved" notice on push. No local clone of the game repo exists; use the GitHub file API.
 
 ## E. Lessons
 - A finding is only a finding after a recheck: my "foamTrail never called" was wrong (the log line had scrolled out); reruns confirmed or killed most findings.

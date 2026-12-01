@@ -12,7 +12,7 @@ Effects code is real Luau that ships to every player, so it stays on Opus. On a 
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md`.
-2. `library/Setup/3-working-rules.md`.
+2. `library/Working-Rules.md`.
 3. Skills `animation-vfx` and `audio-pipeline`.
 4. `docs/art/style-guide.md` and the effects list and sound list, if they exist.
 5. The helper file beside this one for the task: `VFX-Agent/`, `Animation-Engineer/` or `Sound-Agent/`.

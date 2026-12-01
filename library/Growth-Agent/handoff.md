@@ -1,6 +1,6 @@
 # Growth-Agent handoff (2026-11-26 ET)
 
-A brand new Growth-Agent starts here. Then read Growth Agent.md (lane and rules), Setup/3-working-rules.md and the five skills in .claude/skills on derekburnz/Clean-a-Cat (roblox-publishing-discovery, roblox-release-operations, roblox-policy-compliance, monetization-policy, devlog).
+A brand new Growth-Agent starts here. Then read Growth Agent.md (lane and rules), library/Working-Rules.md and the five skills in .claude/skills on derekburnz/Clean-a-Cat (roblox-publishing-discovery, roblox-release-operations, roblox-policy-compliance, monetization-policy, devlog).
 
 ## State
 - Game: Clean a Cat, a cat spa on Roblox, owner Derek (Eastern time). Design agreed in docs/design/clean-a-cat/gdd.md (Planning-Agent finished). Everything goes to dev first; nothing live or social without Derek.
@@ -61,3 +61,7 @@ Still Derek's: server size six (done), private server price set once, questionna
 - No other growth issue is open. Everything left in my lane waits on a live build (benchmark, like and ask reads, D2 skip read, starter bundle read) or on Derek (store art drag-in, questionnaire, private server price, go-live word).
 - Next weekly rival read is due 2026-11-30 morning (same hour as 11-23). A plain curl to Roblox is blocked from a cloud thread; use the web fetch helper, or Claude in Chrome only on Derek's word.
 - Store copy file note: its 2026-11-26 thumbnail order line is replaced by store-page-uploads/README.md (detail 01 to 08, home 1 to 4).
+
+## Update 2026-11-30 ET (Growth-Agent)
+- Weekly rival read done (9:30 AM ET): see the 2026-11-30 line in benchmark-sheet.md. Capybara Onsen 241 playing (97.5%), My Pet Salon! 50, Save a Horse 11. Next read 2026-12-07 9:30 AM ET.
+- Issue 1066 is closed. PR 1389 (starterStrip: a small picture of each Starter Pack item) is in review. Teaser post and cat group art drafts are done (group-teaser-post-2026-11-30.md, group-brand-2026-11-30/).
