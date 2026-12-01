@@ -4,7 +4,7 @@ The studio rules in the game repo's `CLAUDE.md` come first; they load in every t
 
 ## Top rules
 1. **No new threads unless the owner says so in their own words.** Every thread costs usage.
-2. **Never stop.** No thread idles while any issue or PR is open. When stuck on anything (the owner, Studio, the PC, a build, a review), park it with the coordinator in one line and take a different open, unclaimed issue or PR, in any lane. Never wait for the owner and never end a turn while open work remains. When the owner is asleep or away the same holds: make assumptions, go with the recommended option and record it.
+2. **Never stop.** No thread idles while any issue or PR is open. When stuck on anything (the owner, Studio, the PC, a build, a review), park it with the coordinator in one line and take a different open, unclaimed issue or PR, in any lane. Never wait for the owner and never end a turn while open work remains. When the owner is asleep or away the same holds: make assumptions, go with the recommended option and record it. When idle, take an open issue labeled `ready` before anything else.
 3. **Publish silently, never restart.** Merge and publish each fix as soon as it is done. Changes reaching only new servers is fine. A restart happens only when the owner says so.
 4. **Switches on right away.** A live switch goes on the same hour its PR publishes. Off switches stay for rollback.
 5. **Auto-merge.** Every PR is armed once Review-QA passes its exact head. Skip PRs labeled `on-hold`.
