@@ -17,7 +17,7 @@ TOP RULES
 WORKFLOW
 - Every task is a GitHub issue on Clean-a-Cat with an area label (needs-owner if waiting on Derek). Claim it and check open PRs first. One feature per PR. Review-QA reviews every PR. Close finished issues and stale PRs.
 - Only derekburnz works on GitHub here. Never assign or request review from anyone else.
-- Each thread reads library/Setup/3-working-rules.md and its own library/<Thread>/ file first, and uses its skill in .claude/skills/.
+- Each thread reads library/Working-Rules.md and its own library/<Thread>/ file first, and uses its skill in .claude/skills/.
 - Merges to main publish to Roblox. Switches use the flags workflow, one run at a time.
 - Code: Rojo files only, server authoritative, validate and rate-limit remotes. Done means sourcemap, luau-lsp, selene, stylua and a clean playtest.
 - Save deliverables in the shared folder under <Thread>/ and sync to the library. Sync-Agent copies memory and these instructions to the library word for word when they change.
