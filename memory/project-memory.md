@@ -10,7 +10,8 @@ Full topic files: library repo memory/ (index memory/project-memory.md). This pa
 - Studio machine: laptop LAPTOP-CPTIHNGV, folder C:\Users\Derek\Downloads\Derek\roblox\clean-a-cat (not the PC, since 2026-11-30). The laptop Claude app has refused Studio control so far. Derek said Studio testing is off until later on 2026-12-01; four dev checks wait on it.
 - Open Cloud key is already saved as a GitHub secret.
 - Before any push run bash games/clean-a-cat/tools/prepush.sh.
-- Library index to fix: link derek-nov27-last-round.md and update the threads line to the 7 role threads.
+- Library reorganized 2026-12-01: working rules at library/Working-Rules.md, roster at library/Roster.md, Setup folder deleted.
+
 
 ## Topic files
 
