@@ -1,34 +1,22 @@
 # Clean a Cat memory
 
-Standing rules live in the project instructions. This file holds only current facts. Keep it short: move detail into one topic file per subject and link it here. Never save secrets.
+Full topic files: library repo memory/ (index memory/project-memory.md). This page holds only current key facts. Never save secrets. Never write thread ids here.
 
+- Stage: BUILD. Focus is finishing the core game. No advent, Christmas or event work until Derek says (2026-12-01).
+- Threads: only the 7 role threads. Never start a new one without Derek's own words (he deleted an extra one 2026-12-01). No Planning thread.
+- Derek said "go ahead with everything, make assumptions, go with your recommendations" (2026-11-28).
+- Dev first: nothing goes live without Derek's OK.
+- Ultra plan, so no model downgrades. GitHub login 2573351 is not a collaborator; never assign or request its review.
+- Studio machine: laptop LAPTOP-CPTIHNGV, folder C:\Users\Derek\Downloads\Derek\roblox\clean-a-cat (not the PC, since 2026-11-30). The laptop Claude app has refused Studio control so far. Derek said Studio testing is off until later on 2026-12-01; four dev checks wait on it.
+- Open Cloud key is already saved as a GitHub secret.
+- Before any push run bash games/clean-a-cat/tools/prepush.sh.
+- Library reorganized 2026-12-01: working rules at library/Working-Rules.md, roster at library/Roster.md, Setup folder deleted.
+
+
+## Topic files
+
+- [memory-archive-2026-12-01](memory-archive-2026-12-01.md): the full old memory page before the 2026-12-01 slim-down (settings, rules and history in detail).
 - [project-setup](project-setup.md): state of the template setup.
-- Owner: Derek (GitHub derekburnz), Eastern time. Claude plan: Ultra, so every thread runs on its roster model with no downgrades. Answer first, plain words.
-- GitHub: only derekburnz on this project. The 2573351 login is NOT a GitHub collaborator (Derek's call 2026-11-23); skip assigning or requesting review from it on PRs. 2573351 is tied to Derek's Roblox account that owns the Creampuff Games group.
-- Repos (split by Derek 2026-11-23 ET): game derekburnz/Clean-a-Cat, library derekburnz/Clean-a-Cat-Library. Derek's call 2026-11-23: both stay PUBLIC until game release, then he makes them private. Never put secrets in them. Also attached: derekburnz/Roblox-Asset-Library, Derek's reusable assets from past games; check it before making new models, UI or sounds. Its CatCafe_ assets come from Catch a Cat Cafe, Derek's own earlier game, so naming it in docs is fine.
-- Main branch rule: Derek added a ruleset on main 2026-11-24 ET (active, PR required, both test checks required, no force push or delete).
-- Game name LOCKED 2026-11-23 ET: Clean a Cat (chosen over Clean the Cat), slug clean-a-cat. Cat Spaw dropped everywhere. Web name check found no conflicting game.
-- Stage: BUILD (planning closed 2026-11-25). Design in the game repo: docs/design/clean-a-cat/gdd.md. Model style: Bubble Pastel. How planning got here: planning-history.
-- Derek's standing words (2026-11-23 ET): focus on quality, QA and research of what looks good, don't worry about time or usage, use Fable 5.2 high for anything needed.
-- Design goals (Derek): a fun first 5 minutes for a low bounce rate off home recommendations, and a strong reason to return on day 2. Day 7 retention he handles with events. He can playtest Roblox games for us. No ad numbers needed. Cat Cafe has no spa. Opening must hook instantly (2026-11-24): truck scene starts the moment the character loads, no loading screen, no standing still.
-- Roblox (Derek 2026-11-23 ET): universe 10778773655, place 79301459457383, owned by the Roblox group Creampuff Games (group id 107520049; it already has players from Derek's other game). Derek also made a dev copy place, added to the group key's perms. Uploads must have the same owner. Owner key and group key (full access) are in GitHub secrets; auto publish variable set true. Derek wants no more keys. Server size undecided until after design.
-- DEV FIRST (Derek 2026-11-24 2:09 PM ET, his words: "everything can always get uploaded to dev then when I confirm its good then we send that to live"). Nothing goes to live without his confirmation. The dev place gets a playable mock draft with the UI and the opening tutorial switched on for him to test; that is the starting point for dev and live. Gameplay-Engineer is changing the publish and flags flow to match.
-- Asset uploads (Derek 2026-11-24 ET): always upload in-game assets such as HUD icons to the group ourselves, no need to ask each time. Store art: Roblox takes one main icon plus a list of alternates for home recommendations, so prepare both.
-- Studio PC: DESKTOP-DFOGFG7. Derek approved the Desktop and Downloads folders for management. Game folder (Derek 2026-11-27 8:09 AM ET, his words: "from now on I will update the file path to only use C:\Users\Derek\Downloads\games\Clean-a-Cat"): use only that path from now on. Only Sync-Agent drives Studio there.
-- Derek's test devices (2026-11-24 ET): iPhone 12 is the weakest phone he owns, plus an Apple iPad he believes is from about the same time (around 2020, exact model unknown). He has no low end Android.
-- Threads running: the project was re-set up 2026-11-28 6:15 PM ET. Role threads (by name): Gameplay-Engineer, Design-Agent, Review-QA-Agent, Sync-Agent, Motion-FX-Agent, Model-Agent, Growth-Agent; the coordinator is the project chat. No Planning-Agent: Derek said "no need for planning thread we can just continue with fixes". Older roster in [threads-roster-2026-11-26](threads-roster-2026-11-26.md). Never write thread ids here.
-- Owner preferences: confirmed 2026-11-22 (ET). Changes from the defaults in library/Setup/owner-preferences.md: (1) server restarts are allowed without asking until public release (ads running or real players on servers); after that, no restart without Derek's OK. AUTO_RESTART still stays unset. (2) PRs that pass the tests are always auto-merged, with the Review-QA pass still the gate. Publishing stays silent.
-- Restarts: allowed until public release, then only on Derek's OK. Last: dev 2026-11-27 6:34 AM ET (no warning, Derek's "yes to all"), main 66ae8fc, run 45991565721.
-- Switches: Derek's call 2026-11-24 ET: feature switches stay OFF on live until he decides the game; on dev they may be on for his testing (see DEV FIRST). Five turned on live for his load test that day (scrubPrototype, spaPlot, sudsWash, openingBox, openingReplay) are to go back off. Never on: stinkEffects (deleted), toolCursor. The log of every switch set in dev is in switches-2026-11-24, switches-2026-11-25 and switches-2026-11-26; add new changes there, not here.
-- Dev switches 2026-11-26 and the Gameplay-Engineer handoff: [dev-switches-and-handoff-2026-11-26](dev-switches-and-handoff-2026-11-26.md) (notifications on dev done; live string and install only on Derek's word).
-- HUD revamp (Derek 2026-11-26, issues 738/739/743/745/746/751): [hud-revamp-2026-11-26](hud-revamp-2026-11-26.md). Final grid Shop, Build, Helpers, More; starter pack 199 Robux, true saving 63%.
-- Open asks on the owner (2026-11-26 6:12 PM ET): NONE; the plan page is fully answered. Detail, what is ours and what not to remind him of: [open-asks-owner-2026-11-26](open-asks-owner-2026-11-26.md). Store art and uploads are ON HOLD (see moderation-hold below).
-- Avatars (Derek 2026-11-24 7:15 PM ET, decision card): R6 stays allowed, not R15 only. Every carry and avatar pose must work on R6 and R15; R6 carry tuning resumed (see suds-models).
-- Review-QA handoff (2026-11-26, threads remade): library/Review-QA-Agent/handoff-2026-11-26.md in Clean-a-Cat-Library holds the queue, the pre-live checks (tubBuilds, crateShop, live product ids, notify key, likes) and the QA tools (tools/pr_qa.sh). Derek 2026-11-26: close finished issues and stale PRs as part of every review pass.
-- Benchmark: sheet set up by Growth-Agent at Growth-Agent/benchmark-sheet.md.
-- Rival reference screenshots from Derek live in the shared files under Coordinator/references/ (My Pet Salon, Steal a Horse, Clean Everything, Restaurant Tycoon 3, Barber Simulator and Puppy Spa sets, 2026-11-24). Images stay out of the public repos; ideas only, nothing copied. Derek checked Restaurant Tycoon 3 on 2026-11-24: it does not use friends as customers, so our pick is no friends as customers at launch (waits for his word).
-- Before every push to the game repo: bash games/clean-a-cat/tools/prepush.sh (PR 906, Review-QA 2026-11-26 after Derek's "lots of prs failing"). It merges main and runs exactly CI's checks; push only on "Pre-push check passed". Red or cancelled check runs email Derek, so avoid them.
-- flags.yml runs share one concurrency group: queue several at once and the pending one is cancelled (lost a switch 2026-11-25). Set switches one run at a time, then check with action show.
 - [moderation-hold-2026-11-26](moderation-hold-2026-11-26.md): RESOLVED 2026-11-27 (appeal granted). The suspension over our ThumbsUpFilled icon is lifted; the image gate and allow list stay.
 - [threads-roster-2026-11-26](threads-roster-2026-11-26.md): Roster and remake of the eight threads (2026-11-26): models, effort, handoff files, file cap.
 - [derek-nov27-last-round](derek-nov27-last-round.md): Derek's answers to the 12 "last round" plan page questions, 2026-11-27 8:02-8:12 AM ET, where they differ from our picks, and the issues filed.
@@ -36,7 +24,6 @@ Standing rules live in the project instructions. This file holds only current fa
 - [hud-revamp-2026-11-26](hud-revamp-2026-11-26.md): Derek's HUD revamp of 2026-11-26: tidy grid, pills, build window, helper popups, counter line, starter ad numbers.
 - [open-asks-owner-2026-11-26](open-asks-owner-2026-11-26.md): Open asks on the owner as of 2026-11-26 6:12 PM ET (none), what is ours, what not to remind him of.
 - [model-agent-queue](model-agent-queue.md): Model-Agent's held PR order during the hold (977, gift crate, wash room, map edge, like icons).
-- Topic files (add one line per file: [name](name.md), what it holds):
 - [plan-page-howto](plan-page-howto.md): how to read, rebuild, test and republish the plan page and edit the design doc, with the lessons learned.
 - [planning-status](planning-status.md): Derek's decisions, the Clean a Cat design state, files and what waits on Derek.
 - [roblox-research-howto](roblox-research-howto.md): how to read Roblox game stats from a cloud thread.
@@ -67,10 +54,8 @@ Standing rules live in the project instructions. This file holds only current fa
 - [switches-2026-11-24](switches-2026-11-24.md), [switches-2026-11-25](switches-2026-11-25.md), [switches-2026-11-26](switches-2026-11-26.md), [switches-2026-11-26-evening](switches-2026-11-26-evening.md) (Studio scope copied; washScreen on), [switches-2026-11-27](switches-2026-11-27.md) (likeHowTo on): the log of every feature switch set in dev, by day.
 - [planning-history](planning-history.md): how planning closed, 2026-11-23 to 11-25 (older stage notes moved out of this index).
 - [before-live-checks](before-live-checks.md): what must happen before tubBuilds, crateShop, the gift stand and onboardingFunnel go on live.
-
 - [customers-and-carriers](customers-and-carriers.md): Derek's 2026-11-25 asks to rework the customers (look and walk in) and the cat carrier, what was chosen and who does what.
 - [review-qa-working-notes](review-qa-working-notes.md): how Review-QA-Agent works here: verdict format, merge duty, visual QA rubric, where its files live.
-
 - [crate-pets-883](crate-pets-883.md): the eight crate pets remade for issue 883 (2026-11-27): names, PR, portrait ids, rename and old model removal order.
 - [promo-no-fur-clumps](promo-no-fur-clumps.md): Derek's rule that the dirty cats' fur clumps and puffs stay out of ads, thumbnails, icons, videos and social images.
 - [reel-soysaucedev-polish](reel-soysaucedev-polish.md): Derek's 2026-11-26 Instagram reel (polish checklist), read from frames only, no audio.

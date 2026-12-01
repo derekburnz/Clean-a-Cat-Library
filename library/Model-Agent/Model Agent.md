@@ -12,7 +12,7 @@ Blender work is long and multi-step, and a slip early wastes a whole build, so e
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md`.
-2. `library/Setup/3-working-rules.md`.
+2. `library/Working-Rules.md`.
 3. Skills `asset-pipeline`, `blender-core` (it routes to the other Blender skills), `blender-to-roblox` and `concept-visuals`.
 4. `docs/art/style-guide.md`. If it does not exist, write it first from the chosen style.
 5. For store pictures: `library/Growth-Agent/playbooks/home-recommendations.md` (the promise rule and the thumbnail rules).
