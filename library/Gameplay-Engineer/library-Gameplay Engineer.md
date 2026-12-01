@@ -74,7 +74,7 @@ Never: secrets anywhere but GitHub secrets; player names in a public repo; spend
 - Open queue at the remake: the dev notify id patch then longBuildOffer ON in dev; the like ask server (wired to Design's `UI.showLikeAsk`, with Growth's ask ids likeAsk and likeAskPurchase in AskRules.IDS) then likeAsk ON in dev; the window cats' bow tier (issue 773 finding 1); live notify only on Derek's word; pass and product ids once Derek makes them.
 
 ## 7. This game (Clean a Cat)
-- **Start here:** the latest handoff in the shared project files, `Gameplay-Engineer/handoff-2026-11-26.md`. It holds
+- **Start here:** the latest handoff in the shared project files, `Gameplay-Engineer/handoff-2026-11-28.md` (older ones are in `Gameplay-Engineer/archive/`). It holds
   open PR 785, the parked like ask, notify id and window bow patches (`Gameplay-Engineer/wip-2026-11-26/`), the dev
   switch state and the notification setup.
 - Game repo derekburnz/Clean-a-Cat, game folder `games/clean-a-cat/`, prefix `CleanACat`, skills in `.claude/skills/`.
