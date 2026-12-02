@@ -4,6 +4,8 @@ Full topic files: library repo memory/ (index memory/project-memory.md). This pa
 
 - Stage: BUILD. Focus is finishing the core game. No advent, Christmas or event work until Derek says (2026-12-01).
 - Threads: only the 7 role threads. Never start a new one without Derek's own words (he deleted an extra one 2026-12-01). No Planning thread.
+- Design-Agent thread is back as of 2026-12-02 (Derek said "sure" to bringing it back). Design and wording proposals go to it again.
+- Derek's launch calls (2026-12-02): keep the crossed-out regular price on the launch sale. Keep the Starter Pack countdown showing (it is per player and time limited). The free gift pet rewards group join only, for now.
 - Derek said "go ahead with everything, make assumptions, go with your recommendations" (2026-11-28).
 - Dev first: nothing goes live without Derek's OK.
 - Ultra plan, so no model downgrades. GitHub login 2573351 is not a collaborator; never assign or request its review.
@@ -11,7 +13,8 @@ Full topic files: library repo memory/ (index memory/project-memory.md). This pa
 - Open Cloud key is already saved as a GitHub secret.
 - Before any push run bash games/clean-a-cat/tools/prepush.sh.
 - Library reorganized 2026-12-01: working rules at library/Working-Rules.md, roster at library/Roster.md, Setup folder deleted.
-
+- Since PR 1458 (2026-12-01) a new switch goes on in dev by itself on the next automatic publish. Do not run flags set by hand (only Gameplay does). See dev-switches-turn-on-themselves.md.
+- To see the UI as dev has it (all switches on at once, which CI does not build), see dev-state-ui-gate.md.
 
 ## Topic files
 
@@ -64,3 +67,15 @@ Full topic files: library repo memory/ (index memory/project-memory.md). This pa
 - [starter-pack-contents](starter-pack-contents.md): starter pack as of 2026-11-27: Golden Sponge out, Second Builder in, Midas hero, 199, true 66% saving.
 - [prepush-chain](prepush-chain.md): never pipe prepush.sh into tail in a && push chain; grep its log for the pass line first.
 - [buy-pictures-1122](buy-pictures-1122.md): Derek's rule that no two buyable items share a picture (2026-11-27), the 25 pictures, who wires them, the open HUD coin point.
+- [creampuff-group-brand](creampuff-group-brand.md): Where the Creampuff Games Roblox group banner and icon art lives and how it was made (2026-11-30)
+- [customers-floating-parts](customers-floating-parts.md): Why Clean a Cat customers drop body parts, and the Cat Cafe way that fixes it (issue 1390, 2026-11-30)
+- [dev-state-ui-gate](dev-state-ui-gate.md): How to build the UI gate with every dev switch on at once, which CI does not do; found the 2026-12-01 phone UI issues 1459 to 1465
+- [dev-switches-turn-on-themselves](dev-switches-turn-on-themselves.md): Since PR 1458 (2026-12-01) a new switch goes on in dev by itself on the next automatic publish; threads do not run the flags workflow by hand
+- [feedback-no-engagement-questions](feedback-no-engagement-questions.md): Derek wants no "tell us in the comments" style questions in Creampuff Games group posts until the group is bigger
+- [no-events-before-launch](no-events-before-launch.md): Derek 2026-12-01: no advent, Christmas or live-event work until the game is out; close event PRs
+- [save-safety-and-guards-2026-12](save-safety-and-guards-2026-12.md): Save safety across old and new servers (last live build, fixture script, saveKeep, promotion-day rule) and the live-run guards merged 2026-12-01
+- [studio-pc-remote-control](studio-pc-remote-control.md): Which device entry to use when starting Remote Control for Studio; the project's default folder is on the laptop, not the Studio PC.
+- [switches-2026-11-28](switches-2026-11-28.md): Live switch changes on 2026-11-28 (ET), dev and live, with flags.yml run ids
+- [switches-2026-11-29](switches-2026-11-29.md): Live switch changes on 2026-11-29 (ET), dev and live, with flags.yml run ids
+- [switches-2026-11-30](switches-2026-11-30.md): Dev switch flips on the night of 2026-11-29 ET (Nov 30 UTC) by flags.yml run number, plus switches waiting on a publish
+- [switches-2026-12-01](switches-2026-12-01.md): Dev switch state and the auto-on job after 2026-12-01 (hold list, what is off in dev on purpose, Studio store behind)

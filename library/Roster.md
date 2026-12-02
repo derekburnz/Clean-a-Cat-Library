@@ -15,6 +15,8 @@ This file is the roster, the coordinator's routing table and the reasons behind 
 | Growth-Agent | Sonnet 5.5 (Opus 5.5 for big reads) | Stats, funnels, benchmarks, store copy, icon tests and the social video plan | scheduled reads or on demand | Research-Agent, Monetization-Agent, Social-Video-Agent | `docs/growth/` |
 | Sync-Agent | Sonnet 5.5 | Studio on the owner's PC through Remote Control, plus library and memory sync | on demand | none | nothing in the game repo; the library repo |
 
+Design-Agent is active again as of 2026-12-02 (Derek brought it back after it was gone from the project for a day).
+
 A helper agent is not a thread. It is a mode of its parent thread with its own short starting file, used when the parent takes that kind of task or spins up a subagent for it. Split a helper out into its own thread only if the owner says so.
 
 Models change only by `/model` and `/effort` typed in the thread, or through a fresh replacement thread. Default for anything not listed: Opus 5.5 medium.
