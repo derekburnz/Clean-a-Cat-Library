@@ -13,7 +13,7 @@ This file is the roster, the coordinator's routing table and the reasons behind 
 | Motion-FX-Agent | Opus 5.5 medium | Effects, animation, sound and the video tools | when polish work exists | VFX-Agent, Animation-Engineer, Sound-Agent | `src/client/Effects/`, `src/client/Audio/`, `assets/<game-slug>/{anim,vfx,audio}/` |
 | Model-Agent | Opus 5.5 high | Blender models, areas, icons and store pictures | on demand, in bursts | none | `assets/<game-slug>/{blender,exports,rbx}/`, `docs/art/style-guide.md` |
 | Growth-Agent | Sonnet 5.5 (Opus 5.5 for big reads) | Stats, funnels, benchmarks, store copy, icon tests and the social video plan | scheduled reads or on demand | Research-Agent, Monetization-Agent, Social-Video-Agent | `docs/growth/` |
-| Sync-Agent | Sonnet 5.5 | Studio on the owner's laptop through Remote Control, plus library and memory sync | on demand | none | nothing in the game repo; the library repo |
+| Sync-Agent | Sonnet 5.5 | Studio on the owner's PC through Remote Control, plus library and memory sync | on demand | none | nothing in the game repo; the library repo |
 
 Design-Agent is active again as of 2026-12-02 (Derek brought it back after it was gone from the project for a day).
 
@@ -51,7 +51,7 @@ A Sonnet or Haiku thread that hits breakage it cannot explain (a CI or publish f
 | What to build next, numbers, economy, pricing and policy, tutorial flow, specs, UI looks, decisions | Design-Agent | always on |
 | Review a PR, merge order, security review | Review-QA-Agent | always on |
 | Test plan, bug tickets, a playtest | Review-QA-Agent | wake for QA |
-| A Studio run or recording on the owner's laptop | Sync-Agent (asked by whichever thread needs it) | wake on request |
+| A Studio run or recording on the owner's PC | Sync-Agent (asked by whichever thread needs it) | wake on request |
 | Particles, glows, world effects, character motion, trailer, page video cut | Motion-FX-Agent | start when a polish issue exists |
 | Sounds, music, audio uploads | Motion-FX-Agent (Sound-Agent mode) | wake for audio |
 | New 3D model, area, icon, thumbnail, store picture | Model-Agent | wake per batch |
@@ -77,5 +77,5 @@ When an ask spans threads, send it to the first step of the pipeline (design, th
 > You own: [folders from the roster]. Keep your `[Thread Name].md` current and push it before any reset.
 > Check open `claim` issues and open PRs on the game repo before starting. First task: [issue link and the ask].
 
-## Studio on the owner's laptop
+## Studio on the owner's PC
 Build the place from the repo and open it locally, never the published place: `rojo build default.project.json -o dev.rbxl` in `games/<game-slug>`, open it in Studio, `rojo serve` while testing. `docs/setup-guide.md` in the game repo covers the toolchain.
