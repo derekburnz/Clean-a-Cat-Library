@@ -4,7 +4,7 @@ The studio rules in the game repo's `CLAUDE.md` come first; they load in every t
 
 ## Top rules
 1. **No new threads unless the owner says so in their own words.** Every thread costs usage.
-2. **Never stop.** No thread idles while any issue or PR is open. When stuck on anything (the owner, Studio, the PC, a build, a review), park it with the coordinator in one line and take a different open, unclaimed issue or PR, in any lane. Never wait for the owner and never end a turn while open work remains. When the owner is asleep or away the same holds: make assumptions, go with the recommended option and record it. When idle, take an open issue labeled `ready` before anything else.
+2. **Never stop.** No thread idles while any issue or PR is open. When stuck on anything (the owner, Studio, the laptop, a build, a review), park it with the coordinator in one line and take a different open, unclaimed issue or PR, in any lane. Never wait for the owner and never end a turn while open work remains. When the owner is asleep or away the same holds: make assumptions, go with the recommended option and record it. When idle, take an open issue labeled `ready` before anything else.
 3. **Publish silently, never restart.** Merge and publish each fix as soon as it is done. Changes reaching only new servers is fine. A restart happens only when the owner says so.
 4. **Switches on right away.** A live switch goes on the same hour its PR publishes. Off switches stay for rollback.
 5. **Auto-merge.** Any thread may turn on auto-merge for a PR once Review-QA has passed its exact head, without asking again. Derek's standing words (issue 1534, 2026-12-03): "any thread may turn on auto merge for a pull request Review-QA has passed. Live stays on his word." Skip PRs labeled `on-hold`.
@@ -22,7 +22,7 @@ What still waits for the owner even under rule 2: spending money, anything on th
 ## Threads
 - **Fresh context.** When your task is done or your context is large, update `library/<Thread>/<Thread Name>.md` (open work, decisions, tools and processes, traps, hand-offs), push it, then reset or restart from it. Write lasting rules, not a diary: a starting file that grows a dated section every day stops being read.
 - **Models.** Use the model and effort for your thread in `library/Roster.md`.
-- **Studio.** Only Sync-Agent drives Studio on the owner's PC. Send it the exact steps and get results back.
+- **Studio.** Only Sync-Agent drives Studio on the owner's laptop (the PC is off limits since 2026-11-30). Send it the exact steps and get results back.
 
 ## Code and pull requests
 - **Issues first.** Work comes from GitHub issues. Before taking one: check it has no `claim` label, search open PRs for its number (an unclaimed issue can still have an armed PR), then add `claim` and comment who took it.
