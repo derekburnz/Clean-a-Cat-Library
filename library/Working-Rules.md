@@ -7,7 +7,7 @@ The studio rules in the game repo's `CLAUDE.md` come first; they load in every t
 2. **Never stop.** No thread idles while any issue or PR is open. When stuck on anything (the owner, Studio, the PC, a build, a review), park it with the coordinator in one line and take a different open, unclaimed issue or PR, in any lane. Never wait for the owner and never end a turn while open work remains. When the owner is asleep or away the same holds: make assumptions, go with the recommended option and record it. When idle, take an open issue labeled `ready` before anything else.
 3. **Publish silently, never restart.** Merge and publish each fix as soon as it is done. Changes reaching only new servers is fine. A restart happens only when the owner says so.
 4. **Switches on right away.** A live switch goes on the same hour its PR publishes. Off switches stay for rollback.
-5. **Auto-merge.** Every PR is armed once Review-QA passes its exact head. Skip PRs labeled `on-hold`.
+5. **Auto-merge.** Any thread may turn on auto-merge for a PR once Review-QA has passed its exact head, without asking again. Derek's standing words (issue 1534, 2026-12-03): "any thread may turn on auto merge for a pull request Review-QA has passed. Live stays on his word." Skip PRs labeled `on-hold`.
 6. **Tutorial changes ship behind an off switch.** Players tap every tutorial step themselves (dim plus arrow) and no menu opens by itself.
 
 What still waits for the owner even under rule 2: spending money, anything on their accounts beyond a job they handed over, anything that cannot be undone, restarts and new threads.
@@ -26,13 +26,15 @@ What still waits for the owner even under rule 2: spending money, anything on th
 
 ## Code and pull requests
 - **Issues first.** Work comes from GitHub issues. Before taking one: check it has no `claim` label, search open PRs for its number (an unclaimed issue can still have an armed PR), then add `claim` and comment who took it.
-- **One feature per branch and PR,** with a test plan in the description. Start from the latest main and merge main in again before the final checks. Never force-push; merge main in to fix conflicts.
+- **One feature per branch and PR,** with a test plan in the description. Small fixes in the same area may share one PR with a list of what changed; a new feature still gets its own PR and switch (issue 1535). Start from the latest main and merge main in again before the final checks. Never force-push; merge main in to fix conflicts.
 - **Open a claim issue** (the Claim work form) for work that needs more than one PR or touches shared files: the design document, the save service and shared modules in `src/shared/` once the game creates them (for example a `Config` or `Remotes` module). Close it when its last PR merges.
 - **Before every push:** run `bash games/clean-a-cat/tools/prepush.sh` and push only on "Pre-push check passed" (red check runs email Derek).
 - **The gate.** Run `games/<game-slug>/check.sh` where you can (rojo sourcemap, luau-lsp, selene, stylua). CI runs it on every PR and CI is the judge.
-- **Review.** Review-QA-Agent checks every PR at its exact head. No thread signs off its own work. A push after a pass needs the reviewer again (a push that only merges main in is "same code").
+- **Review.** Review-QA-Agent checks every PR at its exact head. No thread signs off its own work. A thread that did not write a PR may review one that only changes docs or turns a switch off; Review-QA keeps every code and UI change (issue 1533). A push after a pass needs the reviewer again (a push that only merges main in is "same code").
 - **Merge.** After a pass, GitHub auto-merge is turned on with a merge commit. Report the merge in one line.
 - **Ship behind a switch.** New features go behind a `LiveFlags` switch, off by default (the `merge-and-publish` skill, section 3).
+- **Test switches stay off on dev** (split tests and other tools in `SplitRules.TESTS` or `dev-switch-hold.txt`) unless a check needs them, then off again. The nightly check lists any that are on (issue 1538).
+- **Decisions carry a template line.** Each entry in `docs/decisions.md` that adds a workflow, script or rule ends with `Template: yes` or `Template: no` (issue 1543).
 - **Saves.** A PR that changes the save shape says so in its first line. Publishes do not restart servers, so old and new code run side by side: say what an old server does with the new save.
 - **Only Gameplay-Engineer** dispatches publish, restart and upload workflows.
 
@@ -53,6 +55,7 @@ What still waits for the owner even under rule 2: spending money, anything on th
 ## Safety and content
 - **Secrets** (keys, tokens, passwords) stay in environment variables or GitHub secrets. Never in files, memory, chat or the repo. Claude never types a password or a login code.
 - **A public game repo holds nothing private:** no player names or ids, no sales or ad numbers, no unreleased content names.
+- **Cat Cafe reference.** The repo `derekburnz/Cat-Cafe` is our reference for mechanics only. Our names, art and audio stay our own (issue 1539).
 - **Young audience by default, original IP only.** Paid random items follow the `monetization-policy` skill every time.
 - **Creator Store assets** are scanned for scripts before use.
 - **Uploads have the same owner as the game.** If a group owns the game, upload under the group and check the asset loads in the live game.
