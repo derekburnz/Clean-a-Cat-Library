@@ -1,0 +1,44 @@
+name: Delete old branches once
+# One-time cleanup, started by hand from the Actions tab. Never on a schedule or push.
+# It deletes only the branches written in the list below (no wildcards) and skips any
+# that is the default branch, has an open pull request, or has moved since it was listed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the listed branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          LIST='
+            claude/loaf-stills-1206 ad43b162a2c477f3c26da1c42b1d34063dd4ce94
+            claude/project-thread-ipbvev 8f0bc5f68c91461872ac5c1d1d07ff94ed485a1a
+            claude/project-thread-xkd731 bc65ef642cb6242f3572f812818c1450167ae231
+            claude/project-thread-3ahgsl df37f598d3e4e6de4ff162572216029476fc2555
+            claude/project-thread-5bk9ob cebe427185590023d01c756bfa6a16b3eccb1562
+            claude/project-thread-h6lnhn 15288a872705ccf5e83139d2af5d46904d72c990
+            claude/project-thread-r0i85j 93312576913efe8ab74198fbcbde3883ac856cf2
+            claude/project-thread-vamibm c682aa899465574fd2d3d260f83f0d258980f766
+          '
+          DEFAULT=$(gh api "repos/$REPO" --jq .default_branch)
+          deleted=0; skipped=0
+          while read -r name sha; do
+            [ -z "$name" ] && continue
+            if [ "$name" = "$DEFAULT" ]; then echo "SKIP $name: default branch"; skipped=$((skipped+1)); continue; fi
+            head=$(gh api "repos/$REPO/branches/$name" --jq .commit.sha 2>/dev/null || true)
+            if [ -z "$head" ]; then echo "SKIP $name: already gone"; skipped=$((skipped+1)); continue; fi
+            if [ "$head" != "$sha" ]; then echo "SKIP $name: moved since listed ($head)"; skipped=$((skipped+1)); continue; fi
+            open=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%/*}:$name" --jq length)
+            if [ "$open" != "0" ]; then echo "SKIP $name: has an open pull request"; skipped=$((skipped+1)); continue; fi
+            if gh api -X DELETE "repos/$REPO/git/refs/heads/$name" >/dev/null; then echo "DELETED $name"; deleted=$((deleted+1)); else echo "SKIP $name: delete failed"; skipped=$((skipped+1)); fi
+          done <<< "$LIST"
+          echo "Done: $deleted deleted, $skipped skipped."
