@@ -34,6 +34,8 @@ Verdicts: **adopt** (take as is), **adapt** (take the idea, fit it to our rules)
 
 **One idea worth adapting:** its "proof, not vibes" method. When Gameplay rewrites a slow Luau function for phone lag, record real inputs and outputs from a Studio Play run, replay them against the new version, and keep it switched off until every case matches. Hold back some cases the agent never saw. This fits our live switches (rule 16) and the `roblox-performance` skill above.
 
+**All of EL4CTEO's other repos** (Studio MCP, DevForum MCP, shrink-anything, greenci and more) are listed with first verdicts in game repo issue #1775.
+
 **Top picks, in order:** roblox-code-review, roblox-analytics-liveops, roblox-security, roblox-performance, then refresh the 5 we already have.
 
 ## Other agent skills and Claude Code setups
