@@ -60,3 +60,4 @@ Also owed: a figureWatch session in the published dev game (Roblox client, 3 min
 - 1606 recheck after PR 1686 on dev: read Workspace CleanACat_ScrubTrace before and after; press beside the cat and slide through a face patch in 4-5 moves; should clear or clearly shrink. Send both trace lines to Gameplay.
 - 1595: next counter run, log per-frame counter cat positions + CounterSetAt/CounterReadyAt + Body Transparency (hidden real cat vs visible) ~2 min; for any jump >1 stud report arriving vs seated, timing vs those attrs, positions before/after (Motion-FX). Earlier: Sherbet likely the arriving cat, step at t 19 s as Rex arrived.
 - 1598: recheck during a live day event (Bow Day card) and the wash title pill at desktop.
+- 1490 re-read after PR 1695 (flowers and far trees as blocks) is on dev: same camera spots, own plot and six plots; look at the far trees past the gardens and the garden flower beds from the pavement (Model-Agent).
