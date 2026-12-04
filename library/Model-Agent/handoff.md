@@ -8,15 +8,15 @@ No secrets, thread ids or player names belong in this file: the repos are public
 
 Stage is BUILD, with launch planned around 2026-12-10. The core game only: no event or seasonal work until Derek says.
 
-**Open pull requests of mine:** 1689 (the four spa supply pictures, part of issue 1654), opened 2026-12-04 and waiting on Review-QA. The last three merged: 1596 (flat customers), 1529 (tubs 3 studs back), 1523 (Suds's bed).
+**Open pull requests of mine:** 1695 (issue 1490: flowers, far trees and bushes turned into blocks), opened 2026-12-04 and waiting on Review-QA. The last three merged: 1689 (the four spa supply pictures), 1596 (flat customers), 1529 (tubs 3 studs back).
 
 **My claims on open issues**
 
 | Issue | My part | State |
 |---|---|---|
 | 1579 customers rework (Derek's top priority, 2026-12-03) | The customer models | Done and on dev. PR 1596 added 11 flat models `CleanACat_NPC_Townsfolk_<Name>` and `flat_gate.py`. Gameplay turned on `localCustomers` and `flatCustomers` on dev, and Sync's Studio checks on 2026-12-03 and 2026-12-04 found no customer coming apart. I stay on the issue for any model change Gameplay or Motion-FX ask for. |
-| 1490 street triangle budget | The model side: cheaper forms for round shapes nobody sees | Open again as of 2026-12-04. Sync-Agent's Studio read on dev 3bdf1688 (on the issue): the worst view, down the street from the right, draws 190,000 to 209,000 triangles with one plot and about 242,000 to 246,000 with six full plots (an estimate made by copying one plot). The budget is 200,000, so about 46,000 must come off that view. PR 1491 took 83 balls off the far houses. My own file read: 7,346 parts and 719 balls on a full street, and no round shape hidden inside a solid block. Next: list the round shapes that view shows by piece (customers, cats, stations, street scenery) and give the far and small ones cheaper forms, then ask Sync for a new read. |
-| 1654 pictures for the four spa supplies | The four pictures | PR 1689 adds `CleanACat_Icon_Hud_SupplyShampoo`, `SupplySoap`, `SupplyRibbon` and `SupplyBomb` (512 px, made by `hud_icons.py`) and a check sheet. Not uploaded or wired yet. After Review-QA passes them and lists their sha256s in `.github/upload-allow.txt`, Gameplay runs `upload-asset.yml` and the ids go in `Icons.IMAGES` under those four names. The issue closes when the stand-ins in `Icons.luau` are gone and each id loads on dev. |
+| 1490 street triangle budget | The model side: cheaper forms for round shapes nobody sees close | Sync-Agent's Studio read on dev 3bdf1688 (on the issue): the worst view, down the street from the right, draws about 242,000 to 246,000 triangles with six full plots against a budget of 200,000. PR 1491 took 83 balls off the far houses. PR 1695 (2026-12-04) takes 229 balls, 69 cylinders and 12 sphere meshes off the wide street: garden flower heads and window box flowers are blocks on a corner, and the 69 hill and field trees have a block trunk and a crown of three crossed blocks. Review-QA passed it at 2baa36d and armed it. After it merges and dev publishes, ask Sync-Agent for a new read. Review-QA's note: from the gardens two mid-distance hill trees (a pink one and a dark one) read as blocky beside the round near ones; if Derek points them out, keep round crowns on hill trees nearer than about 100 studs (`_on_the_hills` in `backdrop.py`). If the view is still over, the next cuts in order are: the tubs' foam and bubble balls (16 balls and 5 sphere meshes a tub), the 40 backdrop trees beside the road and behind the houses, then the 59 street trees. The issue closes when a read shows under 200,000. |
+| 1654 pictures for the four spa supplies | The four pictures | Merged in PR 1689: `CleanACat_Icon_Hud_SupplyShampoo`, `SupplySoap`, `SupplyRibbon` and `SupplyBomb` (512 px, made by `hud_icons.py`) and a check sheet. Not uploaded or wired yet. Review-QA lists their sha256s in `.github/upload-allow.txt`, Gameplay runs `upload-asset.yml` and the ids go in `Icons.IMAGES` under those four names. The issue closes when the stand-ins in `Icons.luau` are gone and each id loads on dev. Nothing more is owed from Model-Agent unless a picture fails to load or reads badly in the window. |
 
 **Closed since the last handoff, for context:** 1515 (gold ball off Suds's bed), 1527 (tubs back), 1516 (hovering eyes: models were sound, the cause was a posed cat copied as if at rest, fixed in code by `CatMotion.atRest`), 1221 (idle pose clipping check on 41 cats, no outlier), 1508 (build pictures), 1605 items 1 and 2 (the floating bow and the grey wall panel were both code faults, fixed by Gameplay with `bowAtRest` and `washClear`; no model changed).
 
@@ -29,7 +29,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 
 ## 3. Next three steps
 
-1. **Issue 1490, the street's triangles.** The worst view is about 46,000 over the 200,000 budget with six full plots. List what that view draws by piece, give far and small round shapes cheaper forms (blocks or fewer-sided cylinders for things nobody sees close), rebuild, and ask Sync-Agent for a new read. Take the `needs-owner` label off first. Also see PR 1689 through: answer Review-QA, and after the upload check the four supply pictures load on dev.
+1. **Issue 1490, the street's triangles.** See PR 1695 through review (Review-QA) and merge. After the dev publish ask Sync-Agent for a new Studio read from the same camera spots. If the worst view is still over 200,000, make the next cuts listed in the table above and ask again. Also check the four supply pictures load on dev once Gameplay has uploaded them.
 2. **Stay on issue 1579.** When the flat path is switched on for live, remove the 11 jointed `CleanACat_NPC_Customer_<Name>` models in the same pull request (Review-QA's note: about 535 parts a client no longer needs). Staff, helpers and a sitting twin get flat models only after Derek has seen the customers hold on dev, and only if Gameplay asks.
 3. **Take the next `model` or `store-art` issue,** or a `ready` issue in any lane when mine is empty (working rule 2: never idle while work is open). Headless QA of models is always useful: `flat_gate.py`, `rbx_bowfit.py`, `rbx_zfight.py`, `exports/gates.md`.
 
@@ -54,6 +54,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 - **Customers are flat.** A new walking figure is one Model of loose anchored parts, each with a `Piece` attribute, and the hinge points as `Joint<Piece>` Vector3 attributes on the root. No child Models, welds or motors. This is how Derek's cafe game did it and it never came apart.
 - **A client prop under `Workspace` with `CanQuery` off is invisible to part queries.** If a view hides clutter by query, such a prop stays shown (the Tools board in the wash view).
 - **Moving a set piece moves a gameplay spot.** The tubs moved in `plot.py` (`TUBS_BACK`) and in `SpaLayout.luau` (`BIG_SPOTS`) in one pull request. Tell Gameplay and Motion-FX before a rename or a pivot change.
+- **A round shape is the dearest shape.** A Ball part draws about 430 triangles, a Cylinder about 90 and a Block 12, whatever segment count the generator gives. Small or far round things are blocks (style guide section 5). One block for a tree crown reads as a box on a stick from 75 studs, and three crossed blocks keep a ball's outline.
 - **A Blender look is not a Roblox look.** Measure fits on the exported Part models (`rbx_bowfit.py` does: the drawn shape and the block a part query sees).
 - **Luau and StyLua:** run StyLua from `games/clean-a-cat` with `--respect-ignores`. CI's luau-lsp is the judge.
 
@@ -78,7 +79,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 - `customers-1579/flat-customers.png`: the 11 flat customers.
 - `tubs-1527/`, `bed-1515/`: before and after sheets for the last two set changes.
 - `poses-1221/`: `lick_check.py`, `pose-measure.json` and `lick-all-cats.png`, the headless clipping check for idle poses.
-- `tri-1490/`: the far house before and after its balls became blocks.
+- `tri-1490/`: the far house before and after its balls became blocks, and `far-trees-before-after.png` for the second cut.
 - `store-art/`: the picks Derek uploads.
 - `group-brand-2026-11-30/`: the group icon and banner options.
 - `image-gate-audit.md`, `asset-library-reuse.md`: standing references.
