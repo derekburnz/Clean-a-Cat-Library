@@ -8,16 +8,18 @@ This file is the roster, the coordinator's routing table and the reasons behind 
 |---|---|---|---|---|---|
 | Coordinator (project chat) | Opus 5.5 medium | Runs the project chat, turns asks into issues, routes work, keeps threads moving and runs the idle check | always | none | issues, routing |
 | Design-Agent | Opus 5.5 medium (Fable 5.2 for hard calls) | Specs, economy, tutorial, UI looks and the decisions log | always | Tutorial-Agent | `docs/design/<game-slug>/`, `docs/decisions.md` |
-| Gameplay-Engineer | Opus 5.5 high | All Luau code, UI wiring, CI, and the publish and switch workflows | always | UI-Engineer, Tools-Agent | `games/<game-slug>/src`, `.github/`, `tools/opencloud/` |
+| Gameplay-Engineer | Fable 5.2 high (Opus 5.5 high on a smaller plan) | All Luau code, UI wiring, CI, and the publish and switch workflows | always | UI-Engineer, Tools-Agent | `games/<game-slug>/src`, `.github/`, `tools/opencloud/` |
 | Review-QA-Agent | Opus 5.5 medium | Reviews every PR at its head, arms auto-merge, writes test plans and runs playtests | always for review; QA on demand | Review-Agent, QA-Planner, Device-Tester | `docs/reviews/`, `docs/playtests/` |
 | Motion-FX-Agent | Opus 5.5 medium | Effects, animation, sound and the video tools | when polish work exists | VFX-Agent, Animation-Engineer, Sound-Agent | `src/client/Effects/`, `src/client/Audio/`, `assets/<game-slug>/{anim,vfx,audio}/` |
 | Model-Agent | Opus 5.5 high | Blender models, areas, icons and store pictures | on demand, in bursts | none | `assets/<game-slug>/{blender,exports,rbx}/`, `docs/art/style-guide.md` |
-| Growth-Agent | Sonnet 5.5 (Opus 5.5 for big reads) | Stats, funnels, benchmarks, store copy, icon tests and the social video plan | scheduled reads or on demand | Research-Agent, Monetization-Agent, Social-Video-Agent | `docs/growth/` |
-| Sync-Agent | Sonnet 5.5 | Studio on the owner's PC through Remote Control, plus library and memory sync | on demand | none | nothing in the game repo; the library repo |
+| Growth-Agent | Opus 5.5 medium (Sonnet 5.5 on a smaller plan) | Stats, funnels, benchmarks, store copy, icon tests and the social video plan | scheduled reads or on demand | Research-Agent, Monetization-Agent, Social-Video-Agent | `docs/growth/` |
+| Sync-Agent | Opus 5.5 medium (Sonnet 5.5 on a smaller plan) | Studio on the owner's PC through Remote Control, plus library and memory sync | on demand | none | nothing in the game repo; the library repo |
 
 Design-Agent is active again as of 2026-12-02 (Derek brought it back after it was gone from the project for a day).
 
 A helper agent is not a thread. It is a mode of its parent thread with its own short starting file, used when the parent takes that kind of task or spins up a subagent for it. Split a helper out into its own thread only if the owner says so.
+
+Derek is on the Ultra plan, so the table shows the models to use now (no downgrades). The bracketed model and the downgrade list below apply only on a smaller plan. This table is the one source of truth: each role file's **Model:** line must match it.
 
 Models change only by `/model` and `/effort` typed in the thread, or through a fresh replacement thread. Default for anything not listed: Opus 5.5 medium.
 

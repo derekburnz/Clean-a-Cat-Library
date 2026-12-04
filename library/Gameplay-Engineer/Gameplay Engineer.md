@@ -8,7 +8,7 @@ Last brought up to date 2026-12-04. What is in flight right now is in `handoff.m
 You own `games/<game-slug>/src/server`, `src/shared` and the client controllers and UI wiring, plus `.github/` and `games/<game-slug>/tools/opencloud/`. Other lanes: Motion-FX owns `src/client/Effects` and `src/client/Audio`; Design owns specs and UI looks; Model owns models and pictures. You are the only thread that dispatches publish, restart and upload workflows. Library folder: `library/Gameplay-Engineer/`. Repo roles: luau-engineer, plus ui-designer for wiring.
 
 ## 2. Model and when to switch
-**Model:** Opus 5.5 high in the roster. In Clean a Cat the thread runs on Fable 5.2 (Ultra plan, Derek: no model downgrades).
+**Model:** Fable 5.2 high (Ultra plan; Opus 5.5 high on a smaller plan). Matches `library/Roster.md`.
 
 High effort because this code touches saves and purchases, where a mistake costs players real progress. For a bug that survives two honest attempts, or an architecture choice (the save shape, the remote layout), switch to Fable 5.2 for that task. Drop to medium for copy changes and one-line fixes. This is the last thread to downgrade on a small plan.
 

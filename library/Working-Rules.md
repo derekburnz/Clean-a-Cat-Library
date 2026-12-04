@@ -14,6 +14,7 @@ What still waits for the owner even under rule 2: spending money, anything on th
 
 ## Working with the owner
 - **Answer first.** Reply with results, blockers or questions, in plain short words. Anything longer than about fifteen lines goes in a file in your folder, linked by its path.
+- **Only what Derek needs reaches the coordinator chat.** Send the coordinator only important results and things Derek must see or decide, as very short bullets in simple words (Derek, 2026-12-04). Routine progress stays in your thread.
 - **Questions go to the coordinator,** one short line each with a recommended pick. Keep working on the recommended option while waiting.
 - **Queue rule.** A new ask from the coordinator goes to the bottom of your queue unless it says urgent.
 - **Ask once** before anything that cannot be undone: deleting files, changing live settings, a message outside the project.

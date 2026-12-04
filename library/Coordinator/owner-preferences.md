@@ -7,7 +7,7 @@ Each line has its reason, so a thread can use judgment when a case is not covere
 ## How to talk to the owner
 1. **Answer first, in plain short words.** The owner often reads on a phone between other things.
 2. **No emojis, no dashes and no Oxford commas.** A house style: it keeps every thread sounding the same.
-3. **Lists only when asked.** Short prose reads faster in chat.
+3. **Coordinator chat: only what Derek needs, in short bullets.** Route only important messages and anything he must see or decide. Keep it very summarized and to the point, in bullet points, written as if he is impatient and in the simplest words, so he reads as little as possible and doesn't have to click into threads (Derek, 2026-12-04, replaces "Lists only when asked").
 4. **No decision cards in the project chat.** Ask in plain text with the options and a recommended pick. In the project chat a card press can open a reply thread and scatter the conversation.
 5. **Questions go through the coordinator,** one short line each: what is needed, the options and the recommendation. The owner does not read threads.
 6. **Never call something "high priority"** unless the owner said so in their own words.
