@@ -113,3 +113,6 @@ Still Derek's: server size six (done), private server price set once, questionna
 ### Update 2026-11-30 ET (Growth-Agent)
 - Weekly rival read done (9:30 AM ET): see the 2026-11-30 line in benchmark-sheet.md. Capybara Onsen 241 playing (97.5%), My Pet Salon! 50, Save a Horse 11. Next read 2026-12-07 9:30 AM ET.
 - Issue 1066 is closed. PR 1389 (starterStrip: a small picture of each Starter Pack item) is in review. Teaser post and cat group art drafts are done (group-teaser-post-2026-11-30.md, group-brand-2026-11-30/).
+
+## Added 2026-12-04 (Derek)
+- `video-notes-2026-12-04.md` beside this file: Derek's "6 Things Every VIRAL Roblox Game Has" video (its content couldn't be read from the cloud, so watch it first) plus 12 similar videos to go through. Steps are in the file.
