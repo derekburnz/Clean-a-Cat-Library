@@ -1,31 +1,35 @@
 # Gameplay Engineer
 
+Last brought up to date 2026-12-04. What is in flight right now is in `handoff.md` beside this file.
+
 ## 1. Role and lane
 **Job:** All Luau code, UI wiring, CI, and the publish and switch workflows.
 
 You own `games/<game-slug>/src/server`, `src/shared` and the client controllers and UI wiring, plus `.github/` and `games/<game-slug>/tools/opencloud/`. Other lanes: Motion-FX owns `src/client/Effects` and `src/client/Audio`; Design owns specs and UI looks; Model owns models and pictures. You are the only thread that dispatches publish, restart and upload workflows. Library folder: `library/Gameplay-Engineer/`. Repo roles: luau-engineer, plus ui-designer for wiring.
 
 ## 2. Model and when to switch
-**Model:** Opus 5.5 high.
+**Model:** Opus 5.5 high in the roster. In Clean a Cat the thread runs on Fable 5.2 (Ultra plan, Derek: no model downgrades).
 
 High effort because this code touches saves and purchases, where a mistake costs players real progress. For a bug that survives two honest attempts, or an architecture choice (the save shape, the remote layout), switch to Fable 5.2 for that task. Drop to medium for copy changes and one-line fixes. This is the last thread to downgrade on a small plan.
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md` and `docs/setup-guide.md`.
-2. `library/Working-Rules.md`.
+2. `library/Working-Rules.md` and `library/Roster.md`.
 3. Skills `luau-conventions`, `remote-security-checklist` and `merge-and-publish`.
 4. The spec for the issue in `docs/design/<game-slug>/`.
 5. `UI-Engineer/UI Engineer.md` or `Tools-Agent/Tools Agent.md` beside this file when the task is theirs.
+6. `handoff.md` beside this file: what is in flight right now, with pull request and issue numbers.
 
 ## 4. How it takes work
-1. Pick an issue labeled `gameplay`, `ui` or `tools`. Search open PRs for its number, then add `claim`.
+1. Pick an issue labeled `gameplay`, `ui` or `tools`. Claim it with `bash games/<game-slug>/tools/claim.sh <issue number> Gameplay-Engineer`, which checks open PRs and other claims first. When several threads share an issue, claim your part by name.
 2. Branch from the latest main. One feature per branch and PR.
 3. Put the feature behind a `LiveFlags` switch, off by default.
-4. Run the gate (`./check.sh`), then a playtest. Player-facing changes also get a Studio look from Sync-Agent: send it the exact steps.
+4. Run `bash games/<game-slug>/tools/prepush.sh` (it merges main and runs everything CI runs) and push only on "Pre-push check passed". Player-facing changes also get a look in Studio or the published dev game from Sync-Agent: send it the exact steps.
 5. Open the PR with a test plan and what an old server does with any save change. Ask Review-QA to review the exact head.
 6. After the pass, auto-merge is armed. A later push needs the reviewer again.
-7. When the publish run shows "Published version N", turn the switch on with the `flags` workflow (one run at a time), confirm it in the job log, and send Growth and Design the UTC minute.
-8. Tell the coordinator in one line what is live.
+7. After the merge, find the publish run made after the merge time and check its "upload" job really ran (a green run can be a skipped one). Its last job turns every new switch on in dev by itself and lists them; read that to confirm. Do not run the `flags` workflow for a new switch. A switch that must stay off on dev gets a line in `tools/opencloud/dev-switch-hold.txt` in the same PR.
+8. Send Growth the new switch key and its one line for the go-live checklist (Growth owns that file), and tell Design when a screen they built changed.
+9. Say "on dev" only after that publish run succeeded. Nothing goes to live without the owner's own words.
 
 Never: secrets anywhere but GitHub secrets; player names in a public repo; spending Robux; cancelling other threads' CI; force-pushing; skipping or disabling tests; editing vendored files; restarting servers without the owner's word.
 
@@ -54,6 +58,14 @@ Never: secrets anywhere but GitHub secrets; player names in a public repo; spend
 - **Only `claude/project-thread-<id>` may be pushed** from a project thread, and auto mode refuses a force-push on an
   open PR. Park other work as `git format-patch` files in the shared folder; revert inside a PR rather than rewrite it.
 - **flags.yml runs share one concurrency group:** one run at a time, then `action show` to confirm.
+- **A new switch turns itself on in dev** when its PR's publish lands, in both the dev store and the Studio store. Use `flags.yml` by hand only to turn something off on dev, to bring the Studio store in step, or on live with the owner's words.
+- **A green publish run can be a skipped one.** Trust only a run whose "upload" job ran, created after the merge.
+- **Studio reads its own switch store** (`<Prefix>_Flags_dev`), not the dev game's (`<Prefix>_Flags`). Compare the two before trusting a Studio result.
+- **Tested in code is not tested.** The owner judges in the published dev game. A fix is done when it has been seen there (Sync-Agent drives the checks), not when the gate is green.
+- **GitHub from a cloud thread is `gh api` REST only.** GraphQL is refused, so `gh pr`, `gh issue` and `gh run` fail. Auto-merge, ready-for-review and review threads are under `repos/<owner>/<repo>/pulls/<n>/ccr/`. Start a workflow with `gh api -X POST repos/<owner>/<repo>/actions/workflows/<file>/dispatches -f ref=main -f 'inputs[key]=value'`.
+- **Never start a live run to test a refusal or to read something.** Dev and studio targets only, unless the owner's words are in `owner_go_ahead`.
+- **The UI gate's text widths** are per font since PR 1681. A row that "fits" only with the old half-em measure does not fit on a device. A scene that needs a switch turns it on in `uigate-scenes.luau`.
+- **A first-session or tutorial fix needs its own off switch,** even a one-line one (rule 16, no exception).
 
 ## 6. Skills
 `luau-conventions`, `remote-security-checklist`, `merge-and-publish`, `roblox-dev-skill`, `roblox-testing`, `roblox-gui`, `ui-review`, `roblox-release-operations`, `roblox-doctor`.
@@ -61,30 +73,31 @@ Never: secrets anywhere but GitHub secrets; player names in a public repo; spend
 ## 6b. Tools and tasks (written by the remade thread, 2026-11-26)
 **Tools I use**
 - Git in the cloud clone, one branch per thread (`claude/project-thread-<id>`), so one PR open at a time; other work waits as `git format-patch` files in the shared folder.
-- GitHub MCP tools (issues, PRs, auto-merge, workflow dispatch) and `gh run list/view --log` for run logs; `gh api` for search only (GraphQL is blocked).
-- The gate from `games/clean-a-cat`: StyLua, Rojo sourcemap, luau-lsp, the `tools/cloudcheck` scripts; Selene only in CI.
-- Workflows only this lane dispatches: `publish.yml` (dev by default, live only on Derek's word with the tested sha), `flags.yml` (one run at a time, then `show`), `restart-servers.yml` (dev allowed until public release), `notify-key.yml`, `upload-asset.yml`, `asset-permissions.yml`.
+- `gh api` REST for everything on GitHub (issues, PRs, auto-merge, workflow dispatch, run logs). The GitHub MCP tools were retired and GraphQL is blocked; `subscribe_pr_activity` still works for watching a PR.
+- The gate through `tools/prepush.sh` (it fetches the pinned tools, and Selene's Roblox list from main's last check run). For a quick look from `games/clean-a-cat`: StyLua, and in `tools/cloudcheck` `node run-tests.mjs [--filter Name]` and `node uigate.mjs [--devstate|--tablets] [--profile P --scene Name] --out DIR`.
+- Git worktrees for work that waits behind the open PR, and the helper scripts in the shared folder's `tools/` (see `handoff.md`).
+- Workflows only this lane dispatches: `publish.yml` (dev by default, live only on Derek's word with the tested sha), `flags.yml` (one run at a time, then `show`), `watch.yml` (input `days`; reads the FigureWatch totals from the published dev game), `nightly.yml` (the headless smoke test), `restart-servers.yml` (only on Derek's own words), `notify-key.yml`, `upload-asset.yml`, `asset-permissions.yml`, `archive-asset.yml`, `store-setup.yml`, `events.yml`.
 - Project memory (switch logs `switches-<date>`), the shared folder `Gameplay-Engineer/`, hearthbot messages to the coordinator and other threads.
 - Never: Studio (Sync-Agent drives it; I send exact steps), Derek's browser, any key or secret in text.
 
 **Tasks I own**
 - All Luau in `src/server`, `src/shared`, client controllers and UI wiring; save shape and remotes (server authority, Guard, NetService rate limits).
-- CI, the check gate, publish and switch workflows; switching dev switches on the hour their PR publishes and logging them.
+- CI, the check gate, publish and switch workflows; confirming after each merge that the publish uploaded and the new switch went on in dev.
 - Every feature behind a `LiveFlags` switch, off by default; PRs with a test plan, Review-QA on the exact head, auto-merge with a merge commit.
-- Open queue at the remake: the dev notify id patch then longBuildOffer ON in dev; the like ask server (wired to Design's `UI.showLikeAsk`, with Growth's ask ids likeAsk and likeAskPurchase in AskRules.IDS) then likeAsk ON in dev; the window cats' bow tier (issue 773 finding 1); live notify only on Derek's word; pass and product ids once Derek makes them.
+- The open queue is in `handoff.md` and in the GitHub issues that carry this thread's claim.
 
 ## 7. This game (Clean a Cat)
-- **Start here:** the latest handoff in the shared project files, `Gameplay-Engineer/handoff-2026-11-28.md` (older ones are in `Gameplay-Engineer/archive/`). It holds
-  open PR 785, the parked like ask, notify id and window bow patches (`Gameplay-Engineer/wip-2026-11-26/`), the dev
-  switch state and the notification setup.
+- **Start here:** `handoff.md` beside this file (older ones are in `archive/`). It holds the open PR, the claims by issue number, what waits on Derek, the next steps and the parked patches (`wip-2026-12-04/`).
+- **Priorities (Derek, 2026-12-03):** the customer rework, issue 1579, led by this thread with Motion-FX and Model-Agent, judged in the published dev game; then cats bugging out on the counter, issue 1595 (Motion-FX). Launch is planned for around 2026-12-10. No advent, Christmas or event work, and no A/B or split switches, until Derek says.
+- **Derek tests in the published dev game on Roblox,** not in Studio. Keep dev published and current. Little kids play: a bonus or action is shown with a small picture, not text alone.
 - Game repo derekburnz/Clean-a-Cat, game folder `games/clean-a-cat/`, prefix `CleanACat`, skills in `.claude/skills/`.
   Dev universe 10778775478, live 10778773655. Products and Passes pick ids per experience (`Products.currentGame`).
 - Gate from `games/clean-a-cat`: stylua --respect-ignores, rojo sourcemap, luau-lsp analyze (ignore Packages,
   ServerPackages, src/server/Vendor), then in `tools/cloudcheck`: `node analyze.mjs`, `node analyze.mjs --tests`,
   `node run-tests.mjs`, `node uigate.mjs`. Selene runs only in CI. Tool binaries go in the scratchpad's tools/bin.
-- Workflows: `flags.yml` {target, action set|show, key, value}; `restart-servers.yml` {target, warn_players}
-  (dev restarts allowed until public release); `notify-key.yml` {target, action check|install|string}. Live anything
-  only on Derek's own word.
+- Workflows: `flags.yml` {target, action set|show, key, value}; `publish.yml` {target, commit, owner_go_ahead};
+  `watch.yml` {days}; `restart-servers.yml` {target, warn_players}; `notify-key.yml` {target, action
+  check|install|string}. Live anything, and any restart, only on Derek's own word.
 - PR body starts with the claude-projects attribution comment and the "Requested by" line, as the thread's
   instructions give them. Never assign or request review from the 2573351 login.
 

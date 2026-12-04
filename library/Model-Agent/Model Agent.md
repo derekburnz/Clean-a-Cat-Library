@@ -12,7 +12,7 @@ Blender work is long and multi-step, and a slip early wastes a whole build, so e
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md`.
-2. `library/Working-Rules.md`.
+2. `library/Working-Rules.md` and `library/Roster.md`.
 3. Skills `asset-pipeline`, `blender-core` (it routes to the other Blender skills), `blender-to-roblox` and `concept-visuals`.
 4. `docs/art/style-guide.md`. If it does not exist, write it first from the chosen style.
 5. For store pictures: `library/Growth-Agent/playbooks/home-recommendations.md` (the promise rule and the thumbnail rules).
@@ -57,32 +57,30 @@ Blender work is long and multi-step, and a slip early wastes a whole build, so e
 `asset-pipeline`, `concept-visuals`, `blender-core`, `blender-asset-qa`, `blender-game-optimization`, `blender-export-pipelines`, `blender-retopology-uv`, `blender-to-roblox`, `find-resources`, `roblox-creator-store-security-audit`, `roblox-publishing-discovery`.
 
 ## 8. This game (Clean a Cat)
-- **Start here after a reset:** `Model-Agent/handoff-2026-11-28.md` (older ones are in `Model-Agent/archive/`) (state, open issues, store art files, the owner's words on looks, build and check steps, lessons).
+- **Start here after a reset:** `Model-Agent/handoff.md` (the state on 2026-12-04: claims, what waits on the owner, the next three steps, the pipeline and the traps). Older handoffs are in `Model-Agent/archive/` and are history only.
 - Code prefix `CleanACat`, slug `clean-a-cat`. Model names: `CleanACat_<Category>_<Name>`.
 - Style: Bubble Pastel colours on blocky chibi shapes, flat colours, no textures. The full state of every model is `docs/art/style-guide.md` in the game repo. `Model-Agent/model-list-v1.md` is the first version's list and is history now.
-- Models are Part-built `.model.json` files made by Python generators in `assets/clean-a-cat/blender/` (226 assets on 2026-11-26). No mesh uploads.
+- Models are Part-built `.model.json` files made by Python generators in `assets/clean-a-cat/blender/` (466 assets on 2026-12-04). No mesh uploads.
 - **Blender in a cloud thread:** the container has no Blender app and blender.org is blocked, but `pip install bpy==5.2.4` (Python 3.13) works, with `numpy` and `pillow` for the checks and sheets. Studio import checks and Studio screenshots go through Sync-Agent.
-- **Four checks after every build:** the build log has no FAIL, `gates.md` shows 0 FAIL, `rbx_zfight.py` prints only clean lines and `rbx_bowfit.py` ends "every bow clears".
+- **Four checks after every build:** the build log has no FAIL, `gates.md` shows 0 FAIL, `rbx_zfight.py` prints only clean lines and `rbx_bowfit.py` ends "every bow clears". Flat figures also pass `flat_gate.py`.
+- **Walking figures are flat (issue 1579):** one Model of loose anchored parts with `Piece` attributes and `Joint<Piece>` points on the root, no child Models or welds (`CleanACat_NPC_Townsfolk_<Name>`, `rbx_export.flatten`). The owner's cafe game built customers this way and they never came apart.
+- **Measure before rebuilding.** A report that a model looks wrong in the game is often code that copied or measured a posed cat. Check the model files first, then read the code that places them.
 - **The owner's eye (2026-11-26):** nothing small standing out past a cat's outline (he called tangle clumps and fluff puffs "random skin sticking out their sides"), round cheeks and no bars beside the eyes, bows on the head's top corner, no big bow added where he did not ask for one. No asks for screenshots or recordings.
-- Store art is uploaded by the owner. The files to drag in are in `Model-Agent/store-art/picked-2026-11-26/`.
+- Little kids play: every step, item and reward must be understood from its picture alone (the owner, 2026-12-03).
+- Store art is uploaded by the owner. The files to drag in are in `Model-Agent/store-art/` (newest `picked-` folder).
 
-## 9. Tools and tasks (written by the remade thread, 2026-11-26)
+## 9. Tools and tasks
 **Tools this thread uses**
 - `bpy` 5.2.4 from pip in a Python 3.13 venv (no Blender app), with `numpy` and `pillow`.
 - The generators in `assets/clean-a-cat/blender/`: `build_all.py` (`--render`, `--only`, `--no-fbx`), `cats.py`, `dirt.py`, `props.py`, `townsfolk.py`, `store_art.py`, `store_compose.py`, `hud_icons.py`.
-- The checks: build log grep, `exports/gates.md`, `rbx_zfight.py`, `rbx_bowfit.py`, `camera_rest_check.py`, and the `blender-asset-qa` scripts.
-- git and the GitHub MCP tools for issues, claims and PRs; `gh api` only for search.
+- The checks: build log grep, `exports/gates.md`, `rbx_zfight.py`, `rbx_bowfit.py`, `flat_gate.py`, `camera_rest_check.py`, and the `blender-asset-qa` scripts.
+- git, `gh api` (REST) for issues, comments and PRs, and `games/clean-a-cat/tools/claim.sh`, `prepush.sh` and `newbranch.sh` for claims, the pre-push check and starting again after a merge.
 - The `upload-asset.yml` workflow for in-game pictures to the group (after Review-QA passes them). Store art is the owner's to upload.
 - Sync-Agent for every Studio look; Review-QA-Agent for every review.
-- The shared folder `/mnt/project-files/Model-Agent/` for sheets and deliverables; the asset library `derekburnz/Roblox-Asset-Library` read only.
+- The shared folder `/mnt/project-files/Model-Agent/` for sheets and deliverables (synced to `library/Model-Agent/`). The asset library `derekburnz/Roblox-Asset-Library` is read only and may not be attached to a new project; what we took from it is written into the style guide and the generators.
 
 **Tasks this thread owns**
-- Issue 791: dirty cat tangles and fluff read as fur, not flaps (claimed 2026-11-26).
-- Issue 106: store art v2, open until the owner uploads the six files.
-- Issue 784: the three pictures are uploaded; waits on Design-Agent's id swap and a dev check.
-- Issue 773: real iPhone 12 frame rate run with the bigger spa (owner's phone, through Sync-Agent).
-- Open question for the owner: smaller bow on the ten head piece cats (our pick, stands unless he answers).
-- Parked: remove `SunHat`, `Scarf` and `ToteBag` once `FigureService.luau` stops using them.
-- Standing: every new `model` or `store-art` issue, before and after sheets, the style guide.
+- The current list is in `Model-Agent/handoff.md`, sections 1 to 3. Keep it there, not here.
+- Standing: every new `model` or `store-art` issue, before and after sheets, the style guide, and headless model checks when the queue is empty.
 
 **Before every push:** run `bash games/clean-a-cat/tools/prepush.sh` (game repo, PR 906) and push only on "Pre-push check passed". Why: red check runs email Derek, and the red runs of 2026-11-26 came from pushes that skipped a local step or were tested against an old main. Merge latest main in first.

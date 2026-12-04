@@ -1,56 +1,41 @@
-# Design-Agent handoff (rebuilt by Sync-Agent, 2026-11-26 ET)
+# Design-Agent handoff (2026-12-04, for the move to a new project)
 
-The Design-Agent thread was deleted before it could hand off. Sync-Agent rebuilt this from GitHub (PRs and issues on derekburnz/Clean-a-Cat) and from the shared Design-Agent folder. Items marked UNCONFIRMED could not be checked from those sources. A new Design-Agent: read this, then `Design Agent.md` (lane and rules), `gdd.md`, `docs/decisions.md`, the `ui-review` skill.
+Read this after `Design Agent.md` beside it, the game repo's `CLAUDE.md`, `library/Working-Rules.md`, `docs/design/clean-a-cat/gdd.md`, `tuning.md`, `products.md` and the newest part of `docs/decisions.md`. Older history is in the merged PRs on derekburnz/Clean-a-Cat.
 
-## Lane in one line
-Design owns `games/clean-a-cat/src/client/UI/` and `assets/clean-a-cat/ui/screens/` (HTML mockups first, then the Luau port), plus design docs under `docs/design/clean-a-cat/` (gdd.md, tuning.md). Every screen ships behind a switch in `src/shared/LiveFlags.luau`, off by default. Mockups for Derek live in the shared folder `Design-Agent/<topic>-<date>/`.
+## Lane
+Design owns UI looks and screens (`games/clean-a-cat/src/client/UI/`, pure view rules in `src/shared/*ViewRules.luau` with specs, client controllers that only feed the UI), the design docs (`docs/design/clean-a-cat/`) and `docs/decisions.md`. Gameplay-Engineer owns server code and the switches it adds; Design builds the UI half of a feature under the same switch. Every screen ships behind a switch in `src/shared/LiveFlags.luau`, off by default; new switches go on in dev by themselves on the next publish.
 
-## Derek's UI calls of 2026-11-26 (after he played dev on his phone)
-- Main HUD grid is 2 by 2: Shop, Build, Helpers, More. Helpers shows once one is hired. More opens a cream tray with Quests, Gifts, Pets, Index and Settings. A dot on More shows when a tray button has a note. (switch `hudTidy`, PR 747)
-- Coins sit on a cream pill with an ink edge, moved up 12 design px; the friend tag is under it. The coins used to look like they hover.
-- No cat bubbles: the waiting faces are hidden (`HUD/Waiting`).
-- At most two prompt bubbles near the boards and door, the nearest within 10 studs; a winning pill such as the door's Take cat shows at any distance (switch `fewerPills`, `Spa/PillLayout.keep`).
-- Starter pack is a small side ad under the coins (`HUD/StarterAd`), not a gift button: ribbon, three items, struck-through shop total, price, "SAVE N%" and a calm time chip. Price is 199 Robux (PR 756 changed 299 to 199). The numbers are computed from live prices and hidden if any price is missing (`StarterViewRules.saving`); they must stay true. Derek asked for "500% value" and was told that is false for this pack. UNCONFIRMED: the exact saving percent shown now, since the price change; read `StarterViewRules` and the pack parts (547 shop total).
-- Build window (`buildWindow`, #751): a Build button opens "Build and upgrades" with builds (price, time, countdown, Built) and tool and bow upgrades. No Robux in the window; Finish now stays on the board.
-- Like row wording on the gift card: "A gift either way, 150 coins" (the like is asked and never shown as checked; only favourite and group are checked, and ticks only on those). Free gifts card title is "Free gifts" with rows: Like (10 s wait, then Claim), Favourite, Join the group, Play 30 minutes. (switch `freeRewards`, PR 732 client, PR 733 server)
-- Counter cards (switch `counterCards`, needs `counterLine` and `heartBar`): each cat on the counter has a small card with an owner chip in the owner's shirt colour and a heart bar (mint full, gold under 60%, coral at the grumpy point), and the mat takes a pale wash of the owner's colour. Nothing on the card is pressable. PR 767 merged; PR 774 makes the card a fixed 84 by 26 px, alternates every second place 1.9 studs higher, FAR 32, and retries once when CounterPlace arrives for newcomers.
+## What is happening right now
+- **Issue 1684 (Derek's note, 2026-12-04):** "i dont like the green pickup cat buttons that much maybe redesign it to fit the game theme". Filed by Design, being taken by Design. Plan: the take cat prompt pill (the world pill near the counter and door; see `Spa/PillLayout` and the prompt pill look in the client) in the game's cream card with the ink outline and a soft pastel top, led by a picture (a cat with a carrying hand), words second, behind a new switch, on in dev for Derek to judge there.
+- **PR 1685** (issue 1581, guide quest side panel, switch `guideQuest`): Review-QA PASS, auto-merge on. With guideQuest on, the tracker under the coins shows one step (picture, words, count and the coins it pays) in place of the dailies; the dailies stay in the Quests menu. That was Derek's ask. Sync checks it on dev on a new and an old save after it merges.
+- Merged on 2026-12-03 and 04: showHand (1611), leaveScreen (1569), the Supplies window (1616) and its Ready tick, tuning and products docs (1658), More tray two lines on narrow phones (1663), weekly crate at the top of Quests (1580), supply pictures in reward toasts (1668), tip jar picture on the away coins line (1680).
 
-## Merged Design PRs (all 2026-11-26 unless noted)
-682 Fuse takes its own taps again; 689 Comfort strong tables; 691 wash meter cheer pops on the bar clear of the cat; 693 Helpers window (level up, mode, rename; issue 526 item 3); 707 HUD icons (Quests, Shop, Pets, Crate, Bow, Helpers pictures); 718 Helpers fixes 697 and 698 plus HUD buttons arrive motion (switch `buttonArrive`); 727 Leave lines (two true friendly lines around Roblox's leave screen, #726); 732 Free gifts client; 747 HUD tidy, starter ad, Build window, fewer pills; 756 like row first line and the 199 starter price; 767 counter cards. Issue 526 (screens for the agreed design) closed as completed 15:41 UTC.
+## Issues filed from Derek's notes (recent)
+1611 hand for minigame hints (done), 1612 double tutorial arrows (done), 1684 pick up cat buttons (open, Design).
+Also filed by Design: 1654 real pictures for the four spa supplies (Model-Agent; stand-in emoji until then).
 
-## Open Design work (updated by the remade Design-Agent, 2026-11-26 4:40 PM ET)
-- Done since the remake: PR 793 (issue 784, round cheek ids for Suds and the two staff HUD pictures), PR 798 (issue 794, real portraits for all 20 cats: `Portraits.IMAGES` holds `<Cat>` and `<Cat>_Dirty1`; `Portraits.imageFor(cat, dirt)` falls back to the nearest lower level; the bench card passes `card.dirt`), PR 817 (issue 816: the away notification is build finished, not tip jar full), PR 824 (issue 822: the Build window changes only the countdown words, `BuildViewRules.sameShape`), PR 829 (issue 825: grey Buy when unaffordable, `BuildViewRules.markShort`). PR 774 (like ask card) merged earlier.
-- Waiting: dirt levels 2 to 4 portraits. Review-QA held them (flaps at the sides, issue 791). Model-Agent's rework PR 831 then re-renders Dirty1 to Dirty4 into shared `Model-Agent/ui-renders/faces-dirt-2026-11-26/`. Next: copy them to `assets/clean-a-cat/ui/icons/portraits/CleanACat_UI_Portrait_<Cat>_Dirty<n>.png`, Review-QA look, group upload by Gameplay-Engineer (upload-asset.yml from this thread's branch), add the ids to `Portraits.IMAGES` (replace the Dirty1 ids if level 1 changed).
-- Waiting: Sync-Agent's dev check that the PR 793 and 798 pictures draw (a blank tile means moderation).
-- Copy handed to Gameplay-Engineer for BubbleRules: issue 814 "notify" (Want a heads up? / We'll tell you when a build is done. Once a day at most. / Sure!) and issue 815 "favourite" (Find us again! / Favourite the spa to find it fast next time. / Favourite). No reward named.
-- Motion-FX agreements: helper popup pop (PR 807), counter card grow only on a cat's first card (PR 808, switch counterCardFx), springUi open 85 percent to 1 in about 0.13 s with no overshoot and an instant close, no More tray pop (PR 811), coin pill bump (issue 826: no pill sound on helper pay, sound at most once every 2 s, no double bump inside 0.5 s).
-- Mockup portraits under `assets/clean-a-cat/ui/screens/img/` are the round cheek renders.
+## Waits on others
+- 1654: Model-Agent's four supply pictures, then swap the ids into `HUD/Icons.luau` (the Supply* names; stand-ins are in STAND_INS).
+- 1598 (QA sweep phone overlaps): what is left is warnings only (Settings X 0.8 px from a toggle, the full recap title under the side buttons on the smallest phone, the recap X over the event lines once liveEvents is on). A 2 px nudge on Settings pushed its X onto the coin pill, so it was left.
+- Gameplay's PR 1683 touches `UI/DayBanner.luau` and `HUD/SideButtons.luau` (the day line hides while the More tray is open; tray tiles 26 px apart). Merge main after it lands before editing those files. Gameplay's coming `windowRefit` switch touches `UI/Window.luau`.
 
-## UI file map (`games/clean-a-cat/src/client/UI/`)
-init, Kit, Window, Motion, Comfort, Portraits, Spotlight; windows: Shop, Starter, Crate, Pets, Helpers, Queue, Settings, QuestBook, CatIndex, CheckinCard, Recap, RenameCard, GiftCard, BuildWindow, HelperPopup, LeaveLines, SudsBubble, CounterCard; HUD/: init, SideButtons, StarterAd, Waiting, WalkButton, WashMeter, StepList, TipLine, HeldTool, Icons. Pure rules sit in `src/shared/*Rules.luau` with specs (BuildViewRules, GiftViewRules, StarterViewRules, CounterCardRules, LikeAskViewRules, BubbleRules).
+## Waits on Derek
+Nothing from Design. He judges 1684 on dev once it ships.
 
-## The gate and the habits
-- `./check.sh` (or check.ps1) from `games/clean-a-cat`: analyze (src and tests), selene, stylua, tests (612 on PR 774), and `uigate` at four screen sizes with named scenes (new screen means a new scene).
-- Nothing under 14 px, prices before any confirm, no window opens by itself, no button in the bottom right corner (Roblox's badge note appears there), HUD numbers are outlined text, only pressable things look like buttons.
-- Starter-pack and like wording go through Review-QA; "no reward named" for likes (monetization-policy, issue 748).
-- Test devices: iPhone 12 is Derek's weakest (Studio stands in with the iPhone 13 frame 844x390), iPad about 2020. Check phone, tablet, desktop, console.
-- Picture and Studio checks are done by Sync-Agent (the only Studio driver); ask it for a run with the commit and the exact things to look at.
-- Mockups for Derek: HTML or PNG into shared `Design-Agent/<topic>-<date>/`; he wants questions he can answer in words, no more asks for screenshots.
+## Next 3 steps
+1. Build 1684: find the take cat pill's look in the client, mock the new look at phone size, port it behind a new switch, gate scenes, PR, Review-QA, merge, tell the coordinator it is on dev.
+2. When 1654's pictures are uploaded, swap the supply ids into Icons.
+3. Pick the next `ui` or `design` issue with no claim (search open PRs for its number first; claim with `bash games/clean-a-cat/tools/claim.sh <n> Design-Agent`).
 
-## Lessons (from the shared notes and PR reviews)
-- A UIGradient on a text label tints the text; put the letter on a child label.
-- Size cards in px, not studs, for phone legibility (the counter card at 43 x 13 px).
-- A neighbour's card must never cover another; stagger.
-- A tutorial target can open something on touch; check.
-- Merge main into a PR that adds a switch to `LiveFlags.luau` before arming it (the lists collide), and keep one entry per key.
-- The thread had a one-branch habit (branch claude/project-thread-997ym5): check the PR merged before resetting the branch.
-
-## State at 2026-11-27 2:30 PM ET (Design-Agent, before a possible account switch)
-- Branch habit: one remote branch `claude/project-thread-3ahgsl`, one PR at a time. Every parked local branch (park-1027 ... park-1090b, work-1111) is merged into main; nothing lives only on the machine.
-- MERGED 2026-11-27 2:27 PM ET: PR 1144 (Closes #1141), "Starter pack HUD: no price means no ad; gone for good once owned". Derek saw a floating ad with no price and a dark bar; cause was a local Studio Play solo with no ProductPrice_/PassPrice_ attributes, and the bar was Midas's shadow (`Card.Hero.Shadow`). Fix in `HUD/StarterAd.luau`: with `starterFloat` on, a nil pack price hides the whole ad; owning any pass of `StarterRules.contents(LiveFlags.isOn)` (Player attribute `Pass_<key>`) hides it at once (AttributeChanged listener); shadow 0.5 x 0.08 at 0.86. Server side already clears StarterEndsAt for owners (StarterService.offered/show). Gate scenes HudStarterFloatNoPack and HudStarterFloatOwned. Next step: Sync checks on dev three states: not bought with a price, price missing, bought.
-- Merged today: 1121 and 1125 (issue 1119, floating starter pack, switch `starterFloat`, ON in dev), 1123, 1124 (float32 TextTransparency tolerance, ButtonInk.unchanged), 1129, 1130 (hide ad while Suds bubble shows on short screens, StarterAd.setHush), 1131 (issue 1122, no two buyable items share a picture, tests/specs/BuyPictures.spec.luau), 1134 (Coins star icon 108922632736355).
-- Switches set by Design today: `starterFloat` on in dev (through Review-QA). None on live.
-- Pictures of the floating pack: shared `Design-Agent/starter-float-2026-11-27/`.
-- Waits on Derek: nothing from Design.
-- Gate how-to: from `games/clean-a-cat/tools/cloudcheck`: `node uigate.mjs --scene X [--devices|--tablets|--profile smallphone] --out dir`, `node run-tests.mjs`. Push only via `bash games/clean-a-cat/tools/prepush.sh > log 2>&1; grep -q "Pre-push check passed" log && git push`.
-- Plan page: fully answered (no open asks); rebuild and republish steps are in memory `plan-page-howto`.
+## Role traps (learned this round)
+- **One PR at a time on the thread's branch.** Build the next feature in a git worktree off origin/main (`git worktree add -B work-x ../wt-x origin/main`, then symlink `tools/cloudcheck/node_modules`), and merge it into the branch only after the open PR merges, via `bash games/clean-a-cat/tools/newbranch.sh` then `git merge work-x`. Never `git add` the node_modules symlink.
+- **prepush.sh takes about 10 minutes.** Run it in the background with a log and wait on "EXIT"; push only on "Pre-push check passed".
+- **LiveFlags.luau conflicts** on every switch PR: keep both sides, main's first, one entry per key. The go-live checklist (`docs/growth/go-live-checklist.md`) is Growth's: never edit it, take main's side, and send Growth the new key and a line.
+- **The dev-state gate** (`node uigate.mjs --devstate`) builds the UI with every dev switch on at once, which normal CI does not. A new HUD button can overflow only there (the sixth More tray button ran under the coins). Run it after any HUD change.
+- **The cloud gate cannot load asset images,** so a real picture shows blank in its renders; stand-in glyphs show. Do not "fix" a blank that is a real id.
+- **Short screens (a06, 705 x 338):** a window with four rows plus extras overflows; tighten rows to the tap size plus 2 and put secondary lines inline before cutting content.
+- **"Code is too complex to typecheck"** in a big UI module (CatIndex) after adding requires: move a block into a top-level helper function.
+- **Cast FindFirstChildOfClass results** (`:: UIGradient?`) before setting properties, or strict mode reads them as Instance.
+- **Stylua only from `games/clean-a-cat` with `--respect-ignores`** and only on the files you changed; running it on all of `tools/cloudcheck` rewrites shim files you do not own. The pinned binary is in `/root/.cache/cleanacat-tools/stylua-*/` after a prepush.
+- **Pictures for little kids (Derek, 2026-12-03):** every bonus, reward and action needs a picture, not words alone. Review-QA checks this.
+- **Odds before any purchase of a random thing,** even for coins (the Catnip Bubble Bomb shows Rare, Epic and Legendary chances from `CatRules.chancesAt`, adding to 100).

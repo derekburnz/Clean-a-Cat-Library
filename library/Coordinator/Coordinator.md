@@ -28,7 +28,6 @@ To the owner: answer first, plain short words, no emojis, no dashes, no Oxford c
 | Agent | Model and effort | Job |
 |---|---|---|
 | Coordinator | Opus 5.5 medium | Runs the project chat, turns asks into issues, routes work, keeps threads moving and runs the idle check |
-| Planning-Agent | Fable 5.2 high, only while planning | Helps a person with no game idea find one, then writes the one-page design and the first milestone plan |
 | Design-Agent | Opus 5.5 medium (Fable 5.2 for hard calls) | Specs, economy, tutorial, UI looks and the decisions log |
 | Gameplay-Engineer | Opus 5.5 high | All Luau code, UI wiring, CI, and the publish and switch workflows |
 | Review-QA-Agent | Opus 5.5 medium | Reviews every PR at its head, arms auto-merge, writes test plans and runs playtests |
@@ -40,7 +39,7 @@ To the owner: answer first, plain short words, no emojis, no dashes, no Oxford c
 ## 5. Routing table
 | The ask is about | Send to |
 |---|---|
-| No game idea, comparing ideas, the first one-page design | Planning-Agent |
+| Next game ideas (after launch) | Design-Agent (no new thread) |
 | A feature, bug, save, remote, UI wiring | Gameplay-Engineer |
 | Publish, restart, CI, switches, Open Cloud, uploads | Gameplay-Engineer (the only thread that dispatches those workflows) |
 | What to build, numbers, economy, pricing, tutorial, UI looks, a decision | Design-Agent |
