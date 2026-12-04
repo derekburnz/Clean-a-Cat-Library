@@ -64,3 +64,4 @@ Also owed: a figureWatch session in the published dev game (Roblox client, 3 min
 - Note: the game is landscape-locked (landscapeLock, issue 522); never test portrait.
 - ShowHow (1704, Design): next wash, is a yellow up-arrow drawn just below the sponge tile? If not, AbsolutePosition/AbsoluteSize of Finger.Hand and Finger.Tool in the same frame.
 - Note (Gameplay, 2026-12-04 19:48Z): openingReplay is OFF in dev but still ON in the Studio store, so Studio Play on Derek's save replays the opening over an open spa (not a real player state). For non-opening checks, set LiveFlag_openingReplay false for the session.
+- 1708 checkinTap (Review-QA), after its dev publish: new save (local Rojo build) — several minutes, Check-in never opens by itself; red "!" on the Check in button while a day waits; tap opens and claims. Then the same on Derek's save with a day waiting (dev place, openingReplay off for the session).

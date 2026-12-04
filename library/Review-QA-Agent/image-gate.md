@@ -65,3 +65,7 @@ detail-4-cats-waiting-at-the-counter 72331ad4ea9e, detail-5-pets-from-crates 280
 - Claws c102dc99638f: a cat paw print with white claw tips, no fingers or hand. PASS.
 - Brush and Smell are being redrawn by Model-Agent.
 - 2:36 PM ET, PR 1702: Brush fecd5e36e655 PASS. A mint handle under a wide pad; the T silhouette reads as a tool. Smell 946ec9d71966 PASS, three separate discs. Allow lines go in after the merge.
+
+- 2026-12-04, PR 1710 (Model, issue 1704): PawHand 362c0b49 PASS. White paw from below, four toes in an arc, pink beans; silhouette is a paw print, no digit or stub. Allow-list PR to follow after merge.
+
+- 2026-12-04: PawHand uploaded by Gameplay, run 47425770134, id 118978981681317 (allow PR 1712).

@@ -1,7 +1,7 @@
 From 6491c8017c3dda02f0d99d70c81cedc5edde99c6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 4 Dec 2026 19:38:36 +0000
-Subject: [PATCH] The sponge and the Pawdicure paw show their real pictures
+Subject: [PATCH 1/2] The sponge and the Pawdicure paw show their real pictures
  (part of issue 1698)
 
 Group uploads from run 47410238186, allow-listed in PR 1700.
