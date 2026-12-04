@@ -23,6 +23,8 @@ Also filed by Design: 1654 real pictures for the four spa supplies (done in PR 1
 ## Waits on Derek
 Nothing from Design. He judges the gold take pill (1684) on dev.
 
+Final as of 2026-12-04 21:30 UTC: no Design work is unfinished or unpushed; every Design PR has merged.
+
 ## Next 3 steps
 1. If Derek wants changes to the gold take pill (1684), adjust it under takeTheme.
 2. Check the supply pictures (1697) and wash tool pictures (1698) read well at toast size on dev.

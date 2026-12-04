@@ -1,4 +1,4 @@
-# Model-Agent handoff, 2026-12-04
+# Model-Agent handoff, 2026-12-04 (final for the project move)
 
 For a new Model-Agent session with no memory. Read `Model Agent.md` (same folder) first for the role, then this file for the state. In the library repo both live in `library/Model-Agent/`. Older handoffs are in `archive/` and are history only.
 
@@ -8,7 +8,7 @@ No secrets, thread ids or player names belong in this file: the repos are public
 
 Stage is BUILD, with launch planned around 2026-12-10. The core game only: no event or seasonal work until Derek says.
 
-**Open pull requests of mine:** 1710 (issue 1704: the hint paw picture), passed Review-QA's image gate at 13349ac on 2026-12-04 and armed; Review-QA opens the allow-list PR for its sum after the merge, then Gameplay uploads it. The last merged: 1702 (issue 1698: Brush and Smell pictures redrawn), 1699 (issue 1490: flowers with petals, round far trees back, lamp poles as blocks), 1695 (issue 1490: first triangle cut), 1689 (the four spa supply pictures).
+**Open pull requests of mine:** none. The branch holds nothing unmerged and nothing is saved as a patch. The last merged: 1710 (issue 1704: the hint paw picture), 1702 (issue 1698: Brush and Smell pictures redrawn), 1699 (issue 1490: flowers with petals, round far trees back, lamp poles as blocks), 1695 (issue 1490: first triangle cut), 1689 (the four spa supply pictures).
 
 **My claims on open issues**
 
@@ -22,14 +22,14 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 
 ## 2. What waits on Derek
 
-- **Issue 1704, the hint picture:** Derek asked for a hand to show the action in wash hints (2026-12-03). A pointing finger is the shape that got his account moderated on 2026-11-27, so I drew a white cat paw (`CleanACat_Icon_Hud_PawHand.png`, PR 1710, sheet `hand-1704/paw-sheet.png`; Design-Agent agreed it, shown at 96 px pointing up; code key `Icons.IMAGES.Hand`, read by Design's PR 1707). Next: Review-QA's image gate and allow list, Gameplay's group upload and the id, then see it load on dev and the coordinator told him the options (paw, open flat glove hand, pointing finger). If he says he wants a real hand, that is his call to make in his own words; it still goes through Review-QA's gate.
+- **Issue 1704, the hint picture:** Derek asked for a hand to show the action in wash hints (2026-12-03). A pointing finger is the shape that got his account moderated on 2026-11-27, so I drew a white cat paw (`CleanACat_Icon_Hud_PawHand.png`, PR 1710, merged; sheet `hand-1704/paw-sheet.png`; Design-Agent agreed it). It is uploaded under the group (the id is on the issue) and Gameplay wires it as `Icons.IMAGES.Hand` in the same pull request as the four wash tool pictures. Derek has not yet seen it in the game. If he asks in his own words for a real hand, draw an open flat glove with no finger apart from the rest and send it through Review-QA's gate first.
 - **Customers in the published dev game:** Derek judges the rework there, not in Studio. If he still sees a split customer, the next look is at the flat models and `flat_gate.py`.
 - **Store art:** Derek uploads store pictures himself. The newest picks are in `store-art/picked-2026-11-29/` (home tile and icon) and `store-art/picked-2026-11-28/` (thumbnail 3 with no cheek strips).
 - Nothing else in my lane waits on him.
 
 ## 3. Next three steps
 
-1. **Pictures in flight.** **Issue 1698, the wash tool pictures** (claimed 2026-12-04): all four are uploaded under the group (ids on the issue; Brush and Smell were redrawn in PR 1702 first, mint handle and sky pad, bubbles floating apart). Gameplay wires all four in one Icons pull request, which closes the issue. What is left for Model-Agent: see each of the four load in the published dev game, then the issue closes.
+1. **See five pictures load on dev.** The four wash tool pictures (issue 1698: Sponge, Brush, Smell, Claws) and the hint paw (issue 1704) are all drawn, merged and uploaded under the group, with their ids on the two issues. Moderation read "Reviewing" at upload. Gameplay wires all five in one `Icons.IMAGES` pull request, which closes 1698. What is left for Model-Agent is rule 18: after that pull request publishes, see each of the five load in the published dev game (ask Sync-Agent for a Studio look), and redraw any that moderation turns down.
 2. **Stay on issue 1579.** When the flat path is switched on for live, remove the 11 jointed `CleanACat_NPC_Customer_<Name>` models in the same pull request (Review-QA's note: about 535 parts a client no longer needs). Staff, helpers and a sitting twin get flat models only after Derek has seen the customers hold on dev, and only if Gameplay asks.
 3. **Take the next `model` or `store-art` issue,** or a `ready` issue in any lane when mine is empty (working rule 2: never idle while work is open). Headless QA of models is always useful: `flat_gate.py`, `rbx_bowfit.py`, `rbx_zfight.py`, `exports/gates.md`.
 
