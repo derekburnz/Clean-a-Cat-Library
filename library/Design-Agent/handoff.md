@@ -6,12 +6,12 @@ Read this after `Design Agent.md` beside it, the game repo's `CLAUDE.md`, `libra
 Design owns UI looks and screens (`games/clean-a-cat/src/client/UI/`, pure view rules in `src/shared/*ViewRules.luau` with specs, client controllers that only feed the UI), the design docs (`docs/design/clean-a-cat/`) and `docs/decisions.md`. Gameplay-Engineer owns server code and the switches it adds; Design builds the UI half of a feature under the same switch. Every screen ships behind a switch in `src/shared/LiveFlags.luau`, off by default; new switches go on in dev by themselves on the next publish.
 
 ## What is happening right now
-- **Issue 1684 (Derek's note, 2026-12-04):** "i dont like the green pickup cat buttons that much maybe redesign it to fit the game theme". Filed by Design, being taken by Design. Plan: the take cat prompt pill (the world pill near the counter and door; see `Spa/PillLayout` and the prompt pill look in the client) in the game's cream card with the ink outline and a soft pastel top, led by a picture (a cat with a carrying hand), words second, behind a new switch, on in dev for Derek to judge there.
-- **PR 1685** (issue 1581, guide quest side panel, switch `guideQuest`): Review-QA PASS, auto-merge on. With guideQuest on, the tracker under the coins shows one step (picture, words, count and the coins it pays) in place of the dailies; the dailies stay in the Quests menu. That was Derek's ask. Sync checks it on dev on a new and an old save after it merges.
+- **Issue 1684 (Derek's note, 2026-12-04):** "i dont like the green pickup cat buttons that much maybe redesign it to fit the game theme". Merged as PR 1690 (switch `takeTheme`, on in dev with the next publish): the take cat pill is the game's warm gold with an ink edge and a white badge holding a paw picture; off keeps the green. Derek judges it on dev. Review-QA asked for a real device look that the paw reads clearly on the white badge.
+- **PR 1685** (issue 1581, guide quest side panel, switch `guideQuest`): merged 2026-12-04; Sync saw it work on a new save. With guideQuest on, the tracker under the coins shows one step (picture, words, count and the coins it pays) in place of the dailies; the dailies stay in the Quests menu. That was Derek's ask. Sync checks it on dev on a new and an old save after it merges.
 - Merged on 2026-12-03 and 04: showHand (1611), leaveScreen (1569), the Supplies window (1616) and its Ready tick, tuning and products docs (1658), More tray two lines on narrow phones (1663), weekly crate at the top of Quests (1580), supply pictures in reward toasts (1668), tip jar picture on the away coins line (1680).
 
 ## Issues filed from Derek's notes (recent)
-1611 hand for minigame hints (done), 1612 double tutorial arrows (done), 1684 pick up cat buttons (open, Design).
+1611 hand for minigame hints (done), 1612 double tutorial arrows (done), 1684 pick up cat buttons (merged, PR 1690).
 Also filed by Design: 1654 real pictures for the four spa supplies (Model-Agent; stand-in emoji until then).
 
 ## Waits on others
@@ -20,10 +20,10 @@ Also filed by Design: 1654 real pictures for the four spa supplies (Model-Agent;
 - Gameplay's PR 1683 touches `UI/DayBanner.luau` and `HUD/SideButtons.luau` (the day line hides while the More tray is open; tray tiles 26 px apart). Merge main after it lands before editing those files. Gameplay's coming `windowRefit` switch touches `UI/Window.luau`.
 
 ## Waits on Derek
-Nothing from Design. He judges 1684 on dev once it ships.
+Nothing from Design. He judges the gold take pill (1684) on dev.
 
 ## Next 3 steps
-1. Build 1684: find the take cat pill's look in the client, mock the new look at phone size, port it behind a new switch, gate scenes, PR, Review-QA, merge, tell the coordinator it is on dev.
+1. If Derek wants changes to the gold take pill (1684), adjust it under takeTheme.
 2. When 1654's pictures are uploaded, swap the supply ids into Icons.
 3. Pick the next `ui` or `design` issue with no claim (search open PRs for its number first; claim with `bash games/clean-a-cat/tools/claim.sh <n> Design-Agent`).
 

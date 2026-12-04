@@ -35,6 +35,7 @@ Blender work is long and multi-step, and a slip early wastes a whole build, so e
 - **Pictures promise only what the first minutes show.** No rare or late-game hero art unless a new player really sees it early.
 - **Few words on a picture:** three at most, huge and high contrast. A picture named after a feature does worse than one that shows an action.
 - **Never the word "free"** on an ad or store picture.
+- **No hands, no money signs, and no shape a moderator could misread** in any uploaded picture: no upright rounded body with a knob on top and no large pink or skin-toned field. Check the black silhouette. A misread thumbs up once got the owner's account suspended.
 
 ## 6. Known traps
 - **User-owned uploads do not load in a group-owned game.** Fallback art hides the failure. Upload under the group and check each id in the live game.

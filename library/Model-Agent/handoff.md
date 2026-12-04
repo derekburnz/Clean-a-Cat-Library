@@ -8,7 +8,7 @@ No secrets, thread ids or player names belong in this file: the repos are public
 
 Stage is BUILD, with launch planned around 2026-12-10. The core game only: no event or seasonal work until Derek says.
 
-**Open pull requests of mine:** none. The last three merged: 1596 (flat customers), 1529 (tubs 3 studs back), 1523 (Suds's bed).
+**Open pull requests of mine:** 1689 (the four spa supply pictures, part of issue 1654), opened 2026-12-04 and waiting on Review-QA. The last three merged: 1596 (flat customers), 1529 (tubs 3 studs back), 1523 (Suds's bed).
 
 **My claims on open issues**
 
@@ -16,12 +16,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 |---|---|---|
 | 1579 customers rework (Derek's top priority, 2026-12-03) | The customer models | Done and on dev. PR 1596 added 11 flat models `CleanACat_NPC_Townsfolk_<Name>` and `flat_gate.py`. Gameplay turned on `localCustomers` and `flatCustomers` on dev, and Sync's Studio checks on 2026-12-03 and 2026-12-04 found no customer coming apart. I stay on the issue for any model change Gameplay or Motion-FX ask for. |
 | 1490 street triangle budget | The model side: cheaper forms for round shapes nobody sees | Open again as of 2026-12-04. Sync-Agent's Studio read on dev 3bdf1688 (on the issue): the worst view, down the street from the right, draws 190,000 to 209,000 triangles with one plot and about 242,000 to 246,000 with six full plots (an estimate made by copying one plot). The budget is 200,000, so about 46,000 must come off that view. PR 1491 took 83 balls off the far houses. My own file read: 7,346 parts and 719 balls on a full street, and no round shape hidden inside a solid block. Next: list the round shapes that view shows by piece (customers, cats, stations, street scenery) and give the far and small ones cheaper forms, then ask Sync for a new read. |
-
-**Open and unclaimed in my lane**
-
-| Issue | What it needs |
-|---|---|
-| 1654 pictures for the four spa supplies | Four item pictures in the game's style for `SupplyShampoo`, `SupplySoap`, `SupplyRibbon` and `SupplyBomb` (emoji stand-ins today in `src/client/UI/HUD/Icons.luau`, `STAND_INS`). Needed before the switch `spaSupplies` goes live. See section 3. |
+| 1654 pictures for the four spa supplies | The four pictures | PR 1689 adds `CleanACat_Icon_Hud_SupplyShampoo`, `SupplySoap`, `SupplyRibbon` and `SupplyBomb` (512 px, made by `hud_icons.py`) and a check sheet. Not uploaded or wired yet. After Review-QA passes them and lists their sha256s in `.github/upload-allow.txt`, Gameplay runs `upload-asset.yml` and the ids go in `Icons.IMAGES` under those four names. The issue closes when the stand-ins in `Icons.luau` are gone and each id loads on dev. |
 
 **Closed since the last handoff, for context:** 1515 (gold ball off Suds's bed), 1527 (tubs back), 1516 (hovering eyes: models were sound, the cause was a posed cat copied as if at rest, fixed in code by `CatMotion.atRest`), 1221 (idle pose clipping check on 41 cats, no outlier), 1508 (build pictures), 1605 items 1 and 2 (the floating bow and the grey wall panel were both code faults, fixed by Gameplay with `bowAtRest` and `washClear`; no model changed).
 
@@ -34,7 +29,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 
 ## 3. Next three steps
 
-1. **Issue 1654, the supply pictures.** Claim it with `bash games/clean-a-cat/tools/claim.sh 1654 Model-Agent`. Render four 512 px pictures with `hud_icons.py` in the look of the other HUD icons (flat colours, thick shapes, readable at 48 px, no hands and no money signs). Kids must know each item from the picture alone. Put them under `assets/clean-a-cat/ui/icons/`, post a check sheet, and open a pull request. Then the chain is: Review-QA adds each file's sha256 to `.github/upload-allow.txt`, Gameplay runs `upload-asset.yml` (group owned), and the ids are wired in `Icons.luau` by its owner. Check each id loads on dev.
+1. **Issue 1490, the street's triangles.** The worst view is about 46,000 over the 200,000 budget with six full plots. List what that view draws by piece, give far and small round shapes cheaper forms (blocks or fewer-sided cylinders for things nobody sees close), rebuild, and ask Sync-Agent for a new read. Take the `needs-owner` label off first. Also see PR 1689 through: answer Review-QA, and after the upload check the four supply pictures load on dev.
 2. **Stay on issue 1579.** When the flat path is switched on for live, remove the 11 jointed `CleanACat_NPC_Customer_<Name>` models in the same pull request (Review-QA's note: about 535 parts a client no longer needs). Staff, helpers and a sitting twin get flat models only after Derek has seen the customers hold on dev, and only if Gameplay asks.
 3. **Take the next `model` or `store-art` issue,** or a `ready` issue in any lane when mine is empty (working rule 2: never idle while work is open). Headless QA of models is always useful: `flat_gate.py`, `rbx_bowfit.py`, `rbx_zfight.py`, `exports/gates.md`.
 
@@ -53,6 +48,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 ## 5. Traps learned in this project
 
 **Models and the game**
+- **The image gate is stricter than "no hands".** Review-QA fails a picture whose silhouette is an upright rounded body with a knob on top, or that has a large pink or skin-toned field (PR 1689: an upright pink pump bottle failed, a squat mint tub passed). Roblox moderation once misread a pink thumbs up and suspended Derek's account. Before drawing, pick a low, wide or clearly boxy silhouette and keep pink to small parts. Look at each picture as a black silhouette too.
 - **A posed cat is not a cat at rest.** Anything that copies, measures or attaches to a live cat (a bow, a carrier copy, a hop) must do it with the cat at rest (`CatMotion.atRest`), or the pose is frozen in. This caused the hovering eyes (1516) and the floating bow (1605). When a "model looks wrong" report arrives, measure the model files first. Several were code.
 - **Bow slots are Derek's call:** the head's top corner at the cat's left, tipped (issue 764), and a smaller bow on the corner for the cats with a head piece (issue 845). Each head piece cat has its own spot in `props.BOW_OWN` so the bow clears the piece. Do not centre them.
 - **Customers are flat.** A new walking figure is one Model of loose anchored parts, each with a `Piece` attribute, and the hinge points as `Joint<Piece>` Vector3 attributes on the root. No child Models, welds or motors. This is how Derek's cafe game did it and it never came apart.
