@@ -5,10 +5,11 @@ A new Growth-Agent with no memory starts here, then reads `Growth Agent.md` besi
 The earlier handoff (2026-11-26 to 2026-11-30: Derek's first money and store decisions, file list, lessons) is kept below under "History". Where the two differ, this top part wins.
 
 ## 1. What I am doing right now
-- **Go-live checklist key list.** `docs/growth/go-live-checklist.md` section 3 lists every key in `src/shared/LiveFlags.luau`, grouped (first-minute help, wash steps and tools, customers, pets and crates, builds, HUD and words, shop and Starter Pack), each with what it needs and when it may go on live. Switch authors send me new keys; I add them in a small docs PR. As of 2026-12-04 no key is missing (last added: crateRowFit, PR 1682, merged).
+- **Go-live checklist key list.** `docs/growth/go-live-checklist.md` section 3 lists every key in `src/shared/LiveFlags.luau`, grouped (first-minute help, wash steps and tools, customers, pets and crates, builds, HUD and words, shop and Starter Pack), each with what it needs and when it may go on live. Switch authors send me new keys; I add them in a small docs PR. As of 2026-12-04 evening no key on main is missing (last added: scrubWear, turnWait, windowRefit, PR 1706).
 - **Events spec.** `docs/growth/events-spec.md` is current through the Spa Supplies events (`supply_used`, `supply_earned`, a coins sink per supply, the `supply_over` coins source), update of 2026-12-03.
 - **Open PRs of mine:** none. **Open claims of mine:** none.
-- PRs merged in this stretch (2026-12-03 and 12-04): 1621, 1626, 1631, 1635, 1637, 1642, 1645, 1647, 1651, 1655, 1657, 1662, 1666, 1669, 1671, 1673, 1675, 1677, 1679, 1682.
+- **Unfinished at wind-down (2026-12-04 evening):** takeTheme (PR 1693), scrubWear, turnWait and windowRefit (PR 1706) are in section 3 and merged. Five keys were announced but were not on main yet, so they are not listed: `checkinTap` (issue 1604; the Check in card never opens by itself, a red "!" on its button; first session), `boardFade` (issue 1687; the Tools or builder board turns see-through between camera and player), `toastUnderTip` (issue 1703; needs `toastTop`; notices drop below the tutorial tip line while it shows; first session), `pickTipClear` (issue 1705; "Pick him up" leaves the tip line when the opening ends any other way; first session) and `handPicture` (issue 1704, PR 1707; needs `showHand`; the show-how hint draws a hand in front of a smaller tool instead of the yellow arrow; its cat paw picture is still to be uploaded, group owned per rule 18). All are client only. Run the sweep check first and add whichever are on main, taking needs from their LiveFlags comments. In the same PR, add to the `scrubWear` line that since PR 1701 it also shrinks a patch to 0.7 of its size.
+- PRs merged in this stretch (2026-12-03 and 12-04): 1621, 1626, 1631, 1635, 1637, 1642, 1645, 1647, 1651, 1655, 1657, 1662, 1666, 1669, 1671, 1673, 1675, 1677, 1679, 1682, 1693, 1706.
 
 Sweep check, run from the game repo root after any merge that adds a switch. No output means every key is listed:
 ```
@@ -27,7 +28,7 @@ f=games/clean-a-cat/src/shared/LiveFlags.luau && awk '/^LiveFlags.KEYS/,/^}/' $f
 - **Issue 1542** (after launch): update Roblox-Game-Template, with nothing game specific.
 
 ## 3. My next three steps
-1. Keep the key list complete: add each key a switch author sends, verify its needs from the comment in `LiveFlags.luau`, run the sweep check after every merge.
+1. Add the five keys under "Unfinished at wind-down" above once they are on main. Then keep the key list complete: add each key a switch author sends, verify its needs from the comment in `LiveFlags.luau`, run the sweep check after every merge.
 2. Weekly rival read on Mon 2026-12-07, 9:30 AM ET (benchmark-sheet.md: Capybara Onsen, My Pet Salon!, Save a Horse). Use the web fetch helper; a plain curl to Roblox is blocked from a cloud thread.
 3. On launch: write the benchmark thresholds into benchmark-sheet.md before the first read, then run the +24 h, D1, +3 d and D7 reads (`scheduled-tasks.md` has the prompts; create those tasks only once launch has a start minute). Then issue 1442.
 
