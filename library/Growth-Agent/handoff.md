@@ -115,4 +115,4 @@ Still Derek's: server size six (done), private server price set once, questionna
 - Issue 1066 is closed. PR 1389 (starterStrip: a small picture of each Starter Pack item) is in review. Teaser post and cat group art drafts are done (group-teaser-post-2026-11-30.md, group-brand-2026-11-30/).
 
 ## Added 2026-12-04 (Derek)
-- `video-notes-2026-12-04.md` beside this file: Derek's "6 Things Every VIRAL Roblox Game Has" video (its content couldn't be read from the cloud, so watch it first) plus 12 similar videos to go through. Steps are in the file.
+- `video-notes-2026-12-04.md` beside this file: notes from 12 video transcripts (Derek's picks first), where they disagree, what is new for Clean a Cat, and 7 videos still unread. Read its short version at the top first.
