@@ -57,3 +57,4 @@ Also owed: a figureWatch session in the published dev game (Roblox client, 3 min
 - figureWatch: tell Gameplay when any published-dev session at a spa door happens.
 - 1490 street triangle count on dev (own plot and six plots, worst view), for Model-Agent (2026-12-04).
 - 1598 (PR 1683): 667x375, hudTidy+dayEvents with a day event running; More tray Quests/Gifts/Pets each open their own window, not Bow Day; captions don't collide; day line returns when tray closes. After the dev publish carrying 1683.
+- 1606 recheck after PR 1686 on dev: read Workspace CleanACat_ScrubTrace before and after; press beside the cat and slide through a face patch in 4-5 moves; should clear or clearly shrink. Send both trace lines to Gameplay.

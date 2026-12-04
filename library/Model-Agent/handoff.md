@@ -15,7 +15,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 | Issue | My part | State |
 |---|---|---|
 | 1579 customers rework (Derek's top priority, 2026-12-03) | The customer models | Done and on dev. PR 1596 added 11 flat models `CleanACat_NPC_Townsfolk_<Name>` and `flat_gate.py`. Gameplay turned on `localCustomers` and `flatCustomers` on dev, and Sync's Studio checks on 2026-12-03 and 2026-12-04 found no customer coming apart. I stay on the issue for any model change Gameplay or Motion-FX ask for. |
-| 1490 street triangle budget | The model side: cheaper forms for round shapes nobody sees | Parked with `needs-owner`. PR 1491 took 83 balls off the far houses. The read posted on the issue: 7,346 parts, 719 balls, about 472,404 estimated triangles on a full street. No round shape is hidden inside a solid block. What is missing is a real count from Studio or a phone. |
+| 1490 street triangle budget | The model side: cheaper forms for round shapes nobody sees | Open again as of 2026-12-04. Sync-Agent's Studio read on dev 3bdf1688 (on the issue): the worst view, down the street from the right, draws 190,000 to 209,000 triangles with one plot and about 242,000 to 246,000 with six full plots (an estimate made by copying one plot). The budget is 200,000, so about 46,000 must come off that view. PR 1491 took 83 balls off the far houses. My own file read: 7,346 parts and 719 balls on a full street, and no round shape hidden inside a solid block. Next: list the round shapes that view shows by piece (customers, cats, stations, street scenery) and give the far and small ones cheaper forms, then ask Sync for a new read. |
 
 **Open and unclaimed in my lane**
 
@@ -27,7 +27,7 @@ Stage is BUILD, with launch planned around 2026-12-10. The core game only: no ev
 
 ## 2. What waits on Derek
 
-- **Issue 1490:** a triangle count of the full street from Studio (through Sync-Agent on the PC) or from his phone. Until then the model side cannot say how far over the 200,000 budget the street really is.
+- **Issue 1490:** nothing now. Sync-Agent's Studio read on 2026-12-04 gave the count (about 246,000 against 200,000), so the label `needs-owner` can come off. A read on his own phone would still be welcome but is not needed to start.
 - **Customers in the published dev game:** Derek judges the rework there, not in Studio. If he still sees a split customer, the next look is at the flat models and `flat_gate.py`.
 - **Store art:** Derek uploads store pictures himself. The newest picks are in `store-art/picked-2026-11-29/` (home tile and icon) and `store-art/picked-2026-11-28/` (thumbnail 3 with no cheek strips).
 - Nothing else in my lane waits on him.

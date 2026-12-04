@@ -41,3 +41,7 @@ Replaces handoff-2026-11-28.md. A new session picks the role up from this file a
 - Already in the library: everything listed there under `library/Motion-FX-Agent/`.
 - Not in the library, safe to drop: `cat-idles-1139/` and `held-dirt-carryshared-1153.patch` (both merged long ago as PRs 1162 and 1156).
 - Not in the library, keep only if wanted: `cat-animations-2026-11-29/cat-animations.zip` (13 MB, the Cat Cafe animation code Derek shared). The same code is in the Cat-Cafe repo, so the zip is a spare copy.
+
+## Update 2026-12-04, after Sync's new-save run (local build of 3bdf1688)
+- Intro camera (1572, introFollow): pass. The arrow sits just above the box and the "Open!" pill beside it; nothing clipped.
+- First-time pointer (1583, firstPointer): the take and tub fingers pass and stay away while the floor trail shows. Not yet seen: the tip jar finger (JarCoins stayed unset for 4 minutes after hiring the helper; that is Gameplay's to look at). Note from the run: at the door the follow camera sits behind the tools board and hides the door cat and the counter (wash view issue 1605, Gameplay's part).

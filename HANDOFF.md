@@ -37,7 +37,7 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
 - **Priorities, in order:**
   1. 1579 customers rebuilt the Cat Cafe way.
   2. 1595 counter cats.
-  3. 1604 calm first minute and 1583 first-time finger: on in dev, waiting on a new-save Studio check.
+  3. 1604 calm first minute and 1583 first-time finger: on in dev and passed in a new-save Studio check.
   4. 1598 and 1605 phone and wash-view polish.
   5. 1490 street triangle budget.
   6. 1581 guide quest panel (PR 1685) and 1654 supply pictures.
@@ -49,9 +49,9 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
   - Tone down the cat stretch, which tips about 26°.
   - 1684 a redesign of the green pick-up buttons.
   - Allowing Roblox Studio screen control at the PC.
-- **Studio results 2026-12-04** (on issues 1599, 1606, 1579, 1595, 1605, 1648):
+- **Studio results 2026-12-04** (on issues 1490, 1572, 1579, 1581, 1583, 1595, 1598, 1599, 1604, 1605, 1606 and 1648):
   - Passed: the crate list fits on a small phone, the Build list order, customers and counter cats look steady, and the Tools board post is gone.
-  - Failed: a rub that starts beside the cat's face doesn't clean it (1606). The Lucky Day pill covered the Pets button; PR 1683 (1598) fixes it and is waiting for a recheck.
+  - Failed: a rub that starts beside the cat's face doesn't clean it (1606). The Lucky Day pill covered the Pets button; PR 1683 (1598) fixes it and is waiting for a recheck. New-save checks in a local Rojo build passed: calm first minute, first-time finger (door and tub; tip jar not reached), intro camera and guide quest. Street triangles are still over budget with six plots (242k to 246k against 200k). Gameplay has the new findings: the Bow Day pill over the step title, the door camera behind the tools board, the 279-coin grand opening gift, the tip jar staying empty and a Check-in panel opening by itself.
 
 ## 4. How Derek works
 - Derek writes short notes in the project chat and doesn't read threads. The coordinator turns each note into an issue (Design-Agent files it) and gives him the number back.
