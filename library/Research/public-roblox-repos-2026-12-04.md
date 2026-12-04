@@ -89,6 +89,9 @@ Verdicts: **adopt** (take as is), **adapt** (take the idea, fit it to our rules)
 ## Warning: spam "template" repos
 GitHub search is full of repos named "... Template 2026" or "... Forge 2026". Many of them were all pushed on 2026-12-04 with about 68 stars each, for example `felixscd/Roblox-Project-Foundation` and `Ankitsingh099/Roblox-Shop-Forge`. That pattern matches star-farmed repos that often carry malware in a release zip. **Never download or run anything from them.** Trust only repos with a real history, a known author, or an official Roblox owner.
 
+## Decision page
+Derek picks what to add on `tool-picks.html` beside this file (published at https://claude.ai/artifact/BdiUPiquLcD77hxLhCMQmz). It lists 16 items, each with Add, Trial, Later or Skip and a recommended pick. Each item says how we improve on the source (our rules, our pictures-for-kids rule, our switches) and which thread it touches. Nothing is added until he picks. If they work well, the Roblox-Game-Template gets them too (issue 1542).
+
 ## Suggested next steps (new project)
 1. **First:** work through the EL4CTEO/roblox-skills section above. Copy in the four top picks and refresh the five we have, in one PR logged in `THIRD_PARTY.md`.
 2. Ask Derek about a one-week trial of the Chrrxs Studio MCP on the PC for Sync-Agent (multi-client tests and scene cost).
