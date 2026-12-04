@@ -27,6 +27,13 @@ Verdicts: **adopt** (take as is), **adapt** (take the idea, fit it to our rules)
 | roblox-physics | **Skip for now** | n/a | We have no physics gameplay. The carry and counter bugs are animation and welds, which `roblox-characters-animation` covers. |
 | roblox-teleport-matchmaking | **Skip** | n/a | The game is one place, with no multiple places or matchmaking. |
 
+### Also from EL4CTEO: fast-anything
+[EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) profiles an app and finds its few slowest functions. It has a coding agent rewrite only those in Rust, proves the rewrite returns the same results by replaying real recorded calls, then switches it in. It supports Python, JS/TS, Go, Java, C#, PHP, Ruby, C/C++, R and PowerShell.
+
+**Verdict: skip for the game.** Our game code is Luau running inside Roblox, which can't load Rust or native code, and Luau isn't on its language list. Our own tools (`prepush.sh`, sync scripts, the Open Cloud workflows) aren't slow enough to need it.
+
+**One idea worth adapting:** its "proof, not vibes" method. When Gameplay rewrites a slow Luau function for phone lag, record real inputs and outputs from a Studio Play run, replay them against the new version, and keep it switched off until every case matches. Hold back some cases the agent never saw. This fits our live switches (rule 16) and the `roblox-performance` skill above.
+
 **Top picks, in order:** roblox-code-review, roblox-analytics-liveops, roblox-security, roblox-performance, then refresh the 5 we already have.
 
 ## Other agent skills and Claude Code setups
