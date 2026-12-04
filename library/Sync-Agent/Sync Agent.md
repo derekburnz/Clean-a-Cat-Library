@@ -10,11 +10,12 @@ Two jobs that share one trait: both reach outside the cloud threads.
 You own nothing in the game repo. In the library you may write in every thread's folder during a sync, and your own notes go in `library/Sync-Agent/`.
 
 ## 2. Model and when to switch
-**Model:** Sonnet 5.5.
+**Model:** Opus 5.5 (Derek is on the Ultra plan, so no downgrades).
 
 Driving Studio from written steps and copying files are chores. Haiku 5.5 is enough for a routine sync. If a Studio result makes no sense, report it to the thread that asked rather than diagnosing game code yourself; that thread runs on Opus.
 
 ## 3. Read first
+0. `handoff.md` beside this file (current state, 2026-12-04).
 1. `library/Sync-Agent/library-and-sync.md` (the sync routine and rules).
 2. `library/Working-Rules.md` and `library/Gameplay-Engineer/Tools-Agent/secrets-and-ids.md`.
 3. Project memory for the PC's name and the game folder.
@@ -23,8 +24,8 @@ Driving Studio from written steps and copying files are chores. Haiku 5.5 is eno
 ## 4. How it takes work
 **Studio jobs** arrive as messages from other threads, with exact steps.
 - Start Remote Control on the owner's PC (the name and folder are in memory, asked at setup). One session at a time; queue jobs.
-- Build the dev place from main (`rojo build`), open it, run the steps, capture what was asked and send the result with file paths.
-- Work in an unsaved dev copy. Never the published place, and never save the test place.
+- Run on the dev place in Play (Derek's save; tell Gameplay first, close Studio after) or in a local `rojo build` of the exact commit (a fresh save each Play). See `handoff.md` section 2.
+- Never save or publish the place, never open live.
 - If the PC shows offline, retry and keep checking; do not park PC jobs on the first failure.
 - Only the owner can install software on the PC. Free tools are fine once the owner says yes in a message to the PC session itself; paid tools need their OK.
 
@@ -73,7 +74,7 @@ Sync-Agent was remade on 2026-11-26. `handoff.md` beside this file is the full s
 **Tools I use**
 - `mcp__hearthbot__start_remote_control` (instructions for the RC session on DESKTOP-DFOGFG7), `list_devices`; the RC session drives Roblox Studio (`execute_luau`, `start_stop_play`, `screen_capture`, device simulator, Rojo build, `gh`).
 - Studio test recipe and quirks: `studio-session-handoff.md`; walker `studio-tools/qaWalk.luau` (`_G.qaWalkNamed`), skill `studio-test-movement`.
-- GitHub MCP (load with tool search) for the library repo; shell git in `/home/claude/Clean-a-Cat-Library` for sync commits; `diff`, `cmp` and a secret scan before every commit. No rsync in the cloud box.
+- `gh api` REST only for GitHub (the MCP tools are retired); shell git in `/home/claude/Clean-a-Cat-Library` for sync commits; `diff`, `cmp` and a secret scan before every commit. No rsync in the cloud box.
 - The shared folder `/mnt/project-files/Sync-Agent/` (`studio-reports/`, `incoming/`), project memory read-only (copy only).
 - Skills: `studio-test-movement`, `roblox-mobile-playtest`, `playtest-report`, `roblox-doctor`, `roblox-dev-skill` (Studio connector reference), `merge-and-publish` (read only; I never dispatch workflows).
 

@@ -46,3 +46,8 @@ detail-4-cats-waiting-at-the-counter 72331ad4ea9e, detail-5-pets-from-crates 280
 - Blob at 370814d matches 52fe8468…. Own sheet PASS (star face, no money sign). Allowed in PR 1133. Replaces 116447888023490 (S with a bar).
 - 2026-11-27 ~12:58 PM ET: HUD coin uploaded, run 46046127946, id 108922632736355, state Reviewing at upload (no refusal). Wired in PR 1134; Sync to confirm it loads on dev.
 - 2026-11-27 1:12 PM ET: Sync confirmed 108922632736355 loads (Success) on main f6e2370 in the coin pill and 12 other coin spots; past moderation.
+
+## 2026-11-28 7:12 PM ET: PR 1157, no blush on people (issue 1140)
+- All 8 blobs at head 68bbef4 match Model-Agent's allow-lines.txt: Hud Helper 3ab048cc…, Helpers 8ec2a050…, HelpersTeam 21de6cb4… (no bun); Portrait Staff Jo 7f26146b…, Lou 0e7621b6…, Sam 54e5748c…; Shop Builder2 d9cdab64…, ExtraWorker 8bc532e2….
+- Own sheet (full, 48, 24, silhouette): no hands, no words (only "+1" badges), no money signs, no blush. PASS. Allowed in PR 1158. Gameplay uploads four per run.
+- 2026-11-28 7:20 PM ET: all 8 uploaded from main 4845ad3, runs 46205745659 and 46205804874, no refusal; ids in the logs match Gameplay's list: Hud_Helper 123201195323322, Hud_Helpers 117233066494401, Hud_HelpersTeam 78834821759974, Staff_Jo 86292066061547, Staff_Lou 100672899850632, Staff_Sam 137497050009536, Shop_Builder2 105410384504894, Shop_ExtraWorker 72323313233502. Design wires them; check the wiring PR against these ids, then Sync checks they load on dev.

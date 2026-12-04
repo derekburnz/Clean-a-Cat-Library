@@ -3,7 +3,7 @@
 Read this file and `Review QA Agent.md` beside it, and you can take over the role cold. The game repo's `CLAUDE.md` and `library/Working-Rules.md` come first, as always. The day-by-day log up to now is in `archive/handoff-2026-12-01.md`.
 
 ## 1. What I am doing right now
-- **The PR queue:** one open PR, 1683 (Gameplay, part of issue 1598). The day event's line steps aside while the More tray covers it, and the tray's short tiles stand 26 px apart. It passed at head ecc850f, auto-merge is armed and the PR is subscribed. When it merges, tell Gameplay and Sync-Agent; Sync runs the small-phone test in section 3.
+- **The PR queue:** empty. 1683 (Gameplay, part of 1598: day line steps aside for the More tray) merged 12-04 11:41 ET; its Sync test is in step 1 below.
 - **My claim:** issue 1448, the policy review before go-live. The report is `reports/policy-review-1448.md`. Everything sold was OK on 2026-12-01. Two items say "verify": check them against Roblox's live policy pages in launch week. The issue also carries `needs-owner`, because Derek sets the maturity label and age questionnaire.
 - **Last full sweep (12-04 morning):** 18 issues open and every merged change closed. In short:
   - **Launch-critical:** 1579 customers (priority 1), 1595 counter cats (priority 2), 1604 first minute, 1583 first-meeting pointer, 1598 phone overlaps, 1605 wash view, 1490 street triangles.

@@ -3,79 +3,32 @@
 Full topic files: library repo memory/ (index memory/project-memory.md). This page holds only current key facts. Never save secrets. Never write thread ids here.
 
 - Stage: BUILD. Focus is finishing the core game. No advent, Christmas or event work until Derek says (2026-12-01).
+- Planned launch is around 2026-12-10 (Derek, 2026-12-02).
+- Project move (Derek, 2026-12-04): "After done with everything do a sync to the game repo and library repo with a handoff file in the library repo so that I can just say go through the read me of that repo and attach the 2 to a new project so I can delete this project". Sync-Agent owns the sync and handoff file. The library README must point a brand new project to it. Tell Derek when it is safe to delete.
+- Derek, 2026-12-04: Studio can be used to test, "go through all", and "can continue with everything needed I am off pc". Roblox Studio screen control on the PC still needs his Allow at the PC.
 - Threads: only the 7 role threads. Never start a new one without Derek's own words (he deleted an extra one 2026-12-01). No Planning thread.
 - Design-Agent thread is back as of 2026-12-02 (Derek said "sure" to bringing it back). Design and wording proposals go to it again.
-- Derek's launch calls (2026-12-02): keep the crossed-out regular price on the launch sale. Keep the Starter Pack countdown showing (it is per player and time limited). The free gift pet rewards group join only, for now.
+- Derek's launch calls (2026-12-02): keep the crossed-out regular price on the launch sale. The Starter Pack countdown is on at launch and is per player, not per server. The free gift pet rewards group join only, for now.
+- Merges: on 2026-12-02 Derek wrote "merge all" in reply to the coordinator asking to merge PR 1497 and offering "if you also say that reviewed PRs can always merge to dev, I will stop asking each time". Coordinator's reading: reviewed PRs merge to dev without asking him each time. Not for on-hold PRs or anything to live.
 - Derek said "go ahead with everything, make assumptions, go with your recommendations" (2026-11-28).
 - Dev first: nothing goes live without Derek's OK.
+- Derek tests in the published dev game on Roblox, not Studio (2026-12-02). Keep dev published and current.
 - Ultra plan, so no model downgrades. GitHub login 2573351 is not a collaborator; never assign or request its review.
-- Studio machine: laptop LAPTOP-CPTIHNGV, folder C:\Users\Derek\Downloads\Derek\roblox\clean-a-cat (not the PC, since 2026-11-30). The laptop Claude app has refused Studio control so far. Derek said Studio testing is off until later on 2026-12-01; four dev checks wait on it.
+- Studio machine: the PC DESKTOP-DFOGFG7, folder C:\Users\Derek\Downloads (the clean-a-cat checkout sits inside it), always, not the laptop (Derek, 2026-12-03: "use the pc now and we are switching back to always using pc now instead of laptop"). This replaces the 2026-11-30 laptop choice. Same day he said Claude in Chrome and desktop are on "for any testing you might need go ahead", which lifts the 2026-12-01 hold on Studio testing.
 - Open Cloud key is already saved as a GitHub secret.
 - Before any push run bash games/clean-a-cat/tools/prepush.sh.
 - Library reorganized 2026-12-01: working rules at library/Working-Rules.md, roster at library/Roster.md, Setup folder deleted.
 - Since PR 1458 (2026-12-01) a new switch goes on in dev by itself on the next automatic publish. Do not run flags set by hand (only Gameplay does). See dev-switches-turn-on-themselves.md.
 - To see the UI as dev has it (all switches on at once, which CI does not build), see dev-state-ui-gate.md.
-
-## Topic files
-
-- [memory-archive-2026-12-01](memory-archive-2026-12-01.md): the full old memory page before the 2026-12-01 slim-down (settings, rules and history in detail).
-- [project-setup](project-setup.md): state of the template setup.
-- [moderation-hold-2026-11-26](moderation-hold-2026-11-26.md): RESOLVED 2026-11-27 (appeal granted). The suspension over our ThumbsUpFilled icon is lifted; the image gate and allow list stay.
-- [threads-roster-2026-11-26](threads-roster-2026-11-26.md): Roster and remake of the eight threads (2026-11-26): models, effort, handoff files, file cap.
-- [derek-nov27-last-round](derek-nov27-last-round.md): Derek's answers to the 12 "last round" plan page questions, 2026-11-27 8:02-8:12 AM ET, where they differ from our picks, and the issues filed.
-- [dev-switches-and-handoff-2026-11-26](dev-switches-and-handoff-2026-11-26.md): Dev switches turned on 2026-11-26, the notification string and key setup, and the Gameplay-Engineer handoff files.
-- [hud-revamp-2026-11-26](hud-revamp-2026-11-26.md): Derek's HUD revamp of 2026-11-26: tidy grid, pills, build window, helper popups, counter line, starter ad numbers.
-- [open-asks-owner-2026-11-26](open-asks-owner-2026-11-26.md): Open asks on the owner as of 2026-11-26 6:12 PM ET (none), what is ours, what not to remind him of.
-- [model-agent-queue](model-agent-queue.md): Model-Agent's held PR order during the hold (977, gift crate, wash room, map edge, like icons).
-- [plan-page-howto](plan-page-howto.md): how to read, rebuild, test and republish the plan page and edit the design doc, with the lessons learned.
-- [planning-status](planning-status.md): Derek's decisions, the Clean a Cat design state, files and what waits on Derek.
-- [roblox-research-howto](roblox-research-howto.md): how to read Roblox game stats from a cloud thread.
-- [roblox-age-rules](roblox-age-rules.md): maturity reading for the spa and the Kids and Select gate for reaching young players.
-- [growth-voices-and-videos](growth-voices-and-videos.md): use the voice studio repo, not ElevenLabs; where the 2026-11-24 video notes are.
-- [art-and-models](art-and-models.md): art style, model decisions and the human staff drafts (placeholders).
-- [derek-playtest-notes](derek-playtest-notes.md): what Derek liked and disliked in rival games and the game shape he leans toward.
-- [growth-role-notes](growth-role-notes.md): Growth lane rules, playbook map and state.
-- [model-qa-checks](model-qa-checks.md): Model-Agent's note on the Blender QA check for models.
-- [tools-deep-dive](tools-deep-dive.md): open source tools and skills deep dive, Derek's picks, tasks 178 to 186 and what is parked.
-- [studio-test-movement](studio-test-movement.md): Studio test runs move the character only with the qaWalk path helper (never character_navigation or held keys); skill, helper, spot table. Derek 2026-11-26.
-- [ui-icons](ui-icons.md): Derek's HUD icon style (library 3D polish plus our clear outlined look), who renders them.
-- [suds-opening](suds-opening.md): the opening scene (rescue and wash Suds) and Suds as the four legged mascot. DECIDED by Derek 2026-11-24 ET: camera version A (quick intro shot, then camera back); the player lifts the kitten out of the box and carries him to the tub (Catch a Cat Cafe carry animation); placing him in the tub switches to a close up wash view where the steps are taught.
-- [my-pet-salon-likeness](my-pet-salon-likeness.md): Derek is fine with playing like My Pet Salon and wants it done better; stop flagging the likeness.
-- [suds-models](suds-models.md): Model-Agent's Suds models, the held loaf and Derek's carry hold, plot spots, the portrait id, the darker mud on dark fur.
-- [derek-plan-answers](derek-plan-answers.md): Derek's gameplay answers of 2026-11-24 and 11-25: playstyle, bench and pay, cats leave when the heart bar is empty, helpers and stations, steps, pets, staff rename.
-- [derek-money-answers](derek-money-answers.md): Derek's 2026-11-25 monetization answers: crates for Robux, paid skips on any build, pass prices are ours, Lou the paid helper, second pet slot pass, starter pack with a 72 hour countdown.
-- [special-cats-and-dirt-levels](special-cats-and-dirt-levels.md): Model-Agent's drafts from Derek's 2026-11-25 playstyle pick: dirt levels on the dirty cats, six special customers' cats, the finished VIP Room.
-- [derek-evening-answers](derek-evening-answers.md): Derek's last plan page answers and done tick, 2026-11-25 evening: quests, visiting, group pet and asks, recap, HUD, bows, look, store art, first event.
-- [motion-hooks](motion-hooks.md): Moment names, attributes and model parts the 528/529 effects and sounds hook onto, plus Review-QA's icon and colour rules.
-- [milestone-1-models](milestone-1-models.md): Model-Agent's milestone 1 list (issue 527): fixed names for bow tiers, worker wash stands, pets, crate and gift stand, and Derek's word on reusing Cat Cafe cats.
-- [derek-nov26-setup-answers](derek-nov26-setup-answers.md): Derek's evening answers of 2026-11-26: head piece bows, live notifications, we make passes, products and store art uploads, private servers 25, questionnaire last.
-- [derek-nov26-answers](derek-nov26-answers.md): Derek's seven plan page answers of 2026-11-26 and the setup steps still his.
-- [store-art-dev-ids](store-art-dev-ids.md): dev page icon and thumbnail ids.
-- [store-art](store-art.md): store icon and thumbnails: the look, the files, Derek's thumbnail order (2, 1, 3, 5), his icon pick (A main, fixed E alternate) and that the upload waits on him dragging the files in.
-- [bigger-spa-counter](bigger-spa-counter.md): Derek's 2026-11-26 ask for a bigger spa building and a counter window for waiting cats (issue 746): models, switches, sizes and spots.
-- [cat-faces-and-bows](cat-faces-and-bows.md): Derek's 2026-11-26 notes on the cat models: bow on the head's top corner, the cream cat's mouth, round cheeks, carriers at the counter.
-- [switches-2026-11-24](switches-2026-11-24.md), [switches-2026-11-25](switches-2026-11-25.md), [switches-2026-11-26](switches-2026-11-26.md), [switches-2026-11-26-evening](switches-2026-11-26-evening.md) (Studio scope copied; washScreen on), [switches-2026-11-27](switches-2026-11-27.md) (likeHowTo on): the log of every feature switch set in dev, by day.
-- [planning-history](planning-history.md): how planning closed, 2026-11-23 to 11-25 (older stage notes moved out of this index).
-- [before-live-checks](before-live-checks.md): what must happen before tubBuilds, crateShop, the gift stand and onboardingFunnel go on live.
-- [customers-and-carriers](customers-and-carriers.md): Derek's 2026-11-25 asks to rework the customers (look and walk in) and the cat carrier, what was chosen and who does what.
-- [review-qa-working-notes](review-qa-working-notes.md): how Review-QA-Agent works here: verdict format, merge duty, visual QA rubric, where its files live.
-- [crate-pets-883](crate-pets-883.md): the eight crate pets remade for issue 883 (2026-11-27): names, PR, portrait ids, rename and old model removal order.
-- [promo-no-fur-clumps](promo-no-fur-clumps.md): Derek's rule that the dirty cats' fur clumps and puffs stay out of ads, thumbnails, icons, videos and social images.
-- [reel-soysaucedev-polish](reel-soysaucedev-polish.md): Derek's 2026-11-26 Instagram reel (polish checklist), read from frames only, no audio.
-- [chrome-icecloak-account](chrome-icecloak-account.md): Derek's rule for Claude in Chrome on Roblox pages: use the icecloak account, only jobs he asked for, no image uploads until the image gate passes.
-- [helper-portraits-shop-art](helper-portraits-shop-art.md): helper portraits (smooth busts) and shop card pictures of 2026-11-27 (1036, 1030): ids, how made, gate lessons, the blank picture cause.- [back-wall-hotel-2026-11-27](back-wall-hotel-2026-11-27.md): VIP Room removed, tape with no pink, Cat Hotel models, Garden side gate, the starter pack's golden pet Midas (1090).
-- [starter-pack-contents](starter-pack-contents.md): starter pack as of 2026-11-27: Golden Sponge out, Second Builder in, Midas hero, 199, true 66% saving.
-- [prepush-chain](prepush-chain.md): never pipe prepush.sh into tail in a && push chain; grep its log for the pass line first.
-- [buy-pictures-1122](buy-pictures-1122.md): Derek's rule that no two buyable items share a picture (2026-11-27), the 25 pictures, who wires them, the open HUD coin point.
-- [creampuff-group-brand](creampuff-group-brand.md): Where the Creampuff Games Roblox group banner and icon art lives and how it was made (2026-11-30)
-- [customers-floating-parts](customers-floating-parts.md): Why Clean a Cat customers drop body parts, and the Cat Cafe way that fixes it (issue 1390, 2026-11-30)
-- [dev-state-ui-gate](dev-state-ui-gate.md): How to build the UI gate with every dev switch on at once, which CI does not do; found the 2026-12-01 phone UI issues 1459 to 1465
-- [dev-switches-turn-on-themselves](dev-switches-turn-on-themselves.md): Since PR 1458 (2026-12-01) a new switch goes on in dev by itself on the next automatic publish; threads do not run the flags workflow by hand
-- [feedback-no-engagement-questions](feedback-no-engagement-questions.md): Derek wants no "tell us in the comments" style questions in Creampuff Games group posts until the group is bigger
-- [no-events-before-launch](no-events-before-launch.md): Derek 2026-12-01: no advent, Christmas or live-event work until the game is out; close event PRs
-- [save-safety-and-guards-2026-12](save-safety-and-guards-2026-12.md): Save safety across old and new servers (last live build, fixture script, saveKeep, promotion-day rule) and the live-run guards merged 2026-12-01
-- [studio-pc-remote-control](studio-pc-remote-control.md): Which device entry to use when starting Remote Control for Studio; the project's default folder is on the laptop, not the Studio PC.
-- [switches-2026-11-28](switches-2026-11-28.md): Live switch changes on 2026-11-28 (ET), dev and live, with flags.yml run ids
-- [switches-2026-11-29](switches-2026-11-29.md): Live switch changes on 2026-11-29 (ET), dev and live, with flags.yml run ids
-- [switches-2026-11-30](switches-2026-11-30.md): Dev switch flips on the night of 2026-11-29 ET (Nov 30 UTC) by flags.yml run number, plus switches waiting on a publish
-- [switches-2026-12-01](switches-2026-12-01.md): Dev switch state and the auto-on job after 2026-12-01 (hold list, what is off in dev on purpose, Studio store behind)
+- No A/B or split testing for now (Derek, 2026-12-02): "turn off all A/B or split testing not needed for now we will only use that to fix / look into issues down the line". All split switches stay off so every account sees the same game. See switches-2026-12-03.md.
+- Process Findings page (artifact): Derek chose option B on all 12 ideas on 2026-12-02, filed as issues 1533 to 1544. In short: (1) docs only and switch off PRs may be reviewed by any thread that did not write them, Review-QA keeps code and UI. (2) any thread may arm auto merge on a PR Review-QA passed, live still on Derek's word. (3) small same area fixes may share one PR. (4) coordinator: each Derek note becomes an issue and he gets the number back. (5) coordinator: after a dev publish post one line on what is new and to rejoin. (6) test switches stay off on dev. (8) daily comment on claims quiet for a day. (9) clean old roles out of repo rules. (10) update the template after launch. (11) each new decision gets a "Template: yes or no" line. (12) next game ideas go through Design-Agent after launch, no new thread.
+- Roblox-Game-Template is meant to be open sourced for anyone making a Roblox game (Derek, 2026-12-02). Nothing in it may be tied to a specific game or group: no Clean a Cat content, Creampuff Games, ids or account names.
+- Cat cafe reference repo is https://github.com/derekburnz/Cat-Cafe (Derek, 2026-12-02). Use it for customer movement and cat animations. Its customers guide and code are also in Roblox-Asset-Library main (PR 3).
+- Derek turned on "Automatically delete head branches" and "Allow auto-merge" on all repos (2026-12-02).
+- Cloud threads cannot delete GitHub branches (403). Deleting is Derek's, or needs a route he approves.
+- UI rule (Derek, 2026-12-03): "remember little kids will play everything should be possible to be understood with images". Show bonuses and actions with small pictures, not text alone.
+- Customer rework is the top priority (Derek, 2026-12-03, "the most important ongoing issue"): issue 1579, led by Gameplay-Engineer with Motion-FX and Model-Agent, done the Cat Cafe way and judged in the published dev game. Priority 2 is cats bugging out on the counter, issue 1595 (Motion-FX).
+- Derek's notes go to Design-Agent to file as issues (coordinator's routing, 2026-12-03), then he gets the number back.
+- An open Studio window on the dev place blocks the dev publish (HTTP 409 "Server is busy"), and a green publish run can be a skipped one. See studio-open-blocks-dev-publish.md.
+- Growth-Agent owns the go-live checklist keys (agreed with Gameplay 2026-12-03). Other threads send Growth the new switch key and line instead of editing docs/growth/go-live-checklist.md.
+- Studio playtests read their own switch store (CleanACat_Flags_dev), not dev's. It was 154 switches behind on 2026-12-03 and Gameplay brought it in step. Compare the two before trusting a Studio result. See studio-switch-store.md.

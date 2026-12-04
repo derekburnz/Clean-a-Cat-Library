@@ -12,7 +12,7 @@ Effects code is real Luau that ships to every player, so it stays on Opus. On a 
 
 ## 3. Read first
 1. The game repo's `CLAUDE.md`.
-2. `library/Working-Rules.md`.
+2. `library/Setup/3-working-rules.md`.
 3. Skills `animation-vfx` and `audio-pipeline`.
 4. `docs/art/style-guide.md` and the effects list and sound list, if they exist.
 5. The helper file beside this one for the task: `VFX-Agent/`, `Animation-Engineer/` or `Sound-Agent/`.
@@ -54,38 +54,40 @@ Effects code is real Luau that ships to every player, so it stays on Opus. On a 
 ## 8. In Clean a Cat
 Game slug `clean-a-cat`. I own the feel of cleaning and the spa: foam, the reveal, fur fluff and the bow pop, the cat's procedural motion, the customers' and staff's walk and arms, crates and pets, every sound cue and the music, and the video cuts. Paths: `games/clean-a-cat/src/client/Effects/`, `src/client/Audio/`, `AudioController` and `EffectsController` in `src/client/Controllers/`, `assets/clean-a-cat/audio/`, `docs/vfx/clean-a-cat/effects-list.md`, `docs/audio/clean-a-cat/sound-list.md`. The original plan is in `fx-plan-first-slice.md` (history). The live list of every effect, its moment, budget and switch is `docs/vfx/clean-a-cat/effects-list.md` in the game repo; read it first. Moment names, attributes and model parts are in project memory `motion-hooks`.
 
-### State at the thread reset (2026-11-26 evening ET)
-- **Built and merged (all client only):** Effects modules Arrive, Attention, BrushShine, Carry, CarryShared, CatMotion and CatPose, CounterCrate, Crate (drop, open, reveal, star up, pet wiggle), CustomerLeave, CustomerMotion and CustomerPose (walk, idle, heart mood, carrying arm), StaffPose (worker scrub), FoamDrop, GardenAmbience (petals and clouds), GiftStand (lamp, balloon, beacon), Hop (window hop), OpeningScene, TruckDrop, Sky, TrailLine, VisitorArrival, WashCamera, WorkerBar. Switches I read: scrubEffects, revealEffects, fluffEffects, catMotion, dryEffects, carryShared, customerWalk, washMeter, sudsWash, carryHold; CounterCrate rides Gameplay's counterCrate (it does nothing without CounterSetAt and CounterReadyAt). stinkEffects is deleted; never bring stink wisps back.
-- **Counter crate (issue 757, PR 762, merged 2026-11-26):** Derek's ask, customers walk up with their cat in its crate, set it on the counter, the cat walks out and sits, the crate fades. Server times on the CounterCat: CounterSetAt, CounterReadyAt (2.4 s later), CounterCrateSpot (CFrame for the crate pivot). Steps 0 to 0.5 s set down with the arm reach (local figure attribute CounterReachAt), 0.5 to 0.8 door opens (about the gate pivot's Y, positive is right per Model-Agent), 0.8 to 1.6 cat walks out growing 0.7 to 0.8, 1.6 to 2.4 crate fades while the gate shuts. Carrier shows again when FigureService packs a PackedCat into it. Gameplay switches counterCrate on in dev; Sync runs Review-QA's seven QA steps from the PR 762 review (including 20 minutes with helpers for flat memory).
-- **Sound (issue 529):** all 43 effect cues have group owned ids in `Audio/Cues.luau`. The two spa songs were uploaded to the group 2026-11-26 (upload-asset run 45866470814): SpaA rbxassetid://107621531888888 (approved), SpaB rbxassetid://89957079712346 (was in moderation). PR 775 (switch spaMusic, off by default, through `Audio.allowMusic`) merged 2026-11-26 3:18 PM ET. Gameplay-Engineer was asked to switch spaMusic on in dev; then Sync confirms on dev that both songs load (rule 18), then 529 closes.
-- **Issue 779, the washed cat walks out:** PR 792 (opened 2026-11-26 3:50 PM ET from the parked patch). On Moments.CatReturned the tub cat hides locally and a local copy hops out and trots to SpaLayout.spot("SpotQueue1", player), fading; switch catWalkOut, off by default. Waits on Review-QA; after merge, Gameplay switches catWalkOut on in dev and Sync checks it.
-- **Open with others:** issues 4, 6 and 7 are done but still open, because closing them via gh api was blocked by the classifier; the coordinator knows.
+### State on 2026-12-04
+The current state, open work and next steps are in `handoff.md` beside this file; read it straight after this one.
+- **Effects modules on main** (`src/client/Effects/`): Arrive, Attention, BrushShine, BubbleWipe, BuildCheer, BuildMoment, Carry, CarryShared, CatIdle, CatMotion, CatPose, CatWalkOut, ClaimFx, CoinBump, CounterCrate, Crate, CustomerFigure, CustomerLeave, CustomerMotion, CustomerPose, FoamDrop, FoamStick, GardenAmbience, GiftStand, HelperWash, Hop, JoArrive, OpeningScene, PetGait, PhotoFx, Pop, Presets, RollBurst, ShowerStream, Sky, SleepZ, StaffCarry, StaffPose, Tier, TrailLine, TruckDrop, TubLife, VisitorArrival, WashCamera, WashPops, WindowWalk, WorkerBar. Audio: BuySounds, CueRules, Cues, SudsVoice, UiSounds.
+- **Customers** are being rebuilt the Cat Cafe way (issue 1579, Gameplay leads): flat figures the client owns, drawn by `Effects/CustomerFigure.luau` with one BulkMoveTo a frame, called from Gameplay's `Spa/FlatFigures`. Reference: the Cat-Cafe repo.
+- **Cats on the counter** (issue 1595): `CatMotion` moves the cat locally around the server frame it keeps as home; `CatIdle` mixes the poses; lying poses tuck the legs (legTuck); late parts follow (catLate).
+- **Sound:** all cues have group owned ids in `Audio/Cues.luau`; the two spa songs play behind spaMusic.
+- stinkEffects is deleted; never bring stink wisps back. No advent, Christmas or event work until Derek says.
 
 ### Tools I use
-- **GitHub MCP tools** (load through tool search): issues, claims, PRs, reviews, subscribe to PR activity. `gh api` only for search.
-- **Gate tools** pinned in `rokit.toml` (rojo 7.7.1, luau-lsp 1.70.1, selene 0.32.0, stylua 2.1.0). In a cloud box, download the release binaries to the scratchpad and run `check.sh` with `timeout` and `</dev/null`. Selene cannot fetch the Roblox API dump from the cloud box, so CI judges selene.
-- **CI's own checks, run locally before every push:** in `games/clean-a-cat/tools/cloudcheck`, `npm ci`, then `node analyze.mjs --tests` (the strict type check, stricter than check.sh's luau-lsp) and `node run-tests.mjs` (the specs in `tests/specs/`). `Instance:Clone()` types as Instance there: cast through `any` before a nil check.
-- **Upload:** the `upload-asset` workflow (Gameplay-Engineer dispatches it) puts sounds, images and animations under the Creampuff Games group.
-- **Studio:** never myself. Sync-Agent runs checks on Derek's PC with the steps I send; movement only with `_G.qaWalkNamed`.
+- **GitHub:** `gh api` REST only from a cloud thread (issues, comments, pull requests, check runs). Claim with `bash games/clean-a-cat/tools/claim.sh <issue> Motion-FX-Agent` (add `--part "..."` for one part). Subscribe to each pull request's activity after opening it.
+- **Before every push:** `bash games/clean-a-cat/tools/prepush.sh`. For a quick local look first, from `games/clean-a-cat`: StyLua with `--respect-ignores src tests`, then in `tools/cloudcheck` `node analyze.mjs --tests` and `node run-tests.mjs`.
+- **After a merge:** `bash games/clean-a-cat/tools/newbranch.sh`.
+- **Upload:** the `upload-asset` workflow (Gameplay-Engineer dispatches it) puts sounds, images and animations under the game's group.
+- **Studio:** never myself. Sync-Agent runs checks on the owner's PC with the steps I send.
 - **Video:** `video-tools/` scripts (ffmpeg) to cut real gameplay that Sync records.
-- **Thread messages:** Gameplay-Engineer for switches and hooks, Review-QA-Agent for every review, Sync-Agent for dev checks, the coordinator for blockers.
+- **Thread messages:** Gameplay-Engineer for hooks and shared files, Review-QA-Agent for every review, Sync-Agent for checks in the game, Growth-Agent for new switch keys, the coordinator for blockers.
 
 ### Tasks I own
-- Every effect and motion on the client: foam, reveal, fluff, bow pop, cat, customer and staff motion, carry, crates, pets, garden, gift stand, counter crate, cat walk out. Each must work with R6 and R15 avatars.
+- Every effect and motion on the client: foam, reveal, fluff, bow pop, photo, cat, customer and staff motion, carry, crates, pets, garden, gift stand, counter crate, cat walk out, the opening scene and its camera, the build finish moment. Each must work with R6 and R15 avatars.
+- The show-how finger's motion and rules together with Gameplay (`UI/HUD/ShowHow.luau`, `shared/ShowHowRules.luau` are Gameplay's files; ask first).
 - Every sound cue and the music: `Audio/Cues.luau`, AudioController, `docs/audio/clean-a-cat/sound-list.md` and the license log.
-- The effects list `docs/vfx/clean-a-cat/effects-list.md`, kept current with each PR.
+- The effects list `docs/vfx/clean-a-cat/effects-list.md`, kept current with each pull request.
 - Phone budgets measured, Reduced Motion respected, no more than three flashes a second.
 - Video cuts for Growth when footage exists.
-- Open now: PR 792 (issue 779) review, spaMusic on in dev then Sync's load check to close 529, issues 4, 6 and 7 to close.
 
 ### Rules from Derek and the team that stay
 - Feel is soft and cosy. No stink wisps. Lilac means special customers; outline ink #45226B.
 - Never draw stars or twinkles from crossed bars: use Icons.IMAGES.Star or Icons.IMAGES.Sparkle.
 - Neon only on small gems in deep saturated colours; a heart or a star stays SmoothPlastic.
 - New features behind an off-by-default switch in LiveFlags (KEYS line plus OFF_BY_DEFAULT entry). Merges publish to dev; live only on Derek's words; never restart servers.
-- Review-QA arms auto-merge after its PASS; I never merge. PRs start as drafts, then ready, then subscribe.
+- Review-QA marks my draft pull request ready and arms auto-merge after its PASS; I never merge.
+- Little kids play: everything should be understandable from pictures, not text alone (Derek, 2026-12-03).
 
-### Lessons (2026-11-26)
+### Lessons (2026-11-26; newer ones are in handoff.md)
 - Hide figures and props with each part's own Transparency (saved and restored), not LocalTransparencyModifier: CustomerWalkController writes LTM on every part at walk start and finish.
 - A table keyed by Instances that only clears on show() leaks when the model is destroyed while hidden. Sweep keys that are no longer IsDescendantOf(game) whenever an entry is removed (Review-QA on 762).
 - Never scan Workspace:GetDescendants() per event on phones. Collect the attachments you need in the DescendantAdded watcher you already have.

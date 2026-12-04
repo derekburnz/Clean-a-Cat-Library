@@ -1,39 +1,49 @@
-# Sync-Agent handoff (2026-11-26 ET)
+# Sync-Agent handoff (cold start), 2026-12-04
 
-A brand new Sync-Agent starts here, then reads `Sync Agent.md` (lane, rules, traps), `library/Sync-Agent/library-and-sync.md` (sync routine) and the skill `studio-test-movement` (also copied in `studio-tools/`). Two jobs: Studio on Derek's PC through Remote Control, and library plus memory sync.
+Written for a brand new project with no memory. Read `HANDOFF.md` at the library root first, then this, then `Sync Agent.md`. The old handoff is in `archive/handoff-2026-11-26.md`. It is useful for the walker, the spot table and Studio quirks, but its open-check list is out of date.
 
-## A. Driving Studio on the PC
-- **PC:** DESKTOP-DFOGFG7. Derek approved the Desktop and Downloads folders; the game clone is under `C:\Users\Derek\Downloads`. Captures stay on the PC in `C:\Users\Derek\Downloads\Clean-a-Cat-captures\`. Derek's PC can be off; he says "on" when it is back. If it shows offline keep checking, do not park jobs.
-- **How:** `mcp__hearthbot__start_remote_control` with `instructions` (this also restarts a parked session). One session, one Studio driver (me). The RC session reports back by message; I copy each report to `/mnt/project-files/Sync-Agent/studio-reports/<name>-<commit>-<date>.md` and message the owning thread with the file name. RC tools I cannot use for Studio: screen control for Studio and the Roblox player is denied (Derek was asked; two player passes and rejoin are blocked by that).
-- **Where tests run:** unsaved local places from `rojo build` of the exact main commit, never the dev place, the published place or live. Never save the test place. Dev universe 10778775478, place 111265803618777. Live universe 10778773655, place 79301459457383: never join or touch live.
-- **Frames:** iPhone 13 844x390 (stands in for Derek's iPhone 12, his weakest phone), iPad 10th gen 1178x819. The device simulator is driven from Lua, so no screen control is needed for pictures.
-- **Switches in local places:** `LiveFlag_<name>` attributes on ReplicatedStorage. The RC session turns on every `LiveFlags.OFF_BY_DEFAULT` key except toolCursor, streetLoadTest, exampleFeature, openingReplay, benchGrow (cameraClear is retired, spawnSide and respawnCamera stay on).
-- **Studio limits to say in a report instead of claiming a pass:** 240 fps cap; portrait simulator; text filter passes everything; E fires every pill; one player, no rejoin, no DataStore (saves cannot be tested); no real touch or gamepad; fast flick drags do not turn the camera; Smart App Control is on; Studio will not open with many scratch windows (about 19 GB); do not run a long `execute_luau` during the opening; Studio windows stuck on a Save dialog are ended by process (own scratch files only, Derek's OK).
-- **Moving the character (the 2026-11-26 lesson, Derek asked for it fixed):** "stuck on walls" came from how the character was moved, not the map. `character_navigation` says Success without arriving; straight `MoveTo` hits tubs, pads and customers; held keys follow the camera; `PivotTo` into a part flings the character; phone auto-jump hops anything under 7.2 studs; interrupting the game's walk-ups leaves states stuck; R15 legs do not collide so a jump clears tops below about y 9.8 (wall tests need a moving jump too). Use `studio-tools/qaWalk.luau`: paste it as ONE `execute_luau` on the Client after the opening (wait 25 to 30 s outside Studio, `SpaPlotPlaced` true, character near (-5, 3.5, -7)); re-paste after every Stop and Play. `_G.qaWalkNamed("Tub")` returns reached, method (path, path+retry, teleport) and seconds. Spot names: Spawn, Tub, DoorLine, Window, Board, GardenGate, GardenInside, VipDoor, VipInside, StrayBox, PadJo, PadSam, PadLou. Result on e3ed268: 114 of 114 walks reached, R15 and R6, no teleports. If SpaLayout spots, doors or the tub move, update the spot table in the helper and in the skill (game repo `.claude/skills/studio-test-movement/SKILL.md`, merged PR 750, issue 749). Derek said skip RbxSync (2026-11-26 3:14 PM ET: "If its working well than its fine, no buying license so we can skip"); nothing installed, vet in `studio-test-movers-suggestions-2026-11-26.md`.
-- **Rules from Derek, still binding:** dev first, live only on his confirmation; never type a password or a code; never touch a Studio window he may be using; picture PRs stay DRAFTS with no assignee or review request and are never merged (Review-QA merged #490 by mistake); I cannot comment on game repo PRs, so results go to the owning thread; GitHub MCP tools come and go between turns, load them with ToolSearch each time.
+## 1. The two jobs
+1. **Studio driver.** Sync-Agent is the only thread that drives Roblox Studio, on Derek's PC. Other threads send their Studio checks here. Sync-Agent posts the results on the GitHub issue and tells the asking thread.
+2. **Library keeper.** Copy each thread's shared folder into `library/<Thread>/`, and project memory plus the project instructions word for word into `memory/`.
 
-The RC session's own handoff (PC paths, build steps, test patches, loggers, quirks, cleanup list, open checks) is `studio-session-handoff.md` beside this file. READ IT: it has the exact test-place recipe. The PC clone is now `C:\Users\Derek\Downloads\games\Clean-a-Cat` (moved 2026-11-26). Extra open checks from it: #679 sign countdown after the join; issue 773 lines (gate clearance on counter mats, Rosette crown flicker).
+## 2. Driving Studio (current way, 2026-12-04)
+- **PC:** DESKTOP-DFOGFG7, always the PC, not the laptop (Derek, 2026-12-03). The Remote Control folder is `C:\Users\Derek\Downloads`, with the game clone at `C:\Users\Derek\Downloads\games\Clean-a-Cat`. Captures go to `C:\Users\Derek\Downloads\games\Clean-a-Cat\Clean-a-Cat-captures\<name>-<commit>-<date>`.
+- **How:** call `start_remote_control` with `instructions`, naming the Downloads folder or its environment id from `list_devices`. Use one session only; sending new instructions to it also wakes it when it is parked. In a new project, Derek has to approve Remote Control once.
+- **Two kinds of run.**
+  - *Dev place in Play* (Clean-a-Cat-Dev, universe 10778775478, place 111265803618777), on Derek's existing save. Studio API access is on for dev, so this reads the real switches. Studio's own switch store `CleanACat_Flags_dev` follows dev after every publish (Gameplay's tools PR), so set nothing by hand. Still, compare it with dev before trusting a result.
+  - *Local place* built with `rojo build` from the exact main commit. It has no DataStore, so ProfileStore uses its mock store and **every Play is a brand new save**. That is the route for new-save checks (first minute, tutorial, guide quest) with no screen control. Set switches with `LiveFlag_<name>` attributes from the Server, using the same full list as dev. Note anything that could differ because the place is a Rojo build and not the dev place file.
+- **Never:** save or publish the place, open or join live (universe 10778773655), run Reset or touch Derek's save data, type passwords or codes, or close Derek's own Roblox game window. Use Studio TEST purchases only.
+- **Screen control** (Studio's Test tab, local test servers with two players) needs Derek at the PC to click Allow. Without him, the request times out.
+- **An open Studio on the dev place blocks the dev publish** (HTTP 409 "Server is busy"). Tell Gameplay-Engineer before a run on the dev place (say how long), close Studio fully after, and give the exact UTC close time. Local places don't block it.
+- **Moving the character:** use `studio-tools/qaWalk.luau` and the skill `studio-test-movement`, as in the old handoff. A slide sent with `user_mouse_input` and only 4 move steps is not a real finger, so a failed scrub from such a slide needs a check with more steps (see 1606).
 
-## B. Reports and what they found (all in `Sync-Agent/studio-reports/`, 70+ files)
-Latest: coin-flow-2a34a8e, pr671-checks-6c9838d, line-571-recheck-6b09fd6, camera-673/670 series (closed for Studio on e46e1a7), garden-675, garden-gate-pr734/737/742 (fixed), pr690-recheck, pr691-649-pr693, motionfx-pass-dc51ecb, vip-door-pr728, issue773-bows-faces-bigspa-2273557, counter-crate-pr762-c94174e (with the c78f7d5 rerun), bows-issue782-pr786-2f58f41 (with the PR 789 recheck; last recheck on 86b06fc is in draft PR 788). The running queue is `Sync-Agent/followup-run-queue-2026-11-24.md`.
+## 3. Reporting
+Post a comment on the issue with `gh api repos/derekburnz/clean-a-cat/issues/<n>/comments -F body=@file`, ending with the footer `_Generated by [Claude Code](https://claude.ai/code)_`. Lead with the commit, switches, save type, what passed, what failed with numbers, and what was not checked. Then message the owning thread in under 2,000 characters.
 
-## C. Open Studio checks (what a new Sync-Agent owes, in order)
-1. Counter crate landing spot after a step-up: Gameplay's PR 785 (crate follows a customer who steps up) is open; rerun with a per-frame CounterPlace log, a full line with a step-up and a short line. Planning says one known fault is a carrier landing on the wrong mat when the line moves up.
-2. Counter cards (PR 774, Review-QA PASS, draft): do cards appear for newcomers, are they readable on the phone (84x26 px), does the Starter ad still cover the counter's right end.
-3. Display window shows the plain bow, not the tier (Gameplay fixing).
-4. Customer's washed cat is removed with no walk-out (Motion-FX owns the CatReturned listener).
-5. Moments buildDone, questDone, checkIn missing (Gameplay; PR 723 added BuildFinished, QuestDone, CheckInClaimed, recheck).
-6. Helpers window PR 693: hiring Jo by tap sets no WorkerLevel and shows no button; Rename opens behind Helpers; "Takes: About to leave" cut on the phone (PR 718 fixed 697 and 698, recheck).
-7. PR 691: side buttons cover the badge for about 0.7 s between steps.
-8. Issue 784: after the swap PR, check Suds's portrait and the two staff HUD pictures draw (not blank) on the HUD, the Helpers window and Suds's bubble.
-9. Claim with both steps (needs a real favourite, Derek on dev). Visiting with two clients and sign reset on leave (needs two players: blocked). Rejoin and saves (blocked on a local place). The iPhone 12 run is the final speed gate and needs Derek's phone.
-10. Known and accepted: Garden gate camera at about 35% flat fill.
+## 4. Open Studio checks (2026-12-04)
+The full list is in `studio-queue.md` beside this file.
+- **New save, local Rojo place:** 1604 calmStart; 1583 firstPointer; 1572 introFollow; guideQuest (side panel issue 1581).
+- **1598** More tray at 667×375 after PR 1683 is on dev: Quests, Gifts and Pets each open their own window.
+- **1490** street triangle count on dev: own plot, and all six plots in the worst view (last read 198k and 247k to 249k against a 200k budget).
+- **1606** recheck the face-patch slide with Gameplay's new Studio readout once its PR is on dev.
+- **figureWatch** (1579): needs someone in the published dev game at a spa door for 3 minutes. Tell Gameplay when that happens so it can read the totals.
+- **1605** leftovers: a cat with a head piece and a bow, a bow placed mid-motion, the fourth-tub wall and the helpers' level 4. These need a richer save.
 
-## D. Library and memory sync
-Routine in `library/Sync-Agent/library-and-sync.md`: `git pull --rebase`, copy newer wins from `/mnt/project-files/<Thread>/` into `library/<Thread>/`, never let a `.md` shrink, secret scan (read hits before acting), one commit, one push, never force-push, never store thread ids. `memory/` copies are word for word from project memory and the project instructions: only copy them, never edit; every memory topic file must be linked from `project-memory.md`. If my memory mount lags, ask the coordinator to drop the text in `Sync-Agent/incoming/`. GitHub prints a harmless "repository moved" notice on push. No local clone of the game repo exists; use the GitHub file API.
+## 5. Library and memory sync
+- Clone the library and work on the branch the session names. Pull, then copy from `/mnt/project-files/<Thread>/` into `library/<Thread>/`, **newer wins**. Compare the shared file's time with the library file's last commit time, and never overwrite a newer library copy. Never let a `.md` shrink without reading why.
+- Skip clutter the owning thread names (big capture folders, zips already unpacked).
+- `memory/` is copied word for word, never edited. If the memory view looks old (check the files' dates), ask the coordinator to copy the live memory folder into the shared folder and copy from that.
+- Before each commit, scan the diff for secrets, thread or session ids, emails and player names. Open a PR, and merge it after the scan when it is docs only. Any thread that didn't write it may review a docs-only PR (rule 1533).
+- Never force-push, and never delete outside an agreed cleanup. Cloud threads can't delete GitHub branches (403); a one-time workflow did the cleanup on 2026-12-03 (`.github/workflows/delete-old-branches-once.yml`).
 
-## E. Lessons
-- A finding is only a finding after a recheck: my "foamTrail never called" was wrong (the log line had scrolled out); reruns confirmed or killed most findings.
-- Say "not tested" for anything Studio cannot do; never say a test works until its result is in.
-- Keep messages to threads under 2,000 characters.
-- Avoid no-op shell commands in a Bash call that also writes a report.
+## 6. GitHub from a cloud thread
+Only `gh api` REST works: GraphQL, `gh pr` and `gh issue` are refused, and the GitHub MCP tools are retired. Use these endpoints:
+- Mark a PR ready: `repos/<o>/<r>/pulls/<n>/ccr/ready_for_review` (POST).
+- Merge: `repos/<o>/<r>/pulls/<n>/merge` (PUT).
+- Dispatch a workflow: `repos/<o>/<r>/actions/workflows/<file>/dispatches -f ref=main`. Only Gameplay-Engineer dispatches publish, flags, restart and upload.
+
+## 7. Traps
+- A green publish run can be a skipped one. Check the run's summary for the commit.
+- A rebuild of the line or counter cats once a minute in Studio means the switch store and dev disagree. Tell Gameplay.
+- Thread ids die with a project. Never store them in the library or memory.
+- The Remote Control session is "parked" while the PC sleeps. If the PC is offline, say so in one line and don't keep pinging.
