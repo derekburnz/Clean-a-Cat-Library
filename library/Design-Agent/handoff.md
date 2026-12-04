@@ -12,10 +12,10 @@ Design owns UI looks and screens (`games/clean-a-cat/src/client/UI/`, pure view 
 
 ## Issues filed from Derek's notes (recent)
 1611 hand for minigame hints (done), 1612 double tutorial arrows (done), 1684 pick up cat buttons (merged, PR 1690).
-Also filed by Design: 1654 real pictures for the four spa supplies (Model-Agent; stand-in emoji until then).
+Also filed by Design: 1654 real pictures for the four spa supplies (done in PR 1697).
 
 ## Waits on others
-- 1654: Model-Agent's four supply pictures, then swap the ids into `HUD/Icons.luau` (the Supply* names; stand-ins are in STAND_INS).
+- 1654: done by Gameplay in PR 1697 (real supply pictures in Icons.IMAGES). Wash tool pictures are issue 1698 (Model-Agent).
 - 1598 (QA sweep phone overlaps): what is left is warnings only (Settings X 0.8 px from a toggle, the full recap title under the side buttons on the smallest phone, the recap X over the event lines once liveEvents is on). A 2 px nudge on Settings pushed its X onto the coin pill, so it was left.
 - Gameplay's PR 1683 touches `UI/DayBanner.luau` and `HUD/SideButtons.luau` (the day line hides while the More tray is open; tray tiles 26 px apart). Merge main after it lands before editing those files. Gameplay's coming `windowRefit` switch touches `UI/Window.luau`.
 
@@ -24,7 +24,7 @@ Nothing from Design. He judges the gold take pill (1684) on dev.
 
 ## Next 3 steps
 1. If Derek wants changes to the gold take pill (1684), adjust it under takeTheme.
-2. When 1654's pictures are uploaded, swap the supply ids into Icons.
+2. Check the supply pictures (1697) and wash tool pictures (1698) read well at toast size on dev.
 3. Pick the next `ui` or `design` issue with no claim (search open PRs for its number first; claim with `bash games/clean-a-cat/tools/claim.sh <n> Design-Agent`).
 
 ## Role traps (learned this round)

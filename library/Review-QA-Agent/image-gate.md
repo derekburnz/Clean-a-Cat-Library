@@ -58,3 +58,10 @@ detail-4-cats-waiting-at-the-counter 72331ad4ea9e, detail-5-pets-from-crates 280
 - FAIL: SupplyShampoo 8e9bf854cfe5. An upright pink bottle with a pump knob on top: a knob-on-top silhouette and a large pink field. Asked for a squat aqua tub with a flat lid, or a bottle on its side.
 - No allow lines signed yet.
 - 12:22 PM ET: SupplyShampoo redrawn (8914f0b44ace, a squat mint tub with a flat lid): PASS. All four pass at head b367307. Allow lines to follow in a small PR after 1689 merges.
+- 1:14 PM ET: the four supply pictures were uploaded under the group in run 47395263966, with no refusal. Moderation showed "Reviewing". Ids: Shampoo 71843308511052, Soap 93304195258997, Ribbon 132217858312817, Bomb 127716124412761. Gameplay will wire them into Icons.IMAGES in its own PR.
+
+## 2026-12-04 2:00 PM ET: issue 1698, wash tool pictures already on main
+- Sponge a4508e2ce865: a yellow block with suds. The silhouette is a low, wide block. PASS.
+- Claws c102dc99638f: a cat paw print with white claw tips, no fingers or hand. PASS.
+- Brush and Smell are being redrawn by Model-Agent.
+- 2:36 PM ET, PR 1702: Brush fecd5e36e655 PASS. A mint handle under a wide pad; the T silhouette reads as a tool. Smell 946ec9d71966 PASS, three separate discs. Allow lines go in after the merge.
