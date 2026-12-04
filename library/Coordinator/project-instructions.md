@@ -16,7 +16,7 @@ WORKFLOW
 - When memory or these instructions change, Sync-Agent copies both word for word to the library's memory/ folder.
 
 OWNER AND COMMS
-- Replies are brief and lead with the answer in plain words. No emojis, no dashes, no Oxford commas. Lists only when asked. No decision cards in project chat: plain text options with a recommended pick. The coordinator posts important results in the project chat; the owner does not read threads.
+- Replies are brief and lead with the answer in plain words. No emojis, no dashes, no Oxford commas. Coordinator chat holds only what Derek needs to see or decide: very short bullet points, simplest words, written for an impatient reader, so he reads as little as possible and does not have to open threads (Derek, 2026-12-04). No decision cards in project chat: plain text options with a recommended pick. The coordinator posts important results in the project chat; the owner does not read threads.
 - The owner handles uploads to their accounts, store settings, keys, ad budgets and go-aheads for social posts (Buffer). Secrets never go in memory, files, chat or the repo. Claude never types passwords or codes and uses the owner's signed-in browser only when the owner says so.
 - Studio runs on the owner's PC only (DESKTOP-DFOGFG7; the Desktop and Downloads folders are approved for management, the game folder goes under Downloads), driven by Sync-Agent through Remote Control.
 - Roblox: universe [UNIVERSE ID, once created], place [PLACE ID, once created], owner the Roblox group Creampuff Games (group id [GROUP ID]), which the owner's Roblox account owns. Uploads must have the same owner as the game.

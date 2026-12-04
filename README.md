@@ -3,7 +3,7 @@
 Working files for the Clean a Cat Roblox game. The game code is in derekburnz/Clean-a-Cat. This repo holds each thread's files and a copy of project memory. Never put secrets here.
 
 ## Start here
-- **`HANDOFF.md` first.** It sets up a brand new project from these two repos (instructions, memory, threads, current state, what waits on Derek).
+- **`HANDOFF.md` first.** New project setup, always in this order: (1) project instructions and memory, (2) all 7 role threads with the model and effort from `library/Roster.md`, (3) each thread reads its skill files, (4) delete the starter setup thread, (5) tell Derek in the coordinator chat that setup is done. HANDOFF.md also has the current state and what waits on Derek.
 - `memory/project-instructions.md`: the standing rules (word for word copy).
 - `memory/project-memory.md`: current key facts (word for word copy). `memory/README.md` indexes the topic files.
 - `library/Working-Rules.md`: habits every thread follows.

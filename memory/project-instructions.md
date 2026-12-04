@@ -23,7 +23,7 @@ WORKFLOW
 - Save deliverables in the shared folder under <Thread>/ and sync to the library. Sync-Agent copies memory and these instructions to the library word for word when they change.
 
 DEREK AND COMMS
-- Brief replies, answer first, plain words. No emojis, dashes or Oxford commas. Lists only when asked. No decision cards; plain options with a pick. The coordinator posts results in project chat; Derek does not read threads.
+- Brief replies, answer first, plain words. No emojis, dashes or Oxford commas. Coordinator chat holds only what Derek needs to see or decide: very short bullet points, simplest words, written for an impatient reader, so he reads as little as possible and does not have to open threads (Derek, 2026-12-04). No decision cards; plain options with a pick. The coordinator posts results in project chat; Derek does not read threads.
 - Derek handles account uploads, store settings, keys, ad budgets and social post go-aheads. Never type passwords or codes. Use his signed-in browser only when he says.
 - Studio is driven only by Sync-Agent via Remote Control on the machine in memory.
 - Roblox ids: live universe 10778773655, place 79301459457383. Dev universe 10778775478, place 111265803618777. Owner group Creampuff Games 107520049. Uploads must be owned by the group.

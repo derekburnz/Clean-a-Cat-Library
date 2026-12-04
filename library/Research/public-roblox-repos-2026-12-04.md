@@ -36,5 +36,5 @@ GitHub search is full of repos named "... Template 2026" or "... Forge 2026". Ma
 4. Add a monthly check for a newer verified `roblox-dev-skill`.
 
 ## Open questions for Derek
-- Is it OK to trial a community Studio MCP on the PC, on the dev place only?
+- Is it OK to trial a community Studio MCP on the PC, on the dev place only? (Derek, 2026-12-04: he will decide in the new project.)
 - Should we pull in more outside skills at all, or keep our own set lean? (Recommendation: keep it lean, and only adapt ideas.)

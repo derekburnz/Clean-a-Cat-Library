@@ -4,14 +4,21 @@ Start here when a new Claude project is attached to **derekburnz/Clean-a-Cat** (
 
 The repos are public. Never put a secret, key, token, email, player name, sales number or thread id in either of them.
 
-## 1. Set up the new project (coordinator, first hour)
-1. **Project instructions.** Ask Derek to paste the whole of `memory/project-instructions.md` into the new project's settings. It is a word-for-word copy of the old ones, checked on 2026-12-04. Two lines in it are out of date. It names `library/Setup/3-working-rules.md`, which is now `library/Working-Rules.md`. It also lists a Planning-Agent, which no longer exists. Offer Derek those two fixes when he pastes it.
-2. **Project memory.** Seed it from `memory/project-memory.md` (the live key-facts page, word for word as of 2026-12-04 16:43 UTC). Add the topic files from `memory/` that are still current: the ones dated 2026-12-01 or later, plus `feedback-no-engagement-questions.md`, `no-events-before-launch.md`, `creampuff-group-brand.md` and `customers-floating-parts.md`. `memory/README.md` lists every topic file.
-3. **Threads.** There are 7 role threads: Gameplay-Engineer, Design-Agent, Review-QA-Agent, Motion-FX-Agent, Model-Agent, Growth-Agent and Sync-Agent. Derek's top rule 1 is no new threads without his own words, so ask him once, in plain text, for the go-ahead to start all 7. Each thread's first message:
-   > You are <Role> for Clean a Cat. Read, in derekburnz/Clean-a-Cat-Library: HANDOFF.md, library/Working-Rules.md, library/Roster.md, library/<Role>/<Role Name>.md and library/<Role>/handoff.md. Then read the game repo's CLAUDE.md and pick up your open claims.
-4. **Remote Control.** Sync-Agent needs Remote Control on Derek's PC, DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads`. Derek approves it once in the new project.
-5. **Not attached by default:** derekburnz/Roblox-Asset-Library, derekburnz/Roblox-Game-Template and derekburnz/Cat-Cafe. Ask Derek to attach any that a task needs. The project instructions say to check the asset library before making new models, UI or sounds, so it is worth attaching.
-6. **GitHub from cloud threads:** use `gh api` REST only. GraphQL, `gh pr` and `gh issue` are refused, and the GitHub MCP tools are retired. Cloud threads can't delete branches. GitHub login 2573351 is not a collaborator, so never assign it or request its review.
+## 1. Set up the new project (always in this order)
+Derek's standing setup order (2026-12-04). It applies to every new project.
+1. **Project instructions and project memory.**
+   - Ask Derek to paste the whole of `memory/project-instructions.md` into the new project's settings. It is the old project's text, with one deliberate change on 2026-12-04: the coordinator-chat rule (short bullets for an impatient reader) replaces "Lists only when asked". Two lines in it are out of date: `library/Setup/3-working-rules.md` is now `library/Working-Rules.md`, and the Planning-Agent no longer exists. Offer Derek those fixes.
+   - Seed project memory from `memory/project-memory.md` plus the current topic files. `memory/README.md` lists them all.
+2. **Start every role thread with its proper model and effort.** There are 7 threads: Gameplay-Engineer, Design-Agent, Review-QA-Agent, Motion-FX-Agent, Model-Agent, Growth-Agent and Sync-Agent. Take each thread's model and effort from the table in `library/Roster.md`. It is the single source, and each role file's **Model:** line matches it. Derek's top rule 1 is no new threads without his own words, so ask him once, in plain text, for the go-ahead to start all 7. Each thread's first message:
+   > You are <Role> for Clean a Cat. Read, in derekburnz/Clean-a-Cat-Library: HANDOFF.md, library/Working-Rules.md, library/Roster.md, library/<Role>/<Role Name>.md and library/<Role>/handoff.md. Then read the game repo's CLAUDE.md and the skill files your role uses (`.claude/skills/*/SKILL.md`; your role file lists them), so you know which tools and skills to use and how. Then pick up your open claims.
+3. **Each thread reads its skills** (step 2's first message covers this) and confirms in one line which skills and tools it will use.
+4. **Delete the starter thread** that was created to run the setup, once the 7 threads are running.
+5. **Tell Derek in the coordinator chat that setup is done,** in short bullets.
+
+Also during setup:
+- **Remote Control.** Sync-Agent needs Remote Control on Derek's PC, DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads`. Derek approves it once.
+- **Other repos are not attached by default:** derekburnz/Roblox-Asset-Library, derekburnz/Roblox-Game-Template and derekburnz/Cat-Cafe. Ask Derek to attach any that a task needs. Check the asset library before making new models, UI or sounds.
+- **GitHub from cloud threads:** use `gh api` REST only. GraphQL, `gh pr` and `gh issue` are refused. Cloud threads can't delete branches. GitHub login 2573351 is not a collaborator, so never assign it or request its review.
 
 ## 2. Where everything is
 | What | Where |
