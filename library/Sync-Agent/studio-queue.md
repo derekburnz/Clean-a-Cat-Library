@@ -61,3 +61,6 @@ Also owed: a figureWatch session in the published dev game (Roblox client, 3 min
 - 1595: next counter run, log per-frame counter cat positions + CounterSetAt/CounterReadyAt + Body Transparency (hidden real cat vs visible) ~2 min; for any jump >1 stud report arriving vs seated, timing vs those attrs, positions before/after (Motion-FX). Earlier: Sherbet likely the arriving cat, step at t 19 s as Rex arrived.
 - 1598: recheck during a live day event (Bow Day card) and the wash title pill at desktop.
 - 1490 re-read after PR 1695 (flowers and far trees as blocks) is on dev: same camera spots, own plot and six plots; look at the far trees past the gardens and the garden flower beds from the pavement (Model-Agent).
+- Note: the game is landscape-locked (landscapeLock, issue 522); never test portrait.
+- ShowHow (1704, Design): next wash, is a yellow up-arrow drawn just below the sponge tile? If not, AbsolutePosition/AbsoluteSize of Finger.Hand and Finger.Tool in the same frame.
+- Note (Gameplay, 2026-12-04 19:48Z): openingReplay is OFF in dev but still ON in the Studio store, so Studio Play on Derek's save replays the opening over an open spa (not a real player state). For non-opening checks, set LiveFlag_openingReplay false for the session.
