@@ -24,6 +24,7 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
 | Coordinator's routing and priorities | `library/Coordinator/handoff.md` (its `Coordinator.md` is older: no Planning-Agent, no `library/Setup`) |
 | Derek's standing calls, switches, Studio facts | `memory/project-memory.md` and `memory/*.md` |
 | Go-live checklist | game repo `docs/growth/go-live-checklist.md` (Growth-Agent owns the keys) |
+| Ideas from public Roblox repos and skills (what to adopt, adapt or skip) | `library/Research/public-roblox-repos-2026-12-04.md` |
 | Studio test queue | `library/Sync-Agent/studio-queue.md` |
 | Unpushed work | `library/Gameplay-Engineer/wip-2026-12-04/`: patches and PR bodies. Still to open: `tip-line-fixes` (issues 1703 and 1705, plus tipTray), `board-fade-follow-up` and `switch-notes`. The other folders there have already merged. `library/Gameplay-Engineer/handoff.md` has the order and details. |
 
