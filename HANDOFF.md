@@ -16,7 +16,7 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
 ## 2. Where everything is
 | What | Where |
 |---|---|
-| Studio rules, code layout, publish flow | game repo `CLAUDE.md`, `.claude/skills/`, `docs/decisions.md` |
+| Studio rules, code layout, publish flow | game repo `CLAUDE.md` (its Read first points here, PR 1688), `.claude/skills/`, `docs/decisions.md` |
 | Design | game repo `docs/design/clean-a-cat/gdd.md` |
 | Working rules for every thread | `library/Working-Rules.md` |
 | Roster, models and lanes | `library/Roster.md` |
@@ -25,7 +25,7 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
 | Derek's standing calls, switches, Studio facts | `memory/project-memory.md` and `memory/*.md` |
 | Go-live checklist | game repo `docs/growth/go-live-checklist.md` (Growth-Agent owns the keys) |
 | Studio test queue | `library/Sync-Agent/studio-queue.md` |
-| Unpushed work | `library/Gameplay-Engineer/wip-2026-12-04/` (patches and PR bodies for the scrub readout and the window re-fit) |
+| Unpushed work | `library/Gameplay-Engineer/wip-2026-12-04/window-refit/` (patch and PR body). The scrub readout patch there is replaced by game PR 1686 (armed): the 1606 entry rub plus the Studio-only `CleanACat_ScrubTrace` readout. |
 
 ## 3. State on 2026-12-04
 - **Stage:** BUILD. Launch is planned for around **2026-12-10**. No event or Christmas work until Derek says.
@@ -51,7 +51,7 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
   - Allowing Roblox Studio screen control at the PC.
 - **Studio results 2026-12-04** (on issues 1490, 1572, 1579, 1581, 1583, 1595, 1598, 1599, 1604, 1605, 1606 and 1648):
   - Passed: the crate list fits on a small phone, the Build list order, customers and counter cats look steady, and the Tools board post is gone.
-  - Failed: a rub that starts beside the cat's face doesn't clean it (1606). The Lucky Day pill covered the Pets button; PR 1683 (1598) fixes it and is waiting for a recheck. New-save checks in a local Rojo build passed: calm first minute, first-time finger (door and tub; tip jar not reached), intro camera and guide quest. Street triangles are still over budget with six plots (242k to 246k against 200k). Gameplay has the new findings: the Bow Day pill over the step title, the door camera behind the tools board, the 279-coin grand opening gift, the tip jar staying empty and a Check-in panel opening by itself.
+  - Failed: a rub that starts beside the cat's face doesn't clean it (1606). The Lucky Day pill covered the Pets button; PR 1683 (1598) fixes it, merged 2026-12-04, and waits only on the small-phone Studio recheck. New-save checks in a local Rojo build passed: calm first minute, first-time finger (door and tub; tip jar not reached), intro camera and guide quest. Street triangles are still over budget with six plots (242k to 246k against 200k). Gameplay has the new findings: the Bow Day pill over the step title, the door camera behind the tools board, the 279-coin grand opening gift, the tip jar staying empty and a Check-in panel opening by itself.
 
 ## 4. How Derek works
 - Derek writes short notes in the project chat and doesn't read threads. The coordinator turns each note into an issue (Design-Agent files it) and gives him the number back.
