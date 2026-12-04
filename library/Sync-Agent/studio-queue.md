@@ -58,3 +58,5 @@ Also owed: a figureWatch session in the published dev game (Roblox client, 3 min
 - 1490 street triangle count on dev (own plot and six plots, worst view), for Model-Agent (2026-12-04).
 - 1598 (PR 1683): 667x375, hudTidy+dayEvents with a day event running; More tray Quests/Gifts/Pets each open their own window, not Bow Day; captions don't collide; day line returns when tray closes. After the dev publish carrying 1683.
 - 1606 recheck after PR 1686 on dev: read Workspace CleanACat_ScrubTrace before and after; press beside the cat and slide through a face patch in 4-5 moves; should clear or clearly shrink. Send both trace lines to Gameplay.
+- 1595: next counter run, log per-frame counter cat positions + CounterSetAt/CounterReadyAt + Body Transparency (hidden real cat vs visible) ~2 min; for any jump >1 stud report arriving vs seated, timing vs those attrs, positions before/after (Motion-FX). Earlier: Sherbet likely the arriving cat, step at t 19 s as Rex arrived.
+- 1598: recheck during a live day event (Bow Day card) and the wash title pill at desktop.

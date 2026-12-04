@@ -25,7 +25,7 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
 | Derek's standing calls, switches, Studio facts | `memory/project-memory.md` and `memory/*.md` |
 | Go-live checklist | game repo `docs/growth/go-live-checklist.md` (Growth-Agent owns the keys) |
 | Studio test queue | `library/Sync-Agent/studio-queue.md` |
-| Unpushed work | `library/Gameplay-Engineer/wip-2026-12-04/window-refit/` (patch and PR body). The scrub readout patch there is replaced by game PR 1686 (armed): the 1606 entry rub plus the Studio-only `CleanACat_ScrubTrace` readout. |
+| Unpushed work | `library/Gameplay-Engineer/wip-2026-12-04/`: patches and PR bodies, opened as PRs one at a time in this order: window re-fit (open as PR 1692), scrub wear 1691, Check-in tap (1604), board fade 1687, day pill and captions (1598). `handoff.md` there has the details. |
 
 ## 3. State on 2026-12-04
 - **Stage:** BUILD. Launch is planned for around **2026-12-10**. No event or Christmas work until Derek says.
@@ -40,18 +40,18 @@ The repos are public. Never put a secret, key, token, email, player name, sales 
   3. 1604 calm first minute and 1583 first-time finger: on in dev and passed in a new-save Studio check.
   4. 1598 and 1605 phone and wash-view polish.
   5. 1490 street triangle budget.
-  6. 1581 guide quest panel (PR 1685) and 1654 supply pictures.
+  6. Done 2026-12-04: guide quest panel (PR 1685), supply pictures (PR 1689), gold Take pill (PR 1690, switch takeTheme), scrub entry rub and readout (PR 1686).
   Parked: 1573, 1542 and 1437.
 - **Waiting on Derek:**
   - 1236 Robux purchases and odds on dev (critical), and 1448 policy review (critical).
   - 1450 go-live dry run, 1451 returning player, 1442 funnel read.
   - 1490 which shapes to cut, and 1322 the helper's loaf (QA says good enough).
   - Tone down the cat stretch, which tips about 26°.
-  - 1684 a redesign of the green pick-up buttons.
   - Allowing Roblox Studio screen control at the PC.
+- **Open PRs at the move (2026-12-04 17:40 UTC):** 1692 window re-fit and 1693 go-live checklist key (both normal flow).
 - **Studio results 2026-12-04** (on issues 1490, 1572, 1579, 1581, 1583, 1595, 1598, 1599, 1604, 1605, 1606 and 1648):
   - Passed: the crate list fits on a small phone, the Build list order, customers and counter cats look steady, and the Tools board post is gone.
-  - Failed: a rub that starts beside the cat's face doesn't clean it (1606). The Lucky Day pill covered the Pets button; PR 1683 (1598) fixes it, merged 2026-12-04, and waits only on the small-phone Studio recheck. New-save checks in a local Rojo build passed: calm first minute, first-time finger (door and tub; tip jar not reached), intro camera and guide quest. Street triangles are still over budget with six plots (242k to 246k against 200k). Gameplay has the new findings: the Bow Day pill over the step title, the door camera behind the tools board, the 279-coin grand opening gift, the tip jar staying empty and a Check-in panel opening by itself.
+  - Failed: a rub that starts beside the cat's face doesn't clean it (1606). The Lucky Day pill covered the Pets button; PR 1683 (1598) fixes it, merged 2026-12-04, and waits only on the small-phone Studio recheck. New-save checks in a local Rojo build passed: calm first minute, first-time finger (door and tub; tip jar not reached), intro camera and guide quest. Street triangles are still over budget with six plots (242k to 246k against 200k). Later the same day: the 1598 More tray recheck passed with no day event running, and the guide panel passed. A rub from beside the cat now starts a stroke, but a patch shows nothing until it pops (fix built: issue 1691, switches scrubWear and turnWait). Gameplay has the new findings: the Bow Day pill over the step title, the door camera behind the tools board, the 279-coin grand opening gift, the tip jar staying empty and a Check-in panel opening by itself.
 
 ## 4. How Derek works
 - Derek writes short notes in the project chat and doesn't read threads. The coordinator turns each note into an issue (Design-Agent files it) and gives him the number back.
