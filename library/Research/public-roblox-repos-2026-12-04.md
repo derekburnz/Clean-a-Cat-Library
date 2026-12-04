@@ -38,6 +38,32 @@ Verdicts: **adopt** (take as is), **adapt** (take the idea, fit it to our rules)
 
 **Top picks, in order:** roblox-code-review, roblox-analytics-liveops, roblox-security, roblox-performance, then refresh the 5 we already have.
 
+## AshExplained/roblox-skills (checked with extra care, 2026-12-04)
+[AshExplained/roblox-skills](https://github.com/AshExplained/roblox-skills) (MIT) has 40 short checklist-style skills, mostly 50 to 100 lines each, plus 4 general ones (handoff, write-a-skill, zoom-out, setup). **We already copied 5 of them** at commit a3a7b94 (logged in `THIRD_PARTY.md`): `roblox-release-operations`, `roblox-publishing-discovery`, `roblox-mobile-playtest`, `roblox-creator-store-security-audit` and `roblox-policy-compliance`.
+
+**Trust check (all 40 SKILL.md files read as text, nothing run):**
+- **No hidden commands:** no skill tells an agent to download, install or run anything (no curl, npm, pip, PowerShell, `loadstring` use or `require(<asset id>)`). The only `loadstring` mention is in the security audit, as something to flag. The README's install step is a plain `git clone` into `.claude/skills`, which we would not do. We copy single folders by hand.
+- **No outdated APIs:** no `wait()`, `spawn()`, `delay()`, BodyMovers or legacy Chat in the examples. The skills are mostly checklists, with little code to go stale.
+- **One real conflict:** `setup-roblox-skills` writes a block into CLAUDE.md and says game code lives in the Roblox cloud and is edited through Studio MCP, "never committed to Git". That contradicts our rule 2 (code lives in files, synced by Rojo). **Never run it.**
+- **Overall:** about as safe as plain text gets. Lower depth than EL4CTEO's skills and no CI checks, so treat it as checklists, not as API truth.
+
+| Skill(s) | Verdict | Why |
+|---|---|---|
+| The 5 we have | **Keep** | Already in use as checklists. Refresh them only if the repo changes. |
+| roblox-localization-accessibility | **Adopt** | Text scaling, icon clarity and younger-player readability. This matches Derek's "understood with images" rule, and we have no such skill. For Design and Gameplay UI. |
+| roblox-analytics-instrumentation | **Adapt** | Funnel, first-action and tutorial drop-off events. Pair it with EL4CTEO's `roblox-analytics-liveops` (that one for API truth, this one for the event list). For Growth. |
+| roblox-community-ops | **Adapt** | Feedback triage, bug reports and update communication. Useful for the feedback station and ideas board (1766, 1767). For Growth. |
+| roblox-economy-balancing, roblox-retention-monetization, roblox-liveops-roadmap | **Adapt** | Design checklists for sinks and sources, D1/D3/D7 hooks and event pacing. Fold the useful questions into `gdd-onepager`. Our `monetization-policy` stays the rule. For Design. |
+| roblox-quest-progression-systems | **Adapt** | Checklist for quests, collections and claims (index issues 1742, 1743). For Design. |
+| roblox-admin-tools-observability | **Adapt later** | Audit logs and economy inspection, useful after launch. For Gameplay. |
+| roblox-to-issues, roblox-triage | **Adapt** | Breaking work into small playtestable slices, and a triage state machine. This matches our one-feature-per-PR rule. Borrow the triage states for issue tidying. For the Coordinator. |
+| handoff, zoom-out | **Skip** | We already have handoff files and our own habits. |
+| roblox-game-development-lifecycle, roblox-game-ideas, roblox-to-prd, roblox-genre-patterns | **Skip** | Umbrella and ideation skills. Our design flow (Design-Agent, `gdd-onepager`) already covers them. |
+| roblox-luau-architecture, roblox-datastore-persistence, roblox-security-economy, roblox-performance-optimization, roblox-code-maintenance-refactor | **Skip** | EL4CTEO's versions (and our `roblox-dev-skill`) are deeper and CI-checked. Two sources on the same API would conflict. |
+| roblox-asset-pipeline, roblox-ui-implementation, roblox-game-ux, roblox-animation-audio-feedback, roblox-world-level-design, roblox-studio-workflow, roblox-debugging-bugfix, roblox-playtest-qa | **Skip** | Covered by our own `asset-pipeline`, `ui-review`, `roblox-gui`, `animation-vfx`, `studio-test-movement` and `playtest-report`, which fit our rules. |
+| roblox-combat-systems, roblox-social-systems, roblox-growth-marketing, monetization-optimization | **Skip for now** | No combat. Social and marketing come after launch, through Growth. |
+| setup-roblox-skills, write-a-skill | **Skip** | Setup conflicts with rule 2 (see above). We write skills through our own flow. |
+
 ## Other agent skills and Claude Code setups
 | Source | What it is | How it applies to us | Verdict |
 |---|---|---|---|
