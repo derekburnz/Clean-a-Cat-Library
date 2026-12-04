@@ -1,36 +1,102 @@
-# Video notes: making a Roblox game go viral (2026-12-04)
+# Video notes: growing a Roblox game (2026-12-04)
 
-Derek's ask (2026-12-04): go through the video, save notes on what might help Clean a Cat, and list similar videos for Growth-Agent.
+Derek's ask (2026-12-04): go through the videos by reading their transcripts, save notes on what might help Clean a Cat, and list similar videos for Growth-Agent.
 
-## The video Derek sent
-**"6 Things Every VIRAL Roblox Game Has"** by VuukStudios: https://www.youtube.com/watch?v=6bOnylegC0A (page says published 2026-12-01).
+**How the notes were made:** each transcript was read in full on Derek's PC (YouTube's own "Show transcript" panel, signed out, nothing installed). The notes below say only what each transcript says. They are the creators' claims, not checked facts. Treat any number about Roblox's algorithm as "a creator says", and confirm it in Roblox docs before acting on it.
 
-**What could be read:** only the title, channel and description. YouTube served a bot-protection page to this cloud session, and **no transcript, chapters or video content were readable**. The description holds only promo links (a GUI tool, a course, a store) and no summary. So there are no notes on its 6 points yet. Nothing below is guessed from the video.
+## Derek's picks
 
-**To do in the new project:** Growth-Agent, or Derek with the video open, writes down the 6 points. Then each point gets a line on whether Clean a Cat already has it, where (issue or switch), and what to do. The promo links in the description are ads. Don't buy or install anything from them.
+### 1. "6 Things Every VIRAL Roblox Game Has" (VuukStudios)
+https://www.youtube.com/watch?v=6bOnylegC0A
+- The speaker co-owned games that peaked between 10K and 20K players at once, one of them in the top 250.
+- **Fantasy and free play.** The game should not feel linear. Players can choose what to do (a heist, a boss event). Done well in Adopt Me, Brookhaven and the ragdoll games. Steal an Egg has a final goal but lets you go to events, merge, upgrade and care for animals at any time.
+- **Something to aspire to,** such as a pet, a goal or a final destination. Shooting zombies with no objective gets boring fast.
+- **Seamless onboarding.** The tutorial teaches only the main mechanic. After about 15 minutes, remind players about customization or the shop. Steal an Egg: go to the first egg, steal it, bring it back, get a pet. "You do not need 300 steps."
+- **Thumbnail click rate (CTR).** Under 3 to 4%: swap the thumbnail. Over 5% is very good, and up to 10% is possible. (Sponsor segment: a ForgeGUI thumbnail got over 5%, ChatGPT-made ones about 1 to 3%.)
+- **Video on the game page.** It shows in the home feed, mostly on phones, and should show the core mechanic in the first few seconds. It filters out players who would bounce. He calls bounce rate one of the most important stats and would rather lose some play-through rate than raise bounce rate.
+- **Regular events.** One every week or two, with a prompt shown to returning players (not first-timers) to lift day 7 and day 30 return. He says D7 and D30 drive the algorithm push.
+- **Limited items.** Packs that go off sale after days or a week (a 15-day pack, a pet capped at 5,000). Scarcity creates a market. A limited car in Driving Empire sells for 4,000 Robux.
+- **Don't make everything buyable** (gems for everything and gems for Robux). He says his games that did this died.
+- **Clippable moments.** Don't copy a hit's loop with a new skin. The loop itself should create moments players want to record: trick shots, egg unboxings, big plays.
+- Nothing is guaranteed. Each launch builds knowledge.
 
-## Similar videos found (not watched yet)
-These came from a web search on 2026-12-04, with titles as listed on YouTube. None were watched, so judge them by the notes they produce. Each one is worth a look because its title matches a question Growth is working on.
+### 2. "How To Advertise Your Roblox Games in 2027" (MoseyTube77)
+https://www.youtube.com/watch?v=W4eQfIEiilo
+- **Bone Rush** (fossil digging sim): $70 total, $10 a day for 7 days. 218,000 impressions, 10,000+ clicks, 4.58% CTR, about 6,400 plays, about 1 cent per player. Around day 5 Roblox put it on the home page by itself, and it took off 3 days after the ads ended. Now 1.8M visits, peak over 2,300 at once.
+- He cites Roblox docs: players from ads don't count toward ranking or recommendations. Ads just let Roblox test the game sooner.
+- He says the algorithm now looks at a game's first 28 days instead of 7, so he spreads spend out instead of spending it all in 2 days.
+- **Thumbnail test** (Dead Root, horror delivery game): 3 thumbnails at $10 a day for 3 days each.
+  - A, a van on a dark road with no person: 1.82% CTR, 91 players, over 3 cents a player.
+  - B, a flashlight guy with a monster in a doorway: 3.47%.
+  - C, a delivery guy running with a monster behind: 5.26%, almost 3,000 players, about 1 cent a player. It won because you see a scared face and get the game at once.
+  - He then put $100 more into C. Total $190, now 426,000 visits, peak 587.
+- **His method:** 2 or 3 thumbnails at $20 to $30 each over 2 to 3 days, and the winner gets the rest. Aim for at least 4% CTR and 1 to 2 cents per play. Under 2%: make a new thumbnail, don't add money.
+- **Campaign settings:** goal Plays, $10 to $15 a day for 7 to 10 days, broad audience, all devices, all countries, automatic bidding. The Engagement goal ($50 over 5 days) cost much more per play.
+- He says Roblox lowered the "highly engaged players" requirement for the kids and select age groups from 250 to 100.
+- His usual total per game is $70 to $200 including tests, almost never over $250 at launch. Abyssal Catch (fishing): $120, $15 a day for 8 days, 3.94% CTR, 783,000 visits, peak 938.
+- **Ad players vs home-page players:** day 1 return 9.4% vs 18.7%, day 7 1.8% vs 5.2%, first-day playtime 8.6 vs 16.3 minutes, share who spent in 2 weeks 0.48% vs 1.12%. About 7,800 new players from ads vs 34,000+ from home. **Lesson: stats look bad while ads run. Judge the game on home players.**
+- **A failure,** Scrap Circuit (robot arena): $150 a day for 10 days. 3.71% CTR and 8,000+ plays, but 3.2% day 1 return, 4.7 minutes average play, peak 46, then 0 to 3 players after the ads. The home page never picked it up. His causes: too long building a robot before fighting, no full matches, confusing phone controls, overly complex progression, and an ad more exciting than the first minutes.
+- **A good CTR can't save bad first minutes.** Make the first minutes as good as the thumbnail.
+- Ends with a plug for his paid course (ignore).
+
+## Found by search, transcript read (top 3)
+
+### 3. "I Made 4 Viral Roblox Games in a Row (The Harsh Truth)" (Tizzy RBLX)
+https://www.youtube.com/watch?v=mNIV-kOU20w
+- About his flop, Boats Go Boom: 6 months of work, about $20K spent, peak 6K at once, now near dead. He says knowing why a game failed matters more than why one worked.
+- **Core lesson: a game for everyone is a game for no one.** It tried to please too many audiences and kept none.
+- **Slow ship and feature bloat:** 5 to 6 versions with boat stealing, building, motors, shooting, melee abilities, grappling hook and weather. His friends and community praised it (an echo chamber) while real players left. Day 1 return started great, day 7 was bad.
+- **Misread audience:** he set the genre to shooter, but "people also joined" showed vehicle, physics and ragdoll sandbox games. Many players didn't know what "FPS" meant. Three groups: skilled shooter players (found it too easy, wrecked servers, left), builders (20 to 30%, upset when their boats got blown up), and the majority, roughly 8-year-old iPad kids who just wanted boats to go boom and left once the novelty wore off. The name drew that last group.
+- Bot-only matches during onboarding helped day 1 but not day 7. Bounce rate went from 20% to 10%.
+- **Muddy win condition:** one tester didn't understand how to win until 15 minutes in. The goal should be readable at once, with no long tutorial.
+- **Too complex for phones:** 80% of players were on mobile. Building, repairing, shooting, reloading, abilities and loadouts were too much. Making it run 3 to 4 times faster didn't fix that.
+- **His fix, the "rule of one":** one ideal player, one novel core mechanic, one core emotion. Pick one reference game and one player type in it, learn why they engage, and filter every feature through that player. Make a game one type of player absolutely loves.
+
+### 4. "Successful Roblox GAME DEV Tutorial #1: RETENTION!" (TehLemonsRUs, about 9 years old)
+https://www.youtube.com/watch?v=xNG0UNbRpgA
+- Retention means how long players stay and how often they come back. He says top games stay on top because of it. Paying for front-page ads (100,000 Robux) can get you there but won't keep you there.
+- Focus on free players first: they fill servers and push the game up, and paying players follow.
+- Tycoons usually hold players at least 20 minutes, which fills servers.
+- Games without one fixed path (town and school roleplay games) give a different experience each visit.
+- **"Customization plus tycoon equals profit"** (Lumber Tycoon 2): players spend time and Robux building their own place. MeepCity mixes custom houses, pets and a free town.
+- Long leveling plus a theme people already like holds players. Games where you unlock a few things and are done get stale. Long waits after failing (20 minutes) drive players away.
+- Lasting games give fresh excitement each visit, not just leveling.
+- Old video, so the examples are dated; the ideas still match the newer videos.
+
+### 5. "How to Get More Players in Your Roblox Game (Real Methods That Work) Updated 2026"
+https://www.youtube.com/watch?v=s1LaNUc8l0M
+- Claim: most games fail in the first 48 hours because players get confused or bored and leave in under 60 seconds. If average sessions are under 2 minutes, the algorithm won't recommend you, and outside promotion won't fix it.
+- **First 60 seconds:** no clutter at spawn, a big glowing objective marker or NPC, a reward within 10 seconds (Adopt Me gives a free pet at once), and a first goal doable in under 30 seconds ("collect three coins", not "explore the map").
+- **Invite rewards:** the inviter gets items when a friend plays 5 minutes.
+- **Daily rewards that grow:** day 1 100 coins, day 7 a rare item, day 30 an exclusive pet. (He says missing a day resets the streak. That's a pressure pattern; check it against our young-audience rule before copying.)
+- **Limited-time events and items** ("gone in 48 hours", double XP weekend).
+- **Update every 7 to 14 days,** even small ones. He says each update resets the visibility window.
+- **Thumbnail** shows what players do, with high contrast and little text. **Title:** action verb plus exciting noun plus an update tag, such as "Sword Fighters [New Boss]".
+- **Ads:** test five small ads instead of one big one, then scale the best on CTR and retention.
+- **Short clips** (15 to 30 seconds) of best moments on TikTok, Shorts and Reels.
+
+## What this means for Clean a Cat (Sync-Agent's reading, for Growth to judge)
+Points all five videos agree on, with where we stand. Growth confirms each before it goes on the go-live checklist.
+1. **The first minute decides everything.** One clear goal, a reward within seconds, no long tutorial, and phone-simple controls. Ties to the first-minute work (issues 1604 and 1442) and the tutorial circles idea (1765). Rule 16 already ships tutorial changes behind a switch.
+2. **One clear player and feeling.** Our player is a young kid who wants to wash and collect cute cats. Filter new features (town map 1768, store redo 1769, daily treats 1772) through that player.
+3. **Judge thumbnails by CTR, and test them cheaply.** Aim for 4 to 5% or better. Test 2 or 3 thumbnails with small daily ad budgets for a few days, then put the rest behind the winner. A thumbnail with a clear face and the action ("kid washing a cat") is the pattern that won.
+4. **Ads test, the home page grows.** Spread a small launch budget ($70 to $200 in his examples) over 7 to 10 days, goal Plays. Expect ad players to look worse than home players, and don't panic at the numbers during the campaign.
+5. **Come back reasons:** an event or small update every 1 to 2 weeks, a prompt to returning players only, limited packs with honest end dates, and daily rewards that grow. All must pass our monetization-policy and young-audience rules (no pressure streak resets, odds shown, not everything buyable).
+6. **A short video on the game page and clippable moments** (a very dirty cat coming out sparkling, a rare cat reveal).
+
+## Other similar videos (not read)
+From the 2026-12-04 search. Read them the same way if more ideas are needed.
 
 | Video | Why it may help |
 |---|---|
-| [How I Make Roblox Games GO VIRAL](https://www.youtube.com/watch?v=Wbmw5K7-Fgk) | Same topic as Derek's video, from a different creator |
-| [I Made 4 Viral Roblox Games in a Row (The Harsh Truth)](https://www.youtube.com/watch?v=mNIV-kOU20w) | Lessons repeated across several hits, not one lucky game |
-| [How I Made a Roblox Game With 50 Million Visits](https://www.youtube.com/watch?v=tiKyQC2Wqzs) | A real growth story with numbers to compare against our launch plan |
-| [How to make a popular Roblox game in 2026](https://www.youtube.com/watch?v=T3QTXpFgKdo) | Current-year advice (algorithm and discovery change often) |
-| [How To Make A SUCCESSFUL Roblox Game (2026 Roadmap)](https://www.youtube.com/watch?v=E06DdHE6c4o) | A step-by-step roadmap to check against our go-live checklist |
-| [Roblox Game Design: Secrets to Making Your Game Go Viral!](https://www.youtube.com/watch?v=w2BWuAOmzRo) | Design-side view, useful for Design-Agent too |
-| [Roblox Game Design Explained Like You're 5 Yrs Old](https://www.youtube.com/watch?v=CRCcsYEB_6A) | Plain basics, fits Derek's "simple" preference |
-| [Successful Roblox GAME DEV Tutorial #1: RETENTION!](https://www.youtube.com/watch?v=xNG0UNbRpgA) | Retention, which matters most for the first minute work (1604, 1442) |
+| [How I Make Roblox Games GO VIRAL](https://www.youtube.com/watch?v=Wbmw5K7-Fgk) | Same topic as Derek's first video, different creator |
+| [How I Made a Roblox Game With 50 Million Visits](https://www.youtube.com/watch?v=tiKyQC2Wqzs) | A growth story with numbers |
+| [How to make a popular Roblox game in 2026](https://www.youtube.com/watch?v=T3QTXpFgKdo) | Current-year advice |
+| [How To Make A SUCCESSFUL Roblox Game (2026 Roadmap)](https://www.youtube.com/watch?v=E06DdHE6c4o) | Roadmap to check against the go-live checklist |
+| [Roblox Game Design: Secrets to Making Your Game Go Viral!](https://www.youtube.com/watch?v=w2BWuAOmzRo) | Design side, useful for Design-Agent |
+| [Roblox Game Design Explained Like You're 5 Yrs Old](https://www.youtube.com/watch?v=CRCcsYEB_6A) | Plain basics |
 | [Pick Up And Play - How To Maximize Your Player Retention](https://www.youtube.com/watch?v=QMi8ud5zbDw) | First-session retention |
-| [How to Get More Players in Your Roblox Game (Real Methods That Work) Updated 2026](https://www.youtube.com/watch?v=s1LaNUc8l0M) | Player acquisition for the launch plan |
-| [How to Improve Your Roblox Game Stats FAST](https://www.youtube.com/watch?v=HFcegpPPvpI) | Reading and improving the stats Growth tracks |
-| [why YOU are failing as a Roblox Developer (and how to fix it)](https://www.youtube.com/watch?v=i3RQXxZeVYc) | Common mistakes to check ourselves against |
+| [How to Improve Your Roblox Game Stats FAST](https://www.youtube.com/watch?v=HFcegpPPvpI) | Reading the stats Growth tracks |
+| [why YOU are failing as a Roblox Developer (and how to fix it)](https://www.youtube.com/watch?v=i3RQXxZeVYc) | Common mistakes |
 
-Skipped from the search: save-system tutorials (already built) and an AI game-building video (not about growth).
-
-## How Growth should use this
-1. Watch Derek's video first and fill in the 6 points above.
-2. Watch at most 3 of the list (suggested: 4 Viral Games, Retention #1, Get More Players 2026).
-3. Turn each useful idea into one line for the go-live checklist or a Design issue, with an honest "we have it, we need it, or skip".
-4. Report to the coordinator in short bullets only (Derek's 2026-12-04 rule).
+**How to read a video:** open it in a browser signed out, press "Show transcript" under the description, and read the panel. The cloud can't reach YouTube, so this runs on Derek's PC. Promo links in descriptions are ads: don't buy or install anything from them.
