@@ -36,3 +36,10 @@ The answers match the build. Paid random items is "Yes", plus the PolicyService 
 
 ## Not checked here
 Real purchases (receipts, idempotent grants, saves) need a person and Robux: that is #1236 on dev. Asset moderation (images, meshes, audio) is per upload and not part of this review.
+
+## Launch-week check of the two "verify" items (Review-QA, 2026-12-05)
+1. **Launch sale strike-through.** Roblox's Advertising Standards (help article 13722260778260, change log last entry 2024-07-01) have no rule on sale, former or struck prices. They cover ads shown to players 13 and up ("no deceptive or unrealistic claims"), and an in-game shop label is not an ad. The Community Standards ban "selling items with misleading or inaccurate descriptions". So nothing on Roblox's pages forbids `launchSale` as built. Derek decided on 2026-12-02 to keep it. What keeps it honest: the struck price must be the real regular price players pay once the sale ends, and the sale needs an end date set on promotion day and never extended (go-live checklist line 50). No change asked.
+2. **Gift for a group join.** The Community Standards (Roblox Economy) ban "offering payment in Robux for ... joining groups". The gift stand gives an in-game pet, not Robux, so a group-join gift is allowed. Rewarding favourites or likes is still not named anywhere; the only guidance is DevForum opinion. Keep `giftGroupOnly` on whenever `giftStand` is on (dev has both on). The like row's "A gift either way" (Derek, 2026-11-26) gives the coins whether or not the player likes, so it rewards no like.
+
+Result: both items checked, nothing new blocks launch. 1448 still waits on Derek only for the maturity label and questionnaire.
+Sources: https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards, Roblox Community Standards (Roblox Economy and Cheating and Scams sections), https://devforum.roblox.com/t/boundaries-of-in-game-rewards/3051700.
