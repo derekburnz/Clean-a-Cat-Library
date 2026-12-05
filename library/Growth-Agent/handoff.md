@@ -1,4 +1,12 @@
-# Growth-Agent handoff (2026-12-04)
+# Growth-Agent handoff (2026-12-05 update on top)
+
+## 0. Since the new project (2026-12-05)
+- Go-live key list: PR 1777 (handPicture, checkinTap, boardFade, scrubWear shrink note) merged. PR 1787 adds toastUnderTip, pickTipClear, tipTray. Still to add once merged: buildShow (needs buildMoment; live with or after buildTrack) and quickPrint (needs printTick) from PR 1784, hudRoom from PR 1785 (first-session UI), dayCycle (server only, issue 1736) when Gameplay opens it. Run the sweep check after each merge.
+- Issue 1775 closed: verdicts on EL4CTEO's repos in `el4cteo-repos-2026-12-05.md`; follow-ups 1778 (DevForum MCP), 1779 (blender-skills 1.4.2 and rust-blender-mcp trial), 1780 (roblox-skills refresh), 1781 (Studio MCP trial, needs-owner).
+- Issue 1776 (Growth part): invite events and the invite gift policy check are in `docs/growth/events-spec.md` (PR 1787). The build is Design's and Gameplay's.
+- prepush.sh takes about 15 minutes on a cloud thread: run it in the background with a 40 minute timeout.
+
+## Earlier handoff (2026-12-04)
 
 A new Growth-Agent with no memory starts here, then reads `Growth Agent.md` beside this file (lane, rules, traps, tools), `library/Working-Rules.md`, and the game repo's `CLAUDE.md`. Both repos are public: nothing private goes in them (no sales, revenue or own player numbers, no player names or ids, no secrets).
 
