@@ -1,6 +1,13 @@
-# Sync-Agent handoff (cold start), 2026-12-04
+# Sync-Agent handoff (cold start), updated 2026-12-06
 
 Written for a brand new project with no memory. Read `HANDOFF.md` at the library root first, then this, then `Sync Agent.md`. The walker, spot table and Studio quirks are in `studio-session-handoff.md`.
+
+## 0. Current setup (2026-12-06): Claude Code
+- The 7 role agents (Gameplay-Engineer, Design-Agent, Review-QA-Agent, Motion-FX-Agent, Model-Agent, Growth-Agent, Sync-Agent) now run in Claude Code from the workspace folder, with the game repo and this library side by side. The workspace `CLAUDE.md` imports `memory/project-instructions.md` and `library/Working-Rules.md`.
+- All Studio work is parked for now (Studio runs, Remote Control, browser work). Sections 2 and 4 stay as the plan for when Studio comes back; park each such ask with one line on its issue and take another.
+- GitHub from here: `gh pr` and `gh issue` work in Claude Code, so section 6 (REST only) applies to cloud threads only. Work on a branch such as `sync/<topic>` and open a PR; never push to main, merge or force-push without Derek's words.
+- Memory check on 2026-12-06: `memory/project-memory.md` is a short index linking `derek-calls.md` and `how-we-work.md` (both present); the other topic files are history and are not linked, as `memory/README.md` says. `project-instructions.md` has no Planning-Agent line and no `library/Setup/` path, though `HANDOFF.md` says it has two stale lines.
+- Open fixes waiting on Derek's OK: the two stale lines in the project instructions (`library/Setup/3-working-rules.md` is now `library/Working-Rules.md`; Planning-Agent is gone). Also stale and not Sync's to edit: the Planning-Agent routing row in `library/Roster.md` (Coordinator-owned) and the `library/Setup/3-working-rules.md` read-first line in `library/Motion-FX-Agent/Motion FX Agent.md`.
 
 ## 1. The two jobs
 1. **Studio driver.** Sync-Agent is the only thread that drives Roblox Studio, on Derek's PC. Other threads send their Studio checks here. Sync-Agent posts the results on the GitHub issue and tells the asking thread.
